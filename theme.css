@@ -137,6 +137,9 @@ settings:
                 label: Liquid glass
                 value: callout-style-liquid
             -
+                label: Vibrant Glow
+                value: callout-style-vibrant
+            -
                 label: Soft card
                 value: callout-style-card
             -
@@ -6009,6 +6012,79 @@ body:not(.is-mobile).theme-dark.callout-style-glass .callout {
         0 12px 40px rgba(0, 0, 0, var(--opacity-divider)),
         inset 0 1px 0 rgba(255, 255, 255, 0.4),
         inset 0 -1px 0 rgba(0, 0, 0, var(--opacity-hover));
+}
+
+/* Vibrant Glow Style - Deep jewel tones, luminous text */
+body.callout-style-vibrant .callout {
+    background: linear-gradient(135deg,
+            hsl(from var(--callout-color) h 65% 45%) 0%,
+            hsl(from var(--callout-color) h 55% 32%) 100%) !important;
+    border: var(--border-thin) solid color-mix(in srgb, var(--callout-color) 40%, transparent) !important;
+    border-inline-start: 5px solid hsl(from var(--callout-color) h 90% 60%) !important;
+    border-radius: var(--r3);
+    box-shadow:
+        0 8px 24px -8px rgba(0, 0, 0, 0.4),
+        0 4px 12px -4px color-mix(in srgb, var(--callout-color) 50%, transparent),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1) !important;
+    overflow: hidden;
+}
+
+body.callout-style-vibrant .callout .callout-title {
+    color: hsl(from var(--callout-color) h 85% 95%) !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.callout-style-vibrant .callout :is(.callout-icon, .callout-icon svg) {
+    color: hsl(from var(--callout-color) h 95% 85%) !important;
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--callout-color) 60%, transparent)) !important;
+}
+
+body.callout-style-vibrant .callout .callout-content {
+    color: hsl(from var(--callout-color) h 40% 90%) !important;
+    opacity: 0.95 !important;
+}
+
+body.callout-style-vibrant .callout :is(a, .internal-link, .external-link) {
+    color: hsl(from var(--callout-color) h 90% 85%) !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+}
+
+body.callout-style-vibrant .callout :is(a, .internal-link, .external-link):hover {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+}
+
+body.callout-style-vibrant .callout :is(strong, em) {
+    color: white !important;
+    filter: drop-shadow(0 0 2px color-mix(in srgb, var(--callout-color) 40%, transparent));
+}
+
+body.theme-dark.callout-style-vibrant .callout {
+    background: linear-gradient(135deg,
+            hsl(from var(--callout-color) h 75% 38%) 0%,
+            hsl(from var(--callout-color) h 65% 22%) 100%) !important;
+    box-shadow:
+        0 12px 32px -12px rgba(0, 0, 0, 0.7),
+        0 8px 16px -6px color-mix(in srgb, var(--callout-color) 40%, transparent),
+        inset 0 1px 1px rgba(255, 255, 255, 0.05) !important;
+}
+
+@media (hover: hover) {
+    body.callout-style-vibrant .callout:hover {
+        box-shadow:
+            0 15px 40px -12px rgba(0, 0, 0, 0.5),
+            0 10px 20px -5px color-mix(in srgb, var(--callout-color) 60%, transparent) !important;
+        filter: brightness(1.1);
+    }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    body.callout-style-vibrant .callout:hover {
+        transform: translateY(-2px);
+    }
 }
 
 /* Soft Card Style - ported from wavecnct.com: flat tinted panel,
