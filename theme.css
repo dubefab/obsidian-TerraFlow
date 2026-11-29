@@ -145,6 +145,9 @@ settings:
             -
                 label: Header band
                 value: callout-style-band
+            -
+                label: Pass Stack
+                value: callout-style-pass-stack
     -
         id: tf-band-strength
         title: Header band strength
@@ -12293,6 +12296,141 @@ body.focus-mode.callout-style-band .callout > .callout-title {
 
 body.focus-mode.callout-style-band .callout {
     border-inline-start-color: var(--tf-callout-border) !important;
+}
+
+/* Pass Stack: the next pass covers only the extra lip below the previous
+   one. Icons, disclosure state and hit targets stay native to Obsidian. */
+body.callout-style-pass-stack {
+    --callout-blend-mode: normal;
+    --tf-pass-light: .88;
+    --tf-pass-shade: .78;
+    --tf-pass-ink: #1b1921;
+    --tf-pass-lip: .7em;
+    --tf-pass-inset: min(.4em, 1%);
+}
+
+body.theme-dark.callout-style-pass-stack {
+    --tf-pass-light: .46;
+    --tf-pass-shade: .30;
+    --tf-pass-ink: #fbf9ff;
+}
+
+body.callout-style-pass-stack .callout:not(.callout .callout) {
+    /* Keep each type's hue; lift chroma without adding colour to neutral passes. */
+    --tf-pass-lit: oklch(from var(--callout-color) var(--tf-pass-light) min(.16, calc(c * 1.65)) h);
+    --tf-pass-face: oklch(from var(--callout-color) var(--tf-pass-shade) min(.12, calc(c * 1.35)) h);
+    --tf-callout-ink: color-mix(in srgb, var(--tf-pass-ink) 90%, var(--callout-color));
+    --tf-pass-shadow: inset 0 1px rgb(255 255 255 / .24), 0 4px 10px -4px rgb(0 0 0 / .40);
+    position: relative;
+    padding: 0;
+    background: linear-gradient(115deg, var(--tf-pass-lit), var(--tf-pass-face) 85%) var(--tf-pass-face);
+    border: 1px solid color-mix(in srgb, var(--callout-color) 45%, var(--tf-pass-face));
+    border-radius: var(--r4);
+    box-shadow: var(--tf-pass-shadow);
+}
+
+/* Tuck folded passes in on both sides. The open pass fits the full text
+   column even in a split pane; it never grows beyond the editor margins. */
+body.callout-style-pass-stack .callout.is-collapsed:not(.callout .callout) {
+    margin-inline: var(--tf-pass-inset);
+}
+
+body.callout-style-pass-stack .callout:not(.callout .callout) > .callout-title {
+    --callout-title-color: var(--tf-pass-ink);
+    color: var(--tf-pass-ink);
+    padding: .62em .95em;
+    gap: .65em;
+    font-size: 1em;
+    text-shadow: none;
+}
+
+body.callout-style-pass-stack .callout:not(.callout .callout) > .callout-title > .callout-icon {
+    inline-size: 1.8em;
+    block-size: 1.8em;
+    padding: 0;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--tf-pass-ink) 13%, transparent);
+    color: inherit;
+}
+
+body.callout-style-pass-stack .callout > .callout-title .callout-icon svg {
+    color: currentColor;
+}
+
+body.callout-style-pass-stack .callout-fold {
+    margin-inline-start: auto;
+    padding-inline-end: 0;
+    flex-shrink: 0;
+}
+
+body.callout-style-pass-stack .callout:not(.callout .callout) > .callout-content {
+    background: transparent;
+    color: var(--tf-pass-ink);
+    padding: 0 1em .85em;
+    padding-inline-start: calc(3.4em / .95);
+}
+
+body.focus-mode.callout-style-pass-stack .callout:not(.callout .callout) {
+    --tf-pass-ink: var(--text-normal);
+    background-image: none;
+}
+
+body.callout-style-pass-stack .callout > .callout-content > :first-child {
+    margin-block-start: 0;
+}
+
+body.callout-style-pass-stack .callout > .callout-content > :last-child {
+    margin-block-end: 0;
+}
+
+/* Reading View wraps each Markdown block. An intervening paragraph or
+   heading breaks the deck, and nested callouts keep their own layout. */
+body.callout-style-pass-stack .markdown-preview-section > div:has(> .callout.is-collapsible):has(+ div > .callout.is-collapsible) > .callout {
+    margin-block-end: 0;
+    padding-block-end: var(--tf-pass-lip);
+}
+
+body.callout-style-pass-stack .markdown-preview-section > div:has(> .callout.is-collapsible) + div > .callout.is-collapsible {
+    margin-block-start: calc(-1 * var(--tf-pass-lip));
+}
+
+/* Live Preview clips block widgets with contain:paint !important and clips
+   hovered embeds again with overflow:hidden. Let just the joined widget
+   paint its lip underneath the next one, in normal sibling paint order. */
+body.callout-style-pass-stack .markdown-source-view.mod-cm6 .cm-content > .cm-callout:has(> .markdown-rendered > .callout.is-collapsible):is(
+    :has(+ .cm-callout > .markdown-rendered > .callout.is-collapsible),
+    :is(:has(+ .cm-line:empty), :has(+ .cm-line > br:only-child)):has(+ .cm-line:not(.cm-active, .cm-activeLine) + .cm-callout > .markdown-rendered > .callout.is-collapsible)
+) {
+    contain: layout !important;
+    overflow: visible;
+    --tf-pass-extension: var(--tf-pass-lip);
+
+    /* A single blank Markdown line remains a full editable line. The
+       extension is visual only, so the editor still measures the same height. */
+    &:has(+ .cm-line) {
+        --tf-pass-extension: calc(1lh + var(--tf-pass-lip));
+    }
+
+    & > .markdown-rendered > .callout {
+        margin-block-end: 0;
+        overflow: visible;
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
+        border-block-end-color: transparent;
+    }
+
+    & > .markdown-rendered > .callout::after {
+        content: "";
+        display: block;
+        position: absolute;
+        inset-inline: -1px;
+        inset-block-start: 100%;
+        block-size: calc(var(--tf-pass-extension) + 1px);
+        border-radius: 0 0 var(--r4) var(--r4);
+        background: inherit;
+        pointer-events: none;
+    }
+
 }
 
 /* ============================== */
