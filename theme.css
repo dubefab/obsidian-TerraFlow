@@ -149,6 +149,12 @@ settings:
                 label: Pass Stack
                 value: callout-style-pass-stack
     -
+        id: tf-pass-vivid
+        title: Pass vivid colors
+        description: Saturated Pass colors with a strong gradient and shadow. Off gives calmer tints for long reading. Applies to Pass Stack callouts and Pass headings, highlights and tags.
+        type: class-toggle
+        default: false
+    -
         id: tf-band-strength
         title: Header band strength
         description: How far the Header band callout stands out from the page. Scales the title band, body tint and frame together. 130 is the default, used when Callout style is Header band.
@@ -12313,16 +12319,58 @@ body.focus-mode.callout-style-band .callout {
 /* Pass tokens, shared by Pass Stack callouts and the Pass heading,
    highlight and tag styles (PASS FAMILY below). */
 body {
-    --tf-pass-light: .88;
-    --tf-pass-shade: .78;
-    --tf-pass-ink: #1b1921;
+    --tf-pass-light: .95;
+    --tf-pass-shade: .92;
+    --tf-pass-c-lit: .045;
+    --tf-pass-c-face: .035;
+    --tf-pass-boost-lit: .6;
+    --tf-pass-boost-face: .5;
+    --tf-pass-edge-mix: 22%;
+    --tf-pass-ink: #2e2b33;
+    /* How much of the callout's own colour tints body text, bold/links
+       and the title. Kept low enough that ink stays readable on the face. */
+    --tf-pass-text-mix: 30%;
+    --tf-pass-accent-mix: 45%;
+    --tf-pass-title-mix: 45%;
     --tf-pass-lip: .7em;
     --tf-pass-inset: min(.4em, 1%);
+    --tf-pass-shadow: inset 0 1px rgb(255 255 255 / .35), 0 2px 6px -3px rgb(0 0 0 / .14);
+    --tf-pass-shadow-s: inset 0 1px rgb(255 255 255 / .3), 0 1px 3px -1px rgb(0 0 0 / .12);
+}
+
+body.theme-dark {
+    --tf-pass-light: .31;
+    --tf-pass-shade: .26;
+    --tf-pass-c-lit: .05;
+    --tf-pass-c-face: .04;
+    --tf-pass-edge-mix: 28%;
+    --tf-pass-ink: #dcd8e2;
+    --tf-pass-text-mix: 25%;
+    --tf-pass-accent-mix: 40%;
+    --tf-pass-title-mix: 40%;
+    --tf-pass-shadow: inset 0 1px rgb(255 255 255 / .06), 0 2px 6px -3px rgb(0 0 0 / .35);
+    --tf-pass-shadow-s: inset 0 1px rgb(255 255 255 / .05), 0 1px 3px -1px rgb(0 0 0 / .3);
+}
+
+/* Vivid (tf-pass-vivid): the original saturated passes. Strong chroma,
+   deep gradient, pure ink with no type tint, larger drop shadow. */
+body.tf-pass-vivid {
+    --tf-pass-light: .88;
+    --tf-pass-shade: .78;
+    --tf-pass-c-lit: .16;
+    --tf-pass-c-face: .12;
+    --tf-pass-boost-lit: 1.65;
+    --tf-pass-boost-face: 1.35;
+    --tf-pass-edge-mix: 45%;
+    --tf-pass-ink: #1b1921;
+    --tf-pass-text-mix: 0%;
+    --tf-pass-accent-mix: 10%;
+    --tf-pass-title-mix: 0%;
     --tf-pass-shadow: inset 0 1px rgb(255 255 255 / .24), 0 4px 10px -4px rgb(0 0 0 / .40);
     --tf-pass-shadow-s: inset 0 1px rgb(255 255 255 / .24), 0 2px 5px -2px rgb(0 0 0 / .35);
 }
 
-body.theme-dark {
+body.theme-dark.tf-pass-vivid {
     --tf-pass-light: .46;
     --tf-pass-shade: .30;
     --tf-pass-ink: #fbf9ff;
@@ -12334,12 +12382,12 @@ body.callout-style-pass-stack {
 
 body.callout-style-pass-stack .callout:not(.callout .callout) {
     /* Keep each type's hue; lift chroma without adding colour to neutral passes. */
-    --tf-pass-lit: oklch(from var(--callout-color) var(--tf-pass-light) min(.16, calc(c * 1.65)) h);
-    --tf-pass-face: oklch(from var(--callout-color) var(--tf-pass-shade) min(.12, calc(c * 1.35)) h);
-    --tf-callout-ink: color-mix(in srgb, var(--tf-pass-ink) 90%, var(--callout-color));
-    --tf-pass-shadow: inset 0 1px rgb(255 255 255 / .24), 0 4px 10px -4px rgb(0 0 0 / .40);
+    --tf-pass-lit: oklch(from var(--callout-color) var(--tf-pass-light) min(var(--tf-pass-c-lit), calc(c * var(--tf-pass-boost-lit))) h);
+    --tf-pass-face: oklch(from var(--callout-color) var(--tf-pass-shade) min(var(--tf-pass-c-face), calc(c * var(--tf-pass-boost-face))) h);
+    --tf-callout-ink: color-mix(in srgb, var(--callout-color) var(--tf-pass-accent-mix), var(--tf-pass-ink));
+    --tf-pass-title-ink: color-mix(in srgb, var(--callout-color) var(--tf-pass-title-mix), var(--tf-pass-ink));
     --tf-pass-bg: linear-gradient(115deg, var(--tf-pass-lit), var(--tf-pass-face) 85%) var(--tf-pass-face);
-    --tf-pass-edge: 1px solid color-mix(in srgb, var(--callout-color) 45%, var(--tf-pass-face));
+    --tf-pass-edge: 1px solid color-mix(in srgb, var(--callout-color) var(--tf-pass-edge-mix), var(--tf-pass-face));
     position: relative;
     padding: 0;
     background: var(--tf-pass-bg);
@@ -12355,8 +12403,8 @@ body.callout-style-pass-stack .callout.is-collapsed:not(.callout .callout) {
 }
 
 body.callout-style-pass-stack .callout:not(.callout .callout) > .callout-title {
-    --callout-title-color: var(--tf-pass-ink);
-    color: var(--tf-pass-ink);
+    --callout-title-color: var(--tf-pass-title-ink);
+    color: var(--tf-pass-title-ink);
     padding: .62em .95em;
     gap: .65em;
     font-size: 1em;
@@ -12384,7 +12432,7 @@ body.callout-style-pass-stack .callout-fold {
 
 body.callout-style-pass-stack .callout:not(.callout .callout) > .callout-content {
     background: transparent;
-    color: var(--tf-pass-ink);
+    color: color-mix(in srgb, var(--callout-color) var(--tf-pass-text-mix), var(--tf-pass-ink));
     padding: 0 1em .85em;
     padding-inline-start: calc(3.4em / .95);
 }
@@ -12476,11 +12524,11 @@ body.callout-style-pass-stack .markdown-source-view.mod-cm6 .cm-content > .cm-ca
 
 /* Headings: each level becomes a small pass in its heading hue. */
 .heading-style-pass :is(.markdown-preview-view, .markdown-reading-view, .markdown-source-view.mod-cm6 .cm-line) :is(h1, h2, h3, h4, h5, h6, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6) {
-    --tf-pass-lit: oklch(from var(--h-color) var(--tf-pass-light) min(.16, calc(c * 1.65)) h / 1);
-    --tf-pass-face: oklch(from var(--h-color) var(--tf-pass-shade) min(.12, calc(c * 1.35)) h / 1);
+    --tf-pass-lit: oklch(from var(--h-color) var(--tf-pass-light) min(var(--tf-pass-c-lit), calc(c * var(--tf-pass-boost-lit))) h / 1);
+    --tf-pass-face: oklch(from var(--h-color) var(--tf-pass-shade) min(var(--tf-pass-c-face), calc(c * var(--tf-pass-boost-face))) h / 1);
     background: linear-gradient(115deg, var(--tf-pass-lit), var(--tf-pass-face) 85%) var(--tf-pass-face);
     background-blend-mode: normal;
-    border: 1px solid color-mix(in srgb, var(--h-color) 45%, var(--tf-pass-face));
+    border: 1px solid color-mix(in srgb, var(--h-color) var(--tf-pass-edge-mix), var(--tf-pass-face));
     border-radius: var(--r4);
     box-shadow: var(--tf-pass-shadow);
     color: var(--tf-pass-ink);
@@ -12493,11 +12541,11 @@ body.callout-style-pass-stack .markdown-source-view.mod-cm6 .cm-content > .cm-ca
    continuous across each split instead of the callout's diagonal. */
 .highlight-style-pass :is(.markdown-rendered mark, span.cm-highlight, .markdown-preview-view mark, .cm-s-obsidian span.cm-highlight),
 .highlight-style-pass :is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight) {
-    --tf-pass-lit: oklch(from var(--tf-hl-solid) var(--tf-pass-light) min(.16, calc(c * 1.65)) h / 1);
-    --tf-pass-face: oklch(from var(--tf-hl-solid) var(--tf-pass-shade) min(.12, calc(c * 1.35)) h / 1);
+    --tf-pass-lit: oklch(from var(--tf-hl-solid) var(--tf-pass-light) min(var(--tf-pass-c-lit), calc(c * var(--tf-pass-boost-lit))) h / 1);
+    --tf-pass-face: oklch(from var(--tf-hl-solid) var(--tf-pass-shade) min(var(--tf-pass-c-face), calc(c * var(--tf-pass-boost-face))) h / 1);
     background: linear-gradient(to bottom, var(--tf-pass-lit), var(--tf-pass-face)) var(--tf-pass-face);
     color: var(--tf-pass-ink);
-    border: 1px solid color-mix(in srgb, var(--tf-hl-solid) 45%, var(--tf-pass-face));
+    border: 1px solid color-mix(in srgb, var(--tf-hl-solid) var(--tf-pass-edge-mix), var(--tf-pass-face));
     border-radius: var(--r2);
     box-shadow: var(--tf-pass-shadow-s);
     text-shadow: none;
@@ -12718,11 +12766,11 @@ body.tf-liquid-tags .cm-line .cm-hashtag-end {
 /* Pass chips (from PASS FAMILY). Placed after Liquid Tags so Pass wins when both toggles are on. */
 body.tf-pass-tags :is(.markdown-rendered, .markdown-preview-view) a.tag,
 body.tf-pass-tags .cm-line :is(.cm-hashtag-begin, .cm-hashtag-end) {
-    --tf-pass-lit: oklch(from var(--primary-color) var(--tf-pass-light) min(.16, calc(c * 1.65)) h / 1);
-    --tf-pass-face: oklch(from var(--primary-color) var(--tf-pass-shade) min(.12, calc(c * 1.35)) h / 1);
+    --tf-pass-lit: oklch(from var(--primary-color) var(--tf-pass-light) min(var(--tf-pass-c-lit), calc(c * var(--tf-pass-boost-lit))) h / 1);
+    --tf-pass-face: oklch(from var(--primary-color) var(--tf-pass-shade) min(var(--tf-pass-c-face), calc(c * var(--tf-pass-boost-face))) h / 1);
     background: linear-gradient(to bottom, var(--tf-pass-lit), var(--tf-pass-face)) var(--tf-pass-face);
     color: var(--tf-pass-ink);
-    border: 1px solid color-mix(in srgb, var(--primary-color) 45%, var(--tf-pass-face));
+    border: 1px solid color-mix(in srgb, var(--primary-color) var(--tf-pass-edge-mix), var(--tf-pass-face));
     box-shadow: var(--tf-pass-shadow-s);
     text-shadow: none;
 }
