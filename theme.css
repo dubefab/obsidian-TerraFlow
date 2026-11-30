@@ -4336,6 +4336,15 @@ body.tf-heading-even {
     margin: 0;
 }
 
+/* Reading view headings hold inline children (bold, links). inline-flex
+   made each piece a flex item and trimmed the spaces at its edges, so
+   "with **bold** part" read "withboldpart". inline-block keeps the chip
+   shape and normal word spacing. Live Preview splits a heading into
+   separate spans, so it keeps inline-flex. */
+:is(.markdown-preview-view, .markdown-reading-view) :is(h1, h2, h3, h4, h5, h6) {
+    display: inline-block;
+}
+
 body:not(.is-mobile) :is(.markdown-preview-view, .markdown-reading-view) :is(h1, h2, h3, h4, h5, h6),
 body:not(.is-mobile) .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"] {
     transform: translateZ(0);
@@ -4918,25 +4927,14 @@ body:not(.is-mobile):not(.terraflow-quiet).heading-style-liquid :is(.markdown-pr
 }
 
 /* Heading Alignment Options */
-/* Center-aligned headings - keep background width to content, center the element */
-body.heading-align-center :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-line) :is(h1, h2, h3, h4, h5, h6, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6) {
-    display: inline-flex !important;
-    margin-inline: auto;
-    width: auto;
-}
-
-/* Ensure the parent line container allows centering in edit mode */
-body.heading-align-center .markdown-source-view.mod-cm6 .cm-line[class*="HyperMD-header"] {
-    display: flex;
-    justify-content: center;
-}
-
-/* Ensure reading view headings are centered */
-body.heading-align-center .markdown-preview-view {
-    & h1, & h2, & h3, & h4, & h5, & h6 {
-        display: inline-flex !important;
-        margin-inline: auto;
-    }
+/* Center-aligned headings: the heading stays an inline chip sized to its
+   text, and its line (Live Preview) or block wrapper (Reading view) centers
+   it with text-align. The old flex line plus auto margins spread a heading
+   split by bold or links into separate chips, and auto margins never
+   centered the inline reading-view heading at all. */
+body.heading-align-center .markdown-source-view.mod-cm6 .cm-line[class*="HyperMD-header"],
+body.heading-align-center :is(.markdown-preview-view, .markdown-reading-view) div:has(> :is(h1, h2, h3, h4, h5, h6)) {
+    text-align: center;
 }
 
 /* Inline Title */
