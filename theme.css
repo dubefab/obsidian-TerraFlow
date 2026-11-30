@@ -4527,8 +4527,12 @@ body.h6-case-upper :is(h6, .cm-header-6) {
     letter-spacing: 0.02em !important;
 }
 
-/* Heading Hover Effects */
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-line) :is(h1, h2, h3, h4, h5, h6, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6):hover {
+/* Heading Hover Effects. Live Preview splits a heading into several spans
+   (the ##### marker, bold, links), so hovering one span lights every
+   heading span on the line, or the pieces show two tones. :where keeps
+   the old 0,5,0 weight so heading styles still override the shadow. */
+.markdown-preview-view :is(h1, h2, h3, h4, h5, h6):hover,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header:where(:has([class*="cm-header-"]:hover)) :is(.cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6) {
     filter: brightness(1.05);
     box-shadow: var(--shadow-1);
 }
