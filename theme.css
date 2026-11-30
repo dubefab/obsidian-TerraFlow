@@ -12480,11 +12480,9 @@ body.callout-style-pass-stack .markdown-source-view.mod-cm6 .cm-content > .cm-ca
     overflow: visible;
     --tf-pass-extension: var(--tf-pass-lip);
 
-    /* A single blank Markdown line remains a full editable line. The
-       extension is visual only, so the editor still measures the same height. */
-    &:has(+ .cm-line) {
-        --tf-pass-extension: calc(1lh + var(--tf-pass-lip));
-    }
+    /* The single blank Markdown line between two passes collapses to zero
+       height (rule below) while the cursor is elsewhere, so the extension
+       only needs the lip, the same as Reading View. */
 
     /* One painted surface covers the pass and its extension, so the
        gradient and side borders run unbroken down to the next pass. */
@@ -12511,6 +12509,16 @@ body.callout-style-pass-stack .markdown-source-view.mod-cm6 .cm-content > .cm-ca
         pointer-events: none;
     }
 
+}
+
+/* Collapse the one blank line between two folded passes so Live Preview
+   matches Reading View. It reopens at full height as soon as the cursor
+   lands on it (.cm-active), so it stays editable. */
+body.callout-style-pass-stack .markdown-source-view.mod-cm6 .cm-content > .cm-callout:has(> .markdown-rendered > .callout.is-collapsible) + .cm-line:not(.cm-active, .cm-activeLine):is(:empty, :has(> br:only-child)):has(+ .cm-callout > .markdown-rendered > .callout.is-collapsible) {
+    block-size: 0;
+    min-block-size: 0;
+    padding-block: 0;
+    overflow: hidden;
 }
 
 /* ============================== */
