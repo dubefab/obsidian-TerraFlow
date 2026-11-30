@@ -12531,7 +12531,8 @@ body.callout-style-pass-stack .markdown-source-view.mod-cm6 .cm-content > .cm-ca
     border: 1px solid color-mix(in srgb, var(--h-color) var(--tf-pass-edge-mix), var(--tf-pass-face));
     border-radius: var(--r4);
     box-shadow: var(--tf-pass-shadow);
-    color: var(--tf-pass-ink);
+    /* Tinted by the heading's own hue, like other heading styles; vivid sets the mix to 0%. */
+    color: color-mix(in srgb, var(--h-color) var(--tf-pass-title-mix), var(--tf-pass-ink));
     text-shadow: none;
     padding: .3em .75em;
 }
