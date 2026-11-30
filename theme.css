@@ -445,6 +445,9 @@ settings:
             -
                 label: Badge (pill)
                 value: heading-style-badge
+            -
+                label: Pass
+                value: heading-style-pass
     -
         id: heading-alignment
         title: Alignment
@@ -863,6 +866,12 @@ settings:
         description: Tags become gel chips with a specular rim, seasonal tint, and a squashy press
         type: class-toggle
         default: false
+    -
+        id: tf-pass-tags
+        title: Pass chips
+        description: Tags become small passes in the accent hue, with the same gradient, edge and shadow as Pass Stack callouts
+        type: class-toggle
+        default: false
 
     -
         id: text-heading
@@ -914,6 +923,9 @@ settings:
             -
                 label: Marker
                 value: highlight-style-marker
+            -
+                label: Pass
+                value: highlight-style-pass
     -
         id: tf-highlight-strength
         title: Highlight strength
@@ -12300,19 +12312,26 @@ body.focus-mode.callout-style-band .callout {
 
 /* Pass Stack: the next pass covers only the extra lip below the previous
    one. Icons, disclosure state and hit targets stay native to Obsidian. */
-body.callout-style-pass-stack {
-    --callout-blend-mode: normal;
+/* Pass tokens, shared by Pass Stack callouts and the Pass heading,
+   highlight and tag styles (PASS FAMILY below). */
+body {
     --tf-pass-light: .88;
     --tf-pass-shade: .78;
     --tf-pass-ink: #1b1921;
     --tf-pass-lip: .7em;
     --tf-pass-inset: min(.4em, 1%);
+    --tf-pass-shadow: inset 0 1px rgb(255 255 255 / .24), 0 4px 10px -4px rgb(0 0 0 / .40);
+    --tf-pass-shadow-s: inset 0 1px rgb(255 255 255 / .24), 0 2px 5px -2px rgb(0 0 0 / .35);
 }
 
-body.theme-dark.callout-style-pass-stack {
+body.theme-dark {
     --tf-pass-light: .46;
     --tf-pass-shade: .30;
     --tf-pass-ink: #fbf9ff;
+}
+
+body.callout-style-pass-stack {
+    --callout-blend-mode: normal;
 }
 
 body.callout-style-pass-stack .callout:not(.callout .callout) {
@@ -12321,10 +12340,12 @@ body.callout-style-pass-stack .callout:not(.callout .callout) {
     --tf-pass-face: oklch(from var(--callout-color) var(--tf-pass-shade) min(.12, calc(c * 1.35)) h);
     --tf-callout-ink: color-mix(in srgb, var(--tf-pass-ink) 90%, var(--callout-color));
     --tf-pass-shadow: inset 0 1px rgb(255 255 255 / .24), 0 4px 10px -4px rgb(0 0 0 / .40);
+    --tf-pass-bg: linear-gradient(115deg, var(--tf-pass-lit), var(--tf-pass-face) 85%) var(--tf-pass-face);
+    --tf-pass-edge: 1px solid color-mix(in srgb, var(--callout-color) 45%, var(--tf-pass-face));
     position: relative;
     padding: 0;
-    background: linear-gradient(115deg, var(--tf-pass-lit), var(--tf-pass-face) 85%) var(--tf-pass-face);
-    border: 1px solid color-mix(in srgb, var(--callout-color) 45%, var(--tf-pass-face));
+    background: var(--tf-pass-bg);
+    border: var(--tf-pass-edge);
     border-radius: var(--r4);
     box-shadow: var(--tf-pass-shadow);
 }
@@ -12372,6 +12393,7 @@ body.callout-style-pass-stack .callout:not(.callout .callout) > .callout-content
 
 body.focus-mode.callout-style-pass-stack .callout:not(.callout .callout) {
     --tf-pass-ink: var(--text-normal);
+    --tf-pass-bg: var(--tf-pass-face);
     background-image: none;
 }
 
@@ -12396,7 +12418,14 @@ body.callout-style-pass-stack .markdown-preview-section > div:has(> .callout.is-
 
 /* Live Preview clips block widgets with contain:paint !important and clips
    hovered embeds again with overflow:hidden. Let just the joined widget
-   paint its lip underneath the next one, in normal sibling paint order. */
+   paint its lip underneath the next one, in normal sibling paint order.
+   Every pass also needs the unclipped box so its drop shadow fades out
+   instead of ending in a hard line at the widget's lower edge. */
+body.callout-style-pass-stack .markdown-source-view.mod-cm6 .cm-content > .cm-callout:has(> .markdown-rendered > .callout) {
+    contain: layout !important;
+    overflow: visible;
+}
+
 body.callout-style-pass-stack .markdown-source-view.mod-cm6 .cm-content > .cm-callout:has(> .markdown-rendered > .callout.is-collapsible):is(
     :has(+ .cm-callout > .markdown-rendered > .callout.is-collapsible),
     :is(:has(+ .cm-line:empty), :has(+ .cm-line > br:only-child)):has(+ .cm-line:not(.cm-active, .cm-activeLine) + .cm-callout > .markdown-rendered > .callout.is-collapsible)
@@ -12411,26 +12440,94 @@ body.callout-style-pass-stack .markdown-source-view.mod-cm6 .cm-content > .cm-ca
         --tf-pass-extension: calc(1lh + var(--tf-pass-lip));
     }
 
+    /* One painted surface covers the pass and its extension, so the
+       gradient and side borders run unbroken down to the next pass. */
     & > .markdown-rendered > .callout {
         margin-block-end: 0;
         overflow: visible;
-        border-end-start-radius: 0;
-        border-end-end-radius: 0;
-        border-block-end-color: transparent;
+        z-index: 0;
+        background: none;
+        border-color: transparent;
+        box-shadow: none;
     }
 
     & > .markdown-rendered > .callout::after {
         content: "";
         display: block;
         position: absolute;
-        inset-inline: -1px;
-        inset-block-start: 100%;
-        block-size: calc(var(--tf-pass-extension) + 1px);
-        border-radius: 0 0 var(--r4) var(--r4);
-        background: inherit;
+        inset: -1px;
+        inset-block-end: calc(-1px - var(--tf-pass-extension));
+        z-index: -1;
+        border: var(--tf-pass-edge);
+        border-radius: var(--r4);
+        background: var(--tf-pass-bg);
+        box-shadow: var(--tf-pass-shadow);
         pointer-events: none;
     }
 
+}
+
+/* ============================== */
+/*   PASS FAMILY                  */
+/* ============================== */
+
+/* Pass headings, highlights and tags borrow the Pass Stack callout look:
+   a lit-to-face gradient in the element's own hue, a hue-mixed 1px edge,
+   a top highlight with a soft drop shadow, and high-contrast ink. The
+   tokens (--tf-pass-light, -shade, -ink, -shadow) live on body above. */
+
+/* Headings: each level becomes a small pass in its heading hue. */
+.heading-style-pass :is(.markdown-preview-view, .markdown-reading-view, .markdown-source-view.mod-cm6 .cm-line) :is(h1, h2, h3, h4, h5, h6, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6) {
+    --tf-pass-lit: oklch(from var(--h-color) var(--tf-pass-light) min(.16, calc(c * 1.65)) h / 1);
+    --tf-pass-face: oklch(from var(--h-color) var(--tf-pass-shade) min(.12, calc(c * 1.35)) h / 1);
+    background: linear-gradient(115deg, var(--tf-pass-lit), var(--tf-pass-face) 85%) var(--tf-pass-face);
+    background-blend-mode: normal;
+    border: 1px solid color-mix(in srgb, var(--h-color) 45%, var(--tf-pass-face));
+    border-radius: var(--r4);
+    box-shadow: var(--tf-pass-shadow);
+    color: var(--tf-pass-ink);
+    text-shadow: none;
+    padding: .3em .75em;
+}
+
+/* Highlights and tags run inline and Live Preview splits them into
+   several spans, so they use a top-to-bottom gradient that stays
+   continuous across each split instead of the callout's diagonal. */
+.highlight-style-pass :is(.markdown-rendered mark, span.cm-highlight, .markdown-preview-view mark, .cm-s-obsidian span.cm-highlight),
+.highlight-style-pass :is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight) {
+    --tf-pass-lit: oklch(from var(--tf-hl-solid) var(--tf-pass-light) min(.16, calc(c * 1.65)) h / 1);
+    --tf-pass-face: oklch(from var(--tf-hl-solid) var(--tf-pass-shade) min(.12, calc(c * 1.35)) h / 1);
+    background: linear-gradient(to bottom, var(--tf-pass-lit), var(--tf-pass-face)) var(--tf-pass-face);
+    color: var(--tf-pass-ink);
+    border: 1px solid color-mix(in srgb, var(--tf-hl-solid) 45%, var(--tf-pass-face));
+    border-radius: var(--r2);
+    box-shadow: var(--tf-pass-shadow-s);
+    text-shadow: none;
+    padding: 0 .25em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+/* Live Preview splits a heading at inline formatting (bold, links) and
+   puts hidden marker widgets between the pieces, so siblings are matched
+   with ~ (one heading per line). Join the pieces into one pass: flat inner
+   edges, no inner padding, and a top-to-bottom gradient across each cut. */
+.heading-style-pass .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"]:is(:has(~ [class*="cm-header-"]), [class*="cm-header-"] ~ *) {
+    background-image: linear-gradient(to bottom, var(--tf-pass-lit), var(--tf-pass-face));
+}
+
+.heading-style-pass .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"]:has(~ [class*="cm-header-"]) {
+    border-inline-end: 0;
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+    padding-inline-end: 0;
+}
+
+.heading-style-pass .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"] ~ [class*="cm-header-"] {
+    border-inline-start: 0;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+    padding-inline-start: 0;
 }
 
 /* ============================== */
@@ -12618,6 +12715,38 @@ body.tf-liquid-tags .cm-line .cm-hashtag-end {
     border-start-end-radius: var(--radius-pill);
     border-end-end-radius: var(--radius-pill);
     padding-inline-end: 0.6em;
+}
+
+/* Pass chips (from PASS FAMILY). Placed after Liquid Tags so Pass wins when both toggles are on. */
+body.tf-pass-tags :is(.markdown-rendered, .markdown-preview-view) a.tag,
+body.tf-pass-tags .cm-line :is(.cm-hashtag-begin, .cm-hashtag-end) {
+    --tf-pass-lit: oklch(from var(--primary-color) var(--tf-pass-light) min(.16, calc(c * 1.65)) h / 1);
+    --tf-pass-face: oklch(from var(--primary-color) var(--tf-pass-shade) min(.12, calc(c * 1.35)) h / 1);
+    background: linear-gradient(to bottom, var(--tf-pass-lit), var(--tf-pass-face)) var(--tf-pass-face);
+    color: var(--tf-pass-ink);
+    border: 1px solid color-mix(in srgb, var(--primary-color) 45%, var(--tf-pass-face));
+    box-shadow: var(--tf-pass-shadow-s);
+    text-shadow: none;
+}
+
+body.tf-pass-tags :is(.markdown-rendered, .markdown-preview-view) a.tag {
+    border-radius: var(--radius-pill);
+    padding: .2em .6em .2em .5em;
+}
+
+/* Live Preview hashtag halves share one chip: no inner edge. */
+body.tf-pass-tags .cm-line .cm-hashtag-begin {
+    border-inline-end: 0;
+    border-start-start-radius: var(--radius-pill);
+    border-end-start-radius: var(--radius-pill);
+    padding-inline-start: .5em;
+}
+
+body.tf-pass-tags .cm-line .cm-hashtag-end {
+    border-inline-start: 0;
+    border-start-end-radius: var(--radius-pill);
+    border-end-end-radius: var(--radius-pill);
+    padding-inline-end: .6em;
 }
 
 /* ============================== */
