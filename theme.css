@@ -234,7 +234,7 @@ settings:
     -
         id: scroll-reveal
         title: Fade content in on scroll
-        description: Callouts, tables, images and code blocks gently fade and rise as they scroll into view. Reading mode only.
+        description: Callouts, tables, images and code blocks gently fade and rise as they scroll into view. Reading mode only. Skipped on iPad for smoother scrolling.
         type: class-toggle
         default: false
     -
@@ -719,7 +719,7 @@ settings:
     -
         id: scroll-edge-fade
         title: Fade content at scroll edges
-        description: Note content melts softly into the chrome at the top and bottom of the scroll area instead of clipping hard
+        description: Softens the top and bottom edges of the note as you scroll. Skipped on iPad for smoother scrolling.
         type: class-toggle
         default: false
     -
@@ -13325,9 +13325,10 @@ body.tf-liquid-chrome:not(.disable-modal-frost) .modal:not(.mod-settings) {
    sit on the scroll container itself — on an inner element it would
    scroll away with the content. Direct-child chains keep it off nested
    editors (table cells, canvas cards). Trade-off: the custom scrollbar
-   fades with the content at both ends. */
-body.scroll-edge-fade .workspace-leaf-content[data-type="markdown"] .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller,
-body.scroll-edge-fade .workspace-leaf-content[data-type="markdown"] .markdown-reading-view > .markdown-preview-view {
+   fades with the content at both ends. Keep the iPad note viewport
+   unmasked in both modes, including when a trackpad is attached. */
+body.scroll-edge-fade:where(:not(.is-ios.is-tablet)) .workspace-leaf-content[data-type="markdown"] .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller,
+body.scroll-edge-fade:where(:not(.is-ios.is-tablet)) .workspace-leaf-content[data-type="markdown"] .markdown-reading-view > .markdown-preview-view {
     -webkit-mask-image: linear-gradient(to bottom, transparent, black 28px, black calc(100% - 28px), transparent);
     mask-image: linear-gradient(to bottom, transparent, black 28px, black calc(100% - 28px), transparent);
 }
@@ -13396,7 +13397,7 @@ body.scroll-edge-fade .workspace-leaf-content[data-type="markdown"] .markdown-re
        a note opens are past their entry range and render settled — no
        load flicker. */
     @media (prefers-reduced-motion: no-preference) {
-        body.scroll-reveal:not(.focus-mode):not(.disable-ui-animations) .markdown-reading-view .markdown-preview-sizer > div:has(> :is(.callout, table, pre, blockquote), .image-embed) {
+        body.scroll-reveal:where(:not(.is-ios.is-tablet)):not(.focus-mode):not(.disable-ui-animations) .markdown-reading-view .markdown-preview-sizer > div:has(> :is(.callout, table, pre, blockquote), .image-embed) {
             animation: tf-rise-in linear both;
             animation-timeline: view();
             animation-range: entry 5% entry 45%;
