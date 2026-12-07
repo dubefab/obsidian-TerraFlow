@@ -408,6 +408,12 @@ settings:
         description: In the Outline panel, nested levels use less indent and tighter rows so long questions wrap less. The guide line shows only on the branch you are in
         type: class-toggle
         default: false
+    -
+        id: tf-lf-outline-tags
+        title: Outline question rails and time badges
+        description: In the Outline panel, a colored circle becomes a rail in that color, the question number turns muted, text goes neutral, and a trailing "(5 > 25)" becomes a small badge on the right. Needs the TerraFlow lesson focus plugin (0.7.0 or later)
+        type: class-toggle
+        default: false
 
     -
         id: glass-heading
@@ -8679,6 +8685,60 @@ body.tf-lf-outline-compact .workspace-leaf-content[data-type="outline"] .tree-it
 body.tf-lf-outline-compact .workspace-leaf-content[data-type="outline"] .tree-item-inner {
     line-height: 1.3;
     padding-inline-end: var(--s1);
+}
+
+/* Question rails and time badges. Classes tf-o-* come from the TerraFlow
+   lesson focus plugin (outline only, so editor card styles never match). */
+body.tf-lf-outline-tags .tf-o-red { --tf-o-c: oklch(.64 .21 25); }
+body.tf-lf-outline-tags .tf-o-orange { --tf-o-c: oklch(.72 .17 55); }
+body.tf-lf-outline-tags .tf-o-yellow { --tf-o-c: oklch(.80 .16 88); }
+body.tf-lf-outline-tags .tf-o-green { --tf-o-c: oklch(.68 .17 150); }
+body.tf-lf-outline-tags .tf-o-blue { --tf-o-c: oklch(.62 .17 250); }
+body.tf-lf-outline-tags .tf-o-purple { --tf-o-c: oklch(.60 .19 300); }
+body.tf-lf-outline-tags .tf-o-white { --tf-o-c: oklch(.72 .01 260); }
+
+/* Repeated .tf-o-q is load-bearing: it outranks the per-depth heading colors
+   above, which chain up to six .tree-item-children. */
+body.tf-lf-outline-tags .workspace-leaf-content[data-type="outline"] .tree-item-self.tf-o-q.tf-o-q.tf-o-q.tf-o-q.tf-o-q.tf-o-q.tf-o-q {
+    color: var(--text-normal);
+}
+/* The rail sits on the text block, not the row. Each depth indents the row
+   with its own padding, so a rail on the row would drift away from the text. */
+body.tf-lf-outline-tags .workspace-leaf-content[data-type="outline"] .tree-item-self.tf-o-q > .tree-item-inner {
+    position: relative;
+    padding-inline-start: 11px;
+}
+body.tf-lf-outline-tags .workspace-leaf-content[data-type="outline"] .tree-item-self.tf-o-q > .tree-item-inner::before {
+    content: "";
+    position: absolute;
+    inset-block: 1px;
+    inset-inline-start: 0;
+    inline-size: 4px;
+    border-radius: 2px;
+    background: var(--tf-o-c, var(--text-faint));
+    pointer-events: none;
+}
+body.tf-lf-outline-tags .workspace-leaf-content[data-type="outline"] .tf-o-dot {
+    display: none;
+}
+body.tf-lf-outline-tags .workspace-leaf-content[data-type="outline"] .tf-o-num {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+body.tf-lf-outline-tags .workspace-leaf-content[data-type="outline"] .tf-o-time {
+    flex: 0 0 auto;
+    align-self: flex-start;
+    margin-inline-start: var(--s1);
+    padding: 0 6px;
+    border: var(--border-thin) solid var(--background-modifier-border);
+    border-radius: var(--r1);
+    background: var(--background-secondary);
+    color: var(--text-muted);
+    font-size: .75em;
+    line-height: 1.7;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
 /* Scrollbar Styling */
