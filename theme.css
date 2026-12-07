@@ -396,6 +396,18 @@ settings:
         description: The open callout lifts with a colored ring, folded ones recede, and scripture callouts use a serif face with small verse numbers
         type: class-toggle
         default: false
+    -
+        id: tf-lf-outline-focus
+        title: Outline current-point focus
+        description: In the Outline panel, the item you are on gets a solid accent bar and bold text, its parent headings stay clear as the path back to the top, and everything else dims
+        type: class-toggle
+        default: false
+    -
+        id: tf-lf-outline-compact
+        title: Outline compact indent
+        description: In the Outline panel, nested levels use less indent and tighter rows so long questions wrap less. The guide line shows only on the branch you are in
+        type: class-toggle
+        default: false
 
     -
         id: glass-heading
@@ -8629,6 +8641,44 @@ body:not(.disable-status-bar) .status-bar:hover .status-bar-item button:hover {
 
 .workspace-leaf-content[data-type="outline"] .tree-item-children .tree-item-children .tree-item-children .tree-item-children .tree-item-children>.tree-item>.tree-item-self.is-active {
     background-color: rgba(var(--heading-senary-rgb), var(--tf-tone-active-a));
+}
+
+/* Lesson focus: Outline panel (Style Settings: Focus & calm > Lesson focus)
+   Opacity only, so the per-depth colors above are untouched. */
+body.tf-lf-outline-focus .workspace-leaf-content[data-type="outline"] .tree-item-self {
+    opacity: .45;
+    transition: opacity var(--transition-ui), background-color var(--transition-ui);
+}
+body.tf-lf-outline-focus .workspace-leaf-content[data-type="outline"] .tree-item-self:hover {
+    opacity: .8;
+}
+/* The active item and every ancestor of it */
+body.tf-lf-outline-focus .workspace-leaf-content[data-type="outline"] .tree-item:has(.tree-item-self.is-active) > .tree-item-self {
+    opacity: 1;
+}
+body.tf-lf-outline-focus .workspace-leaf-content[data-type="outline"] .tree-item-self.is-active {
+    opacity: 1;
+    font-weight: var(--font-semibold, 600);
+    box-shadow: inset 3px 0 0 var(--interactive-accent);
+}
+
+body.tf-lf-outline-compact .workspace-leaf-content[data-type="outline"] {
+    --outline-item-spacing: 1px;
+}
+body.tf-lf-outline-compact .workspace-leaf-content[data-type="outline"] .tree-item-children {
+    margin-inline-start: 6px;
+    padding-inline-start: 6px;
+    border-inline-start-color: transparent;
+}
+body.tf-lf-outline-compact .workspace-leaf-content[data-type="outline"] .tree-item:has(.tree-item-self.is-active) > .tree-item-children {
+    border-inline-start-color: rgba(var(--primary-color-rgb), .18);
+}
+body.tf-lf-outline-compact .workspace-leaf-content[data-type="outline"] .tree-item-self {
+    padding-block: 2px;
+}
+body.tf-lf-outline-compact .workspace-leaf-content[data-type="outline"] .tree-item-inner {
+    line-height: 1.3;
+    padding-inline-end: var(--s1);
 }
 
 /* Scrollbar Styling */
