@@ -365,6 +365,37 @@ settings:
         description: Escape hatch — show ribbon and status bar even in Deep focus mode. Palette and heading changes stay active.
         type: class-toggle
         default: false
+    -
+        id: lesson-focus-heading
+        title: Lesson focus (teaching)
+        description: Visual anchors for teaching from notes. The colored question cards and time chips need the TerraFlow lesson focus plugin enabled.
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: tf-lf-questions
+        title: Question cards
+        description: Headings that start with a colored circle (red, yellow, purple, white, blue, green, orange) become cards with a rail in that color, and the question number becomes a colored badge
+        type: class-toggle
+        default: false
+    -
+        id: tf-lf-hide-dot
+        title: Hide the circle in question cards
+        description: Hides the colored circle at the start of a question heading, since the card color shows it. In the editor it stays visible on the line you are editing. Turn on Question cards too
+        type: class-toggle
+        default: false
+    -
+        id: tf-lf-chapters
+        title: Chapter bands
+        description: Level 2 headings become a tinted band, the "1 / 4" number becomes a badge, and a trailing "(6 → 32)" shows as a time chip
+        type: class-toggle
+        default: false
+    -
+        id: tf-lf-callouts
+        title: Callout focus
+        description: The open callout lifts with a colored ring, folded ones recede, and scripture callouts use a serif face with small verse numbers
+        type: class-toggle
+        default: false
 
     -
         id: glass-heading
@@ -14684,4 +14715,198 @@ body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view, .cm
 }
 body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view, .cm-embed-block) table tbody tr:last-child :is(th, td) {
     border-bottom-width: 0 !important;
+}
+
+/* ==========================================================================
+   Lesson focus (Style Settings: Focus & calm > Lesson focus)
+   Classes tf-q, tf-q-<color> and tf-time are added by the TerraFlow lesson
+   focus plugin. Without it, only the list, emphasis and callout options work.
+   ========================================================================== */
+
+/* 1. Question cards */
+body.tf-lf-questions .tf-q-red { --tf-q-c: oklch(.64 .21 25); --tf-q-pill: oklch(.55 .21 25); --tf-q-ink: #fff; }
+body.tf-lf-questions .tf-q-orange { --tf-q-c: oklch(.72 .17 55); --tf-q-pill: oklch(.57 .15 50); --tf-q-ink: #fff; }
+body.tf-lf-questions .tf-q-yellow { --tf-q-c: oklch(.80 .16 88); --tf-q-pill: oklch(.55 .13 82); --tf-q-ink: #fff; }
+body.tf-lf-questions .tf-q-green { --tf-q-c: oklch(.68 .17 150); --tf-q-pill: oklch(.52 .15 150); --tf-q-ink: #fff; }
+body.tf-lf-questions .tf-q-blue { --tf-q-c: oklch(.62 .17 250); --tf-q-pill: oklch(.52 .18 255); --tf-q-ink: #fff; }
+body.tf-lf-questions .tf-q-purple { --tf-q-c: oklch(.60 .19 300); --tf-q-pill: oklch(.50 .20 300); --tf-q-ink: #fff; }
+body.tf-lf-questions .tf-q-white { --tf-q-c: oklch(.72 .01 260); --tf-q-pill: oklch(.50 .01 260); --tf-q-ink: #fff; }
+
+/* The heading style (Pass etc.) paints its own badge on the heading or on the
+   inner .cm-header span. Tripled classes beat it at 0,5,1; keep them. */
+body.tf-lf-questions.tf-lf-questions .tf-q.tf-q.tf-q {
+    position: relative;
+    margin-block: 1.4em .5em;
+    padding: .55em .9em .55em 1.25em;
+    background: color-mix(in srgb, var(--tf-q-c, var(--text-faint)) 10%, var(--background-primary));
+    border: 1px solid color-mix(in srgb, var(--tf-q-c, var(--text-faint)) 30%, transparent);
+    border-radius: var(--r4);
+    box-shadow: none;
+    backdrop-filter: none;
+    display: block;
+    inline-size: auto;
+    font-size: 1.12em;
+    line-height: 1.4;
+}
+/* Obsidian zeroes padding-top on a heading that follows an empty line after
+   another heading (specificity 0,8,0). !important is load-bearing here. */
+body.tf-lf-questions .cm-line.tf-q {
+    padding-block-start: .55em !important;
+}
+body.tf-lf-chapters .cm-line.HyperMD-header-2 {
+    padding-block-start: .45em !important;
+    padding-block-end: .68em !important;
+}
+body.tf-lf-questions.tf-lf-questions .tf-q.tf-q .cm-header.cm-header {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+body.tf-lf-questions .tf-q::after {
+    content: "";
+    position: absolute;
+    inset-block: .5em;
+    inset-inline-start: .45em;
+    inline-size: 4px;
+    border-radius: 2px;
+    background: var(--tf-q-c, var(--text-faint));
+    pointer-events: none;
+}
+
+body.tf-lf-questions.tf-lf-hide-dot .tf-dot {
+    display: none;
+}
+body.tf-lf-questions.tf-lf-hide-dot .cm-line.cm-active .tf-dot {
+    display: inline;
+}
+
+/* 2. Chapter bands and time chips */
+body.tf-lf-chapters.tf-lf-chapters :is(.markdown-rendered, .markdown-preview-view) h2:not(.tf-x):not(.tf-x),
+body.tf-lf-chapters.tf-lf-chapters .HyperMD-header-2.HyperMD-header-2.HyperMD-header-2 {
+    margin-block: 1.6em .8em;
+    padding: .45em .9em;
+    background: color-mix(in srgb, var(--interactive-accent) 12%, var(--background-primary));
+    border: 1px solid color-mix(in srgb, var(--interactive-accent) 30%, transparent);
+    border-radius: var(--r4);
+    box-shadow: none;
+    backdrop-filter: none;
+    display: block;
+    inline-size: auto;
+    color: color-mix(in srgb, var(--interactive-accent) 70%, var(--text-normal));
+}
+body.tf-lf-chapters.tf-lf-chapters .HyperMD-header-2.HyperMD-header-2 .cm-header-2.cm-header-2 {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    line-height: 1.3;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+body:is(.tf-lf-chapters, .tf-lf-questions) .tf-time {
+    display: inline-block;
+    margin-inline-start: .8em;
+    padding: .2em .85em;
+    border: 1px solid color-mix(in srgb, var(--interactive-accent) 35%, transparent);
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--interactive-accent) 16%, var(--background-primary));
+    color: color-mix(in srgb, var(--interactive-accent) 75%, var(--text-normal));
+    font-size: .58em;
+    font-weight: 600;
+    letter-spacing: .03em;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+body:is(.tf-lf-chapters, .tf-lf-questions) .tf-time::after {
+    content: " min";
+    font-weight: 500;
+    color: color-mix(in srgb, currentColor 65%, transparent);
+}
+body:is(.tf-lf-chapters, .tf-lf-questions) .tf-tp {
+    display: none;
+}
+body:is(.tf-lf-chapters, .tf-lf-questions) .cm-line.cm-active .tf-tp {
+    display: inline;
+}
+
+/* In the editor the heading span is inline-flex, so vertical-align is ignored. */
+body:is(.tf-lf-chapters, .tf-lf-questions) .cm-line .tf-time {
+    align-self: center;
+    vertical-align: baseline;
+}
+
+/* Question text takes the card's hue. Lightness is fixed per mode (dark text
+   on light cards, light text on dark cards) so contrast stays above 7:1. */
+body.tf-lf-questions.theme-dark  { --tf-q-text-l: .90; }
+body.tf-lf-questions.theme-light { --tf-q-text-l: .32; }
+body.tf-lf-questions.tf-lf-questions .tf-q.tf-q.tf-q,
+body.tf-lf-questions.tf-lf-questions .tf-q.tf-q .cm-header.cm-header {
+    color: oklch(from var(--tf-q-c, var(--text-normal)) var(--tf-q-text-l, .5) min(c, .1) h);
+}
+
+/* Question and section numbers (the plugin wraps "01" and "1 / 4" in .tf-num).
+   Every pill is dark enough for white text (4.5:1 or more). */
+body.tf-lf-questions .tf-q .tf-num,
+body.tf-lf-chapters :is(.markdown-rendered h2, .HyperMD-header-2) .tf-num {
+    display: inline-block;
+    margin-inline-end: .5em;
+    padding: .02em .6em;
+    border-radius: 99px;
+    font-size: .92em;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+    text-shadow: none;
+}
+body.tf-lf-questions .tf-q .tf-num {
+    background: var(--tf-q-pill, var(--text-faint));
+    color: var(--tf-q-ink, #fff);
+}
+body.tf-lf-chapters :is(.markdown-rendered h2, .HyperMD-header-2) .tf-num {
+    background: oklch(from var(--interactive-accent) .45 min(c, .18) h);
+    color: #fff;
+}
+
+/* 3. Callout focus */
+body.tf-lf-callouts .callout.is-collapsed:not(.callout .callout) {
+    opacity: .84;
+    filter: saturate(.8);
+}
+body.tf-lf-callouts .callout.is-collapsed:not(.callout .callout):hover {
+    opacity: 1;
+    filter: none;
+}
+body.tf-lf-callouts .callout:not(.is-collapsed):not(.callout .callout) {
+    box-shadow:
+        0 0 0 1.5px color-mix(in srgb, var(--callout-color) 55%, transparent),
+        0 8px 24px color-mix(in srgb, var(--callout-color) 22%, transparent),
+        var(--tf-pass-shadow, 0 0 #0000);
+}
+@media (prefers-reduced-motion: no-preference) {
+    body.tf-lf-callouts .callout:not(.callout .callout) {
+        transition: opacity .2s ease, filter .2s ease, box-shadow .2s ease;
+    }
+}
+body.tf-lf-callouts .callout[data-callout="cite"] > .callout-content {
+    font-family: Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    font-size: 1.04em;
+    line-height: 1.7;
+}
+body.tf-lf-callouts .callout[data-callout="cite"] strong {
+    margin-inline-end: .2em;
+    font-family: var(--font-interface);
+    font-size: .72em;
+    font-weight: 600;
+    vertical-align: .2em;
+    color: var(--interactive-accent);
 }
