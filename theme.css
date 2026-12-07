@@ -8665,7 +8665,7 @@ body.tf-lf-outline-focus .workspace-leaf-content[data-type="outline"] .tree-item
 body.tf-lf-outline-focus .workspace-leaf-content[data-type="outline"] .tree-item-self.is-active {
     opacity: 1;
     font-weight: var(--font-semibold, 600);
-    box-shadow: inset 3px 0 0 var(--interactive-accent);
+    box-shadow: inset 3px 0 0 currentColor;
 }
 
 body.tf-lf-outline-compact .workspace-leaf-content[data-type="outline"] {
@@ -8701,6 +8701,13 @@ body.tf-lf-outline-tags .tf-o-white { --tf-o-c: oklch(.72 .01 260); }
    above, which chain up to six .tree-item-children. */
 body.tf-lf-outline-tags .workspace-leaf-content[data-type="outline"] .tree-item-self.tf-o-q.tf-o-q.tf-o-q.tf-o-q.tf-o-q.tf-o-q.tf-o-q {
     color: var(--text-normal);
+}
+/* Active question with the focus option: text, wash and left curve all take the
+   question color. Repeated .tf-o-q outranks the per-depth rules above. */
+body.tf-lf-outline-focus.tf-lf-outline-tags .workspace-leaf-content[data-type="outline"] .tree-item-self.tf-o-q.tf-o-q.tf-o-q.tf-o-q.tf-o-q.tf-o-q.tf-o-q.is-active {
+    color: var(--tf-o-c, var(--text-normal));
+    background-color: color-mix(in srgb, var(--tf-o-c, var(--text-normal)) 12%, transparent);
+    box-shadow: inset 3px 0 0 var(--tf-o-c, currentColor);
 }
 /* The rail sits on the text block, not the row. Each depth indents the row
    with its own padding, so a rail on the row would drift away from the text. */
