@@ -14872,6 +14872,18 @@ body.tf-lf-questions .tf-q .tf-num {
     background: var(--tf-q-pill, var(--text-faint));
     color: var(--tf-q-ink, #fff);
 }
+/* Labels such as "(B)" after the number */
+body.tf-lf-questions .tf-q .tf-lab {
+    display: inline-block;
+    margin-inline-end: .5em;
+    padding: .02em .5em;
+    border: 1px solid color-mix(in srgb, var(--tf-q-c, var(--text-faint)) 55%, transparent);
+    border-radius: 6px;
+    font-size: .8em;
+    font-weight: 700;
+    line-height: 1.35;
+    vertical-align: .05em;
+}
 body.tf-lf-chapters :is(.markdown-rendered h2, .HyperMD-header-2) .tf-num {
     background: oklch(from var(--interactive-accent) .45 min(c, .18) h);
     color: #fff;
