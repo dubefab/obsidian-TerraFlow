@@ -1747,19 +1747,19 @@ body {
     --code-tag: #5A4A81;
     --code-value: #5A4A81;
     --heading-primary: #5a3f7d;
-    --heading-secondary: #a896f0;
+    --heading-secondary: #787BD2;
     --heading-tertiary: #5885AF;
-    --heading-quaternary: #d66f88;
+    --heading-quaternary: #CB657E;
     --heading-quinary: #8854d0;
     --heading-senary: #3c40c6;
     --heading-primary-rgb: 90, 63, 125;
-    --heading-secondary-rgb: 168, 150, 240;
+    --heading-secondary-rgb: 120, 123, 210;
     --heading-tertiary-rgb: 88, 133, 175;
-    --heading-quaternary-rgb: 214, 111, 136;
+    --heading-quaternary-rgb: 203, 101, 126;
     --heading-quinary-rgb: 136, 84, 208;
     --heading-senary-rgb: 60, 64, 198;
-    --callout-note: #d8b55d;
-    --callout-note-rgb: 216, 181, 93;
+    --callout-note: #AF8D32;
+    --callout-note-rgb: 175, 141, 50;
     --callout-info: #5885AF;
     --callout-info-rgb: 88, 133, 175;
     --callout-warning: #C67D3D;
@@ -12473,8 +12473,8 @@ body.focus-mode.callout-style-band .callout {
 body {
     --tf-pass-light: .95;
     --tf-pass-shade: .92;
-    --tf-pass-c-lit: .045;
-    --tf-pass-c-face: .035;
+    --tf-pass-c-lit: .028;
+    --tf-pass-c-face: .02;
     --tf-pass-boost-lit: .6;
     --tf-pass-boost-face: .5;
     --tf-pass-edge-mix: 22%;
@@ -12493,8 +12493,8 @@ body {
 body.theme-dark {
     --tf-pass-light: .31;
     --tf-pass-shade: .26;
-    --tf-pass-c-lit: .05;
-    --tf-pass-c-face: .04;
+    --tf-pass-c-lit: .032;
+    --tf-pass-c-face: .025;
     --tf-pass-edge-mix: 28%;
     --tf-pass-ink: #dcd8e2;
     --tf-pass-text-mix: 25%;
@@ -15027,6 +15027,15 @@ body.tf-lf-callouts .callout:not(.is-collapsed):not(.callout .callout) {
         0 0 0 1.5px color-mix(in srgb, var(--callout-color) 55%, transparent),
         0 8px 24px color-mix(in srgb, var(--callout-color) 22%, transparent),
         var(--tf-pass-shadow, 0 0 #0000);
+}
+/* Stacked Pass Stack decks paint the surface on ::after and zero the
+   callout's own shadow (see the .cm-callout deck rule), so the ring goes
+   on ::after there. !important beats that deck rule. */
+body.tf-lf-callouts .callout:not(.is-collapsed):not(.callout .callout)::after {
+    box-shadow:
+        0 0 0 1.5px color-mix(in srgb, var(--callout-color) 55%, transparent),
+        0 8px 24px color-mix(in srgb, var(--callout-color) 22%, transparent),
+        var(--tf-pass-shadow) !important;
 }
 @media (prefers-reduced-motion: no-preference) {
     body.tf-lf-callouts .callout:not(.callout .callout) {
