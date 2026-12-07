@@ -14867,6 +14867,10 @@ body.tf-lf-chapters :is(.markdown-rendered h2, .HyperMD-header-2) .tf-num {
     font-variant-numeric: tabular-nums;
     line-height: 1.35;
     text-shadow: none;
+    /* The heading span is a flex box in the editor. Never let a long question squeeze the pill. */
+    flex: none;
+    align-self: flex-start;
+    white-space: nowrap;
 }
 body.tf-lf-questions .tf-q .tf-num {
     background: var(--tf-q-pill, var(--text-faint));
@@ -14883,6 +14887,9 @@ body.tf-lf-questions .tf-q .tf-lab {
     font-weight: 700;
     line-height: 1.35;
     vertical-align: .05em;
+    flex: none;
+    align-self: flex-start;
+    white-space: nowrap;
 }
 body.tf-lf-chapters :is(.markdown-rendered h2, .HyperMD-header-2) .tf-num {
     background: oklch(from var(--interactive-accent) .45 min(c, .18) h);
