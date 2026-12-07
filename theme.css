@@ -14915,6 +14915,9 @@ body.tf-lf-callouts .callout[data-callout="cite"] > .callout-content {
     line-height: 1.7;
 }
 body.tf-lf-callouts .callout[data-callout="cite"] strong {
+    font-weight: 700;
+}
+body.tf-lf-callouts .callout[data-callout="cite"] .tf-vn {
     margin-inline-end: .2em;
     font-family: var(--font-interface);
     font-size: .72em;
