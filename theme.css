@@ -368,32 +368,32 @@ settings:
     -
         id: lesson-focus-heading
         title: Lesson focus (teaching)
-        description: Visual anchors for teaching from notes. The colored question cards and time chips need the TerraFlow lesson focus plugin enabled.
+        description: Visual anchors for teaching from notes. Options marked [plugin] need the free TerraFlow lesson focus plugin, which tags heading circles, numbers and time ranges so the theme can style them. Install it with BRAT from github.com/dubefab/obsidian-terraflow-lesson
         type: heading
         level: 2
         collapsed: true
     -
         id: tf-lf-questions
-        title: Question cards
+        title: Question cards [plugin]
         description: Headings that start with a colored circle (red, yellow, purple, white, blue, green, orange) become cards with a rail in that color, and the question number becomes a colored badge
         type: class-toggle
         default: false
     -
         id: tf-lf-hide-dot
-        title: Hide the circle in question cards
+        title: Hide the circle in question cards [plugin]
         description: Hides the colored circle at the start of a question heading, since the card color shows it. In the editor it stays visible on the line you are editing. Turn on Question cards too
         type: class-toggle
         default: false
     -
         id: tf-lf-chapters
         title: Chapter bands
-        description: Level 2 headings become a tinted band, the "1 / 4" number becomes a badge, and a trailing "(6 → 32)" shows as a time chip
+        description: Level 2 headings become a tinted band, the "1 / 4" number becomes a badge, and a trailing "(6 → 32)" shows as a time chip. The band works alone. The badge and time chip need the plugin
         type: class-toggle
         default: false
     -
         id: tf-lf-callouts
         title: Callout focus
-        description: The open callout lifts with a colored ring, folded ones recede, and scripture callouts use a serif face with small verse numbers
+        description: The open callout lifts with a colored ring, folded ones recede, and scripture callouts use a serif face with small verse numbers. The verse numbers need the plugin
         type: class-toggle
         default: false
     -
@@ -410,7 +410,7 @@ settings:
         default: false
     -
         id: tf-lf-outline-tags
-        title: Outline question rails and time badges
+        title: Outline question rails and time badges [plugin]
         description: In the Outline panel, a colored circle becomes a rail in that color, the question number turns muted, text goes neutral, and a trailing "(5 > 25)" becomes a small badge on the right. Needs the TerraFlow lesson focus plugin (0.7.0 or later)
         type: class-toggle
         default: false
