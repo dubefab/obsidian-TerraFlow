@@ -12871,6 +12871,30 @@ body.theme-dark.heading-style-liquid .markdown-source-view.mod-cm6 .cm-line [cla
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22);
 }
 
+/* Bold inside a heading. Headings are already semibold (600, H3 700), so
+   bold at 700 barely showed in reading mode and not at all in Live Preview,
+   where the heading rule outranked .cm-strong and left it at 600. Bold now
+   sits 200 above its heading's weight: 800, H3 900 (800 with Even heading
+   steps), Glass H6 900. Inter and the system font both carry 100-900. */
+body {
+    --tf-heading-strong: 800;
+}
+
+:is(.markdown-rendered, .markdown-preview-view) :is(h1, h2, h3, h4, h5, h6) :is(strong, b),
+body .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"].cm-strong {
+    font-weight: var(--tf-heading-strong);
+}
+
+:is(.markdown-rendered, .markdown-preview-view) h3 :is(strong, b),
+body .markdown-source-view.mod-cm6 .cm-line .cm-header-3.cm-strong {
+    font-weight: min(900, calc(var(--tf-h3-weight) + 200));
+}
+
+body.heading-style-glass :is(.markdown-rendered, .markdown-preview-view) h6 :is(strong, b),
+body.heading-style-glass .markdown-source-view.mod-cm6 .cm-line .cm-header-6.cm-strong {
+    font-weight: 900;
+}
+
 /* Strikethrough in a heading: the heading's background-image (sheen or
    Pass gradient) replaces the animated strike line, and layering the two
    breaks the strike-draw animation (it sizes every layer). Use a plain
