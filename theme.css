@@ -338,7 +338,7 @@ settings:
     -
         id: tf-reading-surface
         title: Reading surface
-        description: Change the page in Reading view, Live Preview and Source mode. Deep focus and high contrast keep their own backgrounds.
+        description: Change the page in Reading view, Live Preview and Source mode. Deep focus keeps its own background. High contrast keeps warmth and Desk Lamp but drops the grain.
         type: heading
         level: 3
         collapsed: true
@@ -11233,13 +11233,20 @@ body.smooth-caret .cm-editor .cm-cursor-primary {
             rgb(255 230 190 / 1.5%), transparent 55%, rgb(0 0 0 / 9%) 100%);
     }
 
-    body.tf-warm-paper:not(.focus-mode, .high-contrast, .print)
+    body.tf-warm-paper:not(.focus-mode, .print)
     .workspace-split.mod-root .workspace-leaf-content[data-type="markdown"] {
         --background-primary: var(--tf-page-base);
         --card-bg: var(--tf-page-base);
     }
 
-    body:is(.tf-paper-fine, .tf-paper-bold, .tf-desk-lamp:not(.is-mobile, .is-tablet, .is-phone)):not(.focus-mode, .high-contrast, .print)
+    /* High contrast keeps warmth (lightness is unchanged) and the lamp
+       (card edges only), but not the grain, which lowers contrast. */
+    body.high-contrast:is(.tf-paper-fine, .tf-paper-bold) {
+        --tf-page-grain: linear-gradient(transparent, transparent);
+        --tf-page-grain-size: 100% 100%;
+    }
+
+    body:is(.tf-paper-fine, .tf-paper-bold, .tf-desk-lamp:not(.is-mobile, .is-tablet, .is-phone)):not(.focus-mode, .print)
     .workspace-split.mod-root .workspace-leaf-content[data-type="markdown"] {
         background-image: var(--tf-page-lamp, linear-gradient(transparent, transparent)), var(--tf-page-grain, linear-gradient(transparent, transparent));
         background-size: 100% 100%, var(--tf-page-grain-size, 100% 100%);
