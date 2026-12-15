@@ -11246,7 +11246,7 @@ body.smooth-caret .cm-editor .cm-cursor-primary {
         --tf-page-grain-size: 100% 100%;
     }
 
-    body:is(.tf-paper-fine, .tf-paper-bold, .tf-desk-lamp:not(.is-mobile, .is-tablet, .is-phone)):not(.focus-mode, .print)
+    body:where(:not(.is-ios.is-tablet)):is(.tf-paper-fine, .tf-paper-bold, .tf-desk-lamp:not(.is-mobile, .is-tablet, .is-phone)):not(.focus-mode, .print)
     .workspace-split.mod-root .workspace-leaf-content[data-type="markdown"] {
         background-image: var(--tf-page-lamp, linear-gradient(transparent, transparent)), var(--tf-page-grain, linear-gradient(transparent, transparent));
         background-size: 100% 100%, var(--tf-page-grain-size, 100% 100%);
@@ -13800,20 +13800,20 @@ body.scroll-edge-fade:where(:not(.is-ios.is-tablet)) .workspace-leaf-content[dat
        an inactive timeline, which leaves its bar at the un-animated
        base state of scaleX(0). Notes too short to scroll also produce
        an inactive timeline, so no bar appears. */
-    body.scroll-progress:not(.focus-mode):not(.disable-ui-animations) .workspace-leaf-content[data-type="markdown"] {
+    body.scroll-progress:where(:not(.is-ios.is-tablet)):not(.focus-mode):not(.disable-ui-animations) .workspace-leaf-content[data-type="markdown"] {
         timeline-scope: --tf-scroll-lp, --tf-scroll-rv;
     }
 
-    body.scroll-progress:not(.focus-mode):not(.disable-ui-animations) .workspace-leaf-content[data-type="markdown"] .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller {
+    body.scroll-progress:where(:not(.is-ios.is-tablet)):not(.focus-mode):not(.disable-ui-animations) .workspace-leaf-content[data-type="markdown"] .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller {
         scroll-timeline: --tf-scroll-lp block;
     }
 
-    body.scroll-progress:not(.focus-mode):not(.disable-ui-animations) .workspace-leaf-content[data-type="markdown"] .markdown-reading-view > .markdown-preview-view {
+    body.scroll-progress:where(:not(.is-ios.is-tablet)):not(.focus-mode):not(.disable-ui-animations) .workspace-leaf-content[data-type="markdown"] .markdown-reading-view > .markdown-preview-view {
         scroll-timeline: --tf-scroll-rv block;
     }
 
-    body.scroll-progress:not(.focus-mode):not(.disable-ui-animations) .workspace-leaf-content[data-type="markdown"] .view-header::before,
-    body.scroll-progress:not(.focus-mode):not(.disable-ui-animations) .workspace-leaf-content[data-type="markdown"] .view-header::after {
+    body.scroll-progress:where(:not(.is-ios.is-tablet)):not(.focus-mode):not(.disable-ui-animations) .workspace-leaf-content[data-type="markdown"] .view-header::before,
+    body.scroll-progress:where(:not(.is-ios.is-tablet)):not(.focus-mode):not(.disable-ui-animations) .workspace-leaf-content[data-type="markdown"] .view-header::after {
         content: '';
         position: absolute;
         left: 0;
@@ -13828,11 +13828,11 @@ body.scroll-edge-fade:where(:not(.is-ios.is-tablet)) .workspace-leaf-content[dat
         animation: tf-scroll-progress linear both;
     }
 
-    body.scroll-progress:not(.focus-mode):not(.disable-ui-animations) .workspace-leaf-content[data-type="markdown"] .view-header::before {
+    body.scroll-progress:where(:not(.is-ios.is-tablet)):not(.focus-mode):not(.disable-ui-animations) .workspace-leaf-content[data-type="markdown"] .view-header::before {
         animation-timeline: --tf-scroll-lp;
     }
 
-    body.scroll-progress:not(.focus-mode):not(.disable-ui-animations) .workspace-leaf-content[data-type="markdown"] .view-header::after {
+    body.scroll-progress:where(:not(.is-ios.is-tablet)):not(.focus-mode):not(.disable-ui-animations) .workspace-leaf-content[data-type="markdown"] .view-header::after {
         animation-timeline: --tf-scroll-rv;
     }
 
@@ -15362,4 +15362,33 @@ body.tf-lf-callouts .callout[data-callout="cite"] .tf-vn {
     font-weight: 600;
     vertical-align: .2em;
     color: var(--interactive-accent);
+}
+
+
+/* iPad scrolling: layered important rules beat the theme's unlayered
+   variants. Preserve native scrolling, editor geometry and icon masks. */
+@media screen {
+    @layer tf-ipad {
+        body.is-ios.is-tablet .workspace-leaf-content[data-type="markdown"],
+        body.is-ios.is-tablet .workspace-leaf-content[data-type="markdown"] *,
+        body.is-ios.is-tablet .workspace-leaf-content[data-type="markdown"] *::before,
+        body.is-ios.is-tablet .workspace-leaf-content[data-type="markdown"] *::after {
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+            filter: none !important;
+            box-shadow: none !important;
+            text-shadow: none !important;
+            animation: none !important;
+            transition: none !important;
+            will-change: auto !important;
+        }
+
+        body.is-ios.is-tablet.focus-grid .cm-editor {
+            background-image: none !important;
+        }
+
+        body.is-ios.is-tablet.tf-lf-callouts .callout.is-collapsed {
+            opacity: 1 !important;
+        }
+    }
 }
