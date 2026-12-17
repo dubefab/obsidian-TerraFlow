@@ -12870,6 +12870,40 @@ body.callout-style-pass-stack .markdown-source-view.mod-cm6 .cm-content > .cm-ca
     padding-inline-start: 0;
 }
 
+/* Live Preview splits a heading at bold, italic or links into several
+   inline spans. A wrapped inline span draws its chip one line box at a
+   time, so a long split heading broke into separate pieces. When a
+   heading is split, the line draws the one chip and the pieces go flat. */
+.heading-style-pass .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1 { --h-color: var(--heading-primary); }
+.heading-style-pass .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 { --h-color: var(--heading-secondary); }
+.heading-style-pass .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3 { --h-color: var(--heading-tertiary); }
+.heading-style-pass .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-4 { --h-color: var(--heading-quaternary); }
+.heading-style-pass .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-5 { --h-color: var(--heading-quinary); }
+.heading-style-pass .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-6 { --h-color: var(--heading-senary); }
+
+.heading-style-pass .markdown-source-view.mod-cm6 .cm-line.HyperMD-header:has([class*="cm-header-"] ~ [class*="cm-header-"]) {
+    --tf-pass-lit: oklch(from var(--h-color) var(--tf-pass-light) min(var(--tf-pass-c-lit), calc(c * var(--tf-pass-boost-lit))) h / 1);
+    --tf-pass-face: oklch(from var(--h-color) var(--tf-pass-shade) min(var(--tf-pass-c-face), calc(c * var(--tf-pass-boost-face))) h / 1);
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    box-sizing: border-box;
+    background: linear-gradient(115deg, var(--tf-pass-lit), var(--tf-pass-face) 85%) var(--tf-pass-face);
+    border: 1px solid color-mix(in srgb, var(--h-color) var(--tf-pass-edge-mix), var(--tf-pass-face));
+    border-radius: var(--r4);
+    box-shadow: var(--tf-pass-shadow);
+    padding: .3em .75em;
+}
+
+.heading-style-pass .markdown-source-view.mod-cm6 .cm-line.HyperMD-header:has([class*="cm-header-"] ~ [class*="cm-header-"]) [class*="cm-header-"] {
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    line-height: var(--line-tight) !important;
+}
+
 /* ============================== */
 /*   JOINED INLINE PIECES (editor) */
 /* ============================== */
