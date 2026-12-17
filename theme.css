@@ -15211,8 +15211,11 @@ body.tf-lf-questions .tf-q-purple { --tf-q-c: oklch(.60 .19 300); --tf-q-pill: o
 body.tf-lf-questions .tf-q-white { --tf-q-c: oklch(.72 .01 260); --tf-q-pill: oklch(.50 .01 260); --tf-q-ink: #fff; }
 
 /* The heading style (Pass etc.) paints its own badge on the heading or on the
-   inner .cm-header span. Tripled classes beat it at 0,5,1; keep them. */
-body.tf-lf-questions.tf-lf-questions .tf-q.tf-q.tf-q {
+   inner .cm-header span. Tripled classes beat it at 0,5,1; keep them.
+   A Live Preview heading split by bold or a link gets Pass's line-level chip
+   (.cm-line.HyperMD-header:has(...), 0,7,0), so the editor line needs 0,8,1. */
+body.tf-lf-questions.tf-lf-questions .tf-q.tf-q.tf-q,
+body.tf-lf-questions.tf-lf-questions .markdown-source-view.mod-cm6 .cm-line.tf-q.tf-q.tf-q {
     --tf-split-leading: 1.4; /* The card already provides padding. */
     position: relative;
     margin-block: 1.4em .5em;
@@ -15327,6 +15330,7 @@ body:is(.tf-lf-chapters, .tf-lf-questions) .cm-line .tf-time {
 body.tf-lf-questions.theme-dark  { --tf-q-text-l: .90; }
 body.tf-lf-questions.theme-light { --tf-q-text-l: .32; }
 body.tf-lf-questions.tf-lf-questions .tf-q.tf-q.tf-q,
+body.tf-lf-questions.tf-lf-questions .markdown-source-view.mod-cm6 .cm-line.tf-q.tf-q.tf-q,
 body.tf-lf-questions.tf-lf-questions .tf-q.tf-q .cm-header.cm-header {
     color: oklch(from var(--tf-q-c, var(--text-normal)) var(--tf-q-text-l, .5) min(c, .1) h);
 }
