@@ -4450,8 +4450,10 @@ body.tf-heading-even {
     display: inline-block;
 }
 
-body:not(.is-mobile) :is(.markdown-preview-view, .markdown-reading-view) :is(h1, h2, h3, h4, h5, h6),
-body:not(.is-mobile) .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"] {
+/* Reading view only. In the editor, translateZ put each heading span on
+   its own GPU layer, which painted the heading background over the native
+   caret, so the cursor vanished inside pass headings. */
+body:not(.is-mobile) :is(.markdown-preview-view, .markdown-reading-view) :is(h1, h2, h3, h4, h5, h6) {
     transform: translateZ(0);
 }
 
@@ -4567,9 +4569,10 @@ body:not(.is-mobile) .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"
     box-shadow: none !important;
 }
 
-/* Heading Fold Indicator */
+/* Heading Fold Indicator. The editor indicator sits on the .cm-line, so
+   heading spans stay unpositioned: a positioned chip span with a
+   background painted over the native caret. */
 .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
-.markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"],
 .markdown-source-view.mod-cm6 .cm-line {
     position: relative !important;
     overflow: visible !important;
@@ -12933,8 +12936,20 @@ body .markdown-source-view.mod-cm6 .cm-line span:is(.cm-highlight, [class*="cm-h
 /* Keep a single badge intact. When CodeMirror splits it at formatting
    boundaries, let words wrap across spans instead of moving whole runs.
    Inline padding does not reserve line height, so allow for the badge. */
+/* Hover brightness and hover lift put the chip on its own layer, which
+   paints over the caret again while the mouse rests on the heading being
+   edited. The line holding the cursor skips them. */
+body .markdown-source-view.mod-cm6 .cm-line.cm-active [class*="cm-header-"] {
+    transform: none !important;
+    filter: none !important;
+}
+
 body .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"] {
     display: inline-block;
+    /* A positioned chip span with a background paints over the native
+       caret, so the cursor vanished in headings. Nothing in the editor
+       anchors to the span (the fold indicator sits on the .cm-line). */
+    position: static;
 }
 
 body .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"]:is(:has(~ [class*="cm-header-"]), [class*="cm-header-"] ~ *) {
