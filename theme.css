@@ -3949,33 +3949,33 @@ body:not(.is-phone).layout-card .workspace-tab-header {
     transition: background-color var(--transition-ui), transform var(--transition-ui), box-shadow var(--transition-ui), border-radius var(--transition-ui);
 }
 
-body:not(.is-phone).layout-card:not(.tf-liquid-chrome) .workspace-tab-header {
+body:not(.is-phone).layout-card:not(.tf-liquid-chrome):where(:not(.clean-theme)) .workspace-tab-header {
     background-color: rgba(var(--background-secondary-rgb), .3);
 }
 
 /* Contrast boost (when depth shadows disabled) */
-body:not(.is-phone):not(.depth-shadows).layout-card:not(.tf-liquid-chrome) .workspace-tab-header {
+body:not(.is-phone):not(.depth-shadows).layout-card:not(.tf-liquid-chrome):where(:not(.clean-theme)) .workspace-tab-header {
     background-color: rgba(var(--background-secondary-rgb), .2) !important;
 }
 
-body:not(.is-phone):not(.depth-shadows).layout-card:not(.tf-liquid-chrome) .workspace-tab-header.is-active {
+body:not(.is-phone):not(.depth-shadows).layout-card:not(.tf-liquid-chrome):where(:not(.clean-theme)) .workspace-tab-header.is-active {
     background-color: var(--background-primary) !important;
     border: none !important;
     box-shadow: 0 0 20px rgba(var(--primary-color-rgb), 0.15);
 }
 
 /* Elevated active tab (when depth shadows enabled) */
-body:not(.is-phone).depth-shadows.layout-card:not(.tf-liquid-chrome) .workspace-tab-header {
+body:not(.is-phone).depth-shadows.layout-card:not(.tf-liquid-chrome):where(:not(.clean-theme)) .workspace-tab-header {
     background-color: rgba(var(--background-secondary-rgb), .3);
 }
 
-body:not(.is-phone).depth-shadows.layout-card:not(.tf-liquid-chrome) .workspace-tab-header.is-active {
+body:not(.is-phone).depth-shadows.layout-card:not(.tf-liquid-chrome):where(:not(.clean-theme)) .workspace-tab-header.is-active {
     background-color: var(--background-primary) !important;
     border: none !important;
     transform: translateY(-1px) !important;
 }
 
-body:not(.is-phone).depth-shadows.layout-card .workspace-tab-header:not(.is-active):hover {
+body:not(.is-phone).depth-shadows.layout-card:where(:not(.clean-theme)) .workspace-tab-header:not(.is-active):hover {
     background-color: var(--tf-tone-hover);
 }
 
@@ -8000,7 +8000,9 @@ body.theme-light:not(.disable-modal-frost) .modal-bg {
     transform: translateY(-50%);
 }
 
-/* Workspace Tab Header Styling */
+/* Workspace Tab Header Styling. Decorative tab rules (fills, shadows, glass,
+   lift) skip the flat Clean season with :where(), which adds no specificity.
+   New ones need the same. Clean's own rules: "Clean: flat tabs". */
 .workspace-tab-header-container-inner {
     overflow-y: clip;
 }
@@ -8053,11 +8055,11 @@ body.theme-light:not(.disable-modal-frost) .modal-bg {
    transparent-until-active styling further down and would otherwise lose to
    this rule's higher specificity. Low contrast and Pill tabs opt out: both set
    inactive tabs transparent (!important) and lost to this rule's specificity. */
-body:not(.is-mobile).layout-card:not(.tf-liquid-chrome):not(.low-contrast):not(.pill-tabs) .workspace-tab-header:not(.is-active):not(.workspace-split:is(.mod-left-split, .mod-primary-split, .mod-right-split, .mod-secondary-split) .workspace-tab-header) {
+body:not(.is-mobile).layout-card:not(.tf-liquid-chrome):not(.low-contrast):not(.pill-tabs):where(:not(.clean-theme)) .workspace-tab-header:not(.is-active):not(.workspace-split:is(.mod-left-split, .mod-primary-split, .mod-right-split, .mod-secondary-split) .workspace-tab-header) {
     background-color: transparent !important;
 }
 
-body:not(.is-mobile).layout-card:not(.tf-liquid-chrome):not(.low-contrast):not(.pill-tabs) .workspace-tab-header:not(.is-active):not(.workspace-split:is(.mod-left-split, .mod-primary-split, .mod-right-split, .mod-secondary-split) .workspace-tab-header):hover {
+body:not(.is-mobile).layout-card:not(.tf-liquid-chrome):not(.low-contrast):not(.pill-tabs):where(:not(.clean-theme)) .workspace-tab-header:not(.is-active):not(.workspace-split:is(.mod-left-split, .mod-primary-split, .mod-right-split, .mod-secondary-split) .workspace-tab-header):hover {
     background-color: var(--tf-tone-hover) !important;
 }
 
@@ -9177,7 +9179,7 @@ body.tf-flat-sidebars:not(.is-mobile).layout-card .workspace-split:is(.mod-left-
 }
 
 /* Tab header hover scale effect - sidebars only (desktop only) */
-body:not(.is-mobile).layout-card .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header-inner:hover {
+body:not(.is-mobile).layout-card:where(:not(.clean-theme)) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header-inner:hover {
     transform: scale(1.05) !important;
 }
 
@@ -9206,12 +9208,15 @@ body:not(.is-mobile).layout-card .workspace-split:is(.mod-left-split, .mod-right
     border: none !important;
 }
 
-body:not(.is-mobile).layout-card:not(.tf-liquid-chrome) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header-container-inner {
+body:not(.is-mobile).layout-card:not(.tf-liquid-chrome):where(:not(.clean-theme)) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header-container-inner {
     background-color: rgba(var(--primary-color-rgb), 0.08) !important;
 }
 
-body:not(.is-mobile).layout-card .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header {
+body:not(.is-mobile).layout-card:where(:not(.clean-theme)) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header {
     border-radius: var(--r2);
+}
+
+body:not(.is-mobile).layout-card .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header {
     height: var(--height-button);
     margin: 0;
     padding: 0 12px;
@@ -9222,7 +9227,7 @@ body:not(.is-mobile).layout-card .workspace-split:is(.mod-left-split, .mod-right
 }
 
 /* !important is load-bearing (measured 2026-09-28): beats the depth-shadows tab rule (translateY(-2px), primary bg, !important) and the native active-tab colors. */
-body:not(.is-mobile).layout-card:not(.tf-liquid-chrome) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header.is-active {
+body:not(.is-mobile).layout-card:not(.tf-liquid-chrome):where(:not(.clean-theme)) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header.is-active {
     background-color: var(--background-primary) !important;
     border-radius: var(--r4);
     box-shadow: none;
@@ -9973,26 +9978,26 @@ body.depth-shadows:where(:not(.clean-theme)) .multi-select-pill:hover {
 }
 
 /* File tabs - depth 1 with depth 2 on active/hover */
-body.depth-shadows .workspace-tab-header {
+body.depth-shadows:where(:not(.clean-theme)) .workspace-tab-header {
     box-shadow: var(--depth-1);
     transition: var(--transition-depth);
 }
 
-body.depth-shadows .workspace-tab-header:hover {
+body.depth-shadows:where(:not(.clean-theme)) .workspace-tab-header:hover {
     box-shadow: var(--depth-2);
 }
 
-body.depth-shadows .workspace-tab-header.is-active {
+body.depth-shadows:where(:not(.clean-theme)) .workspace-tab-header.is-active {
     box-shadow: var(--depth-2);
 }
 
 /* Editor strip: only the active tab is a raised chip. Same exclusions as the
    inactive-fill rule in the tab header section. */
-body:not(.is-mobile).layout-card:not(.tf-liquid-chrome):not(.low-contrast):not(.pill-tabs).depth-shadows .workspace-tab-header:not(.is-active):not(.workspace-split:is(.mod-left-split, .mod-primary-split, .mod-right-split, .mod-secondary-split) .workspace-tab-header) {
+body:not(.is-mobile).layout-card:not(.tf-liquid-chrome):not(.low-contrast):not(.pill-tabs).depth-shadows:where(:not(.clean-theme)) .workspace-tab-header:not(.is-active):not(.workspace-split:is(.mod-left-split, .mod-primary-split, .mod-right-split, .mod-secondary-split) .workspace-tab-header) {
     box-shadow: none;
 }
 
-body:not(.is-mobile).layout-card:not(.tf-liquid-chrome):not(.low-contrast):not(.pill-tabs).depth-shadows .workspace-tab-header:not(.is-active):not(.workspace-split:is(.mod-left-split, .mod-primary-split, .mod-right-split, .mod-secondary-split) .workspace-tab-header):hover {
+body:not(.is-mobile).layout-card:not(.tf-liquid-chrome):not(.low-contrast):not(.pill-tabs).depth-shadows:where(:not(.clean-theme)) .workspace-tab-header:not(.is-active):not(.workspace-split:is(.mod-left-split, .mod-primary-split, .mod-right-split, .mod-secondary-split) .workspace-tab-header):hover {
     box-shadow: var(--depth-1);
 }
 
@@ -10020,12 +10025,12 @@ body.depth-shadows .nav-folder-title:hover {
 }
 
 /* Tab header pill container in sidebars */
-body.depth-shadows:not(.is-mobile).layout-card .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header-container-inner {
+body.depth-shadows:not(.is-mobile).layout-card:where(:not(.clean-theme)) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header-container-inner {
     box-shadow: var(--depth-1);
     transition: var(--transition-depth);
 }
 
-body.depth-shadows:not(.is-mobile).layout-card .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header-container-inner:hover {
+body.depth-shadows:not(.is-mobile).layout-card:where(:not(.clean-theme)) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header-container-inner:hover {
     box-shadow: var(--depth-2);
     transform: translateY(-1px) !important;
 }
@@ -10414,20 +10419,20 @@ body.low-contrast.theme-light, body.low-contrast.theme-dark {
 /* Card layout: the card stays on the unified tone — do NOT elevate
    --card-bg, it only shows through the view-header strip and reads as a
    pale title bar. Only the active tab pill lifts above the surface. */
-body.low-contrast.theme-light:not(.is-phone).layout-card .workspace-tab-header.is-active {
+body.low-contrast.theme-light:not(.is-phone).layout-card:where(:not(.clean-theme)) .workspace-tab-header.is-active {
     background-color: color-mix(in srgb, var(--background-primary) 45%, white) !important;
 }
 
-body.low-contrast.theme-dark:not(.is-phone).layout-card .workspace-tab-header.is-active {
+body.low-contrast.theme-dark:not(.is-phone).layout-card:where(:not(.clean-theme)) .workspace-tab-header.is-active {
     background-color: color-mix(in srgb, var(--background-primary) 92%, white) !important;
 }
 
 /* Inactive tabs: quiet text, no chip until hover */
-body.low-contrast:not(.is-phone).layout-card .workspace-tab-header:not(.is-active) {
+body.low-contrast:not(.is-phone).layout-card:where(:not(.clean-theme)) .workspace-tab-header:not(.is-active) {
     background-color: transparent !important;
 }
 
-body.low-contrast:not(.is-phone).layout-card .workspace-tab-header:not(.is-active):hover {
+body.low-contrast:not(.is-phone).layout-card:where(:not(.clean-theme)) .workspace-tab-header:not(.is-active):hover {
     background-color: color-mix(in srgb, var(--text-normal) 6%, transparent) !important;
 }
 
@@ -11750,25 +11755,29 @@ body.pill-tabs .workspace-tab-header,
 body:not(.is-phone).pill-tabs.layout-card .workspace-tab-header {
     border-radius: var(--radius-pill) !important;
     -electron-corner-smoothing: 0%;
+}
+
+body.pill-tabs:where(:not(.clean-theme)) .workspace-tab-header,
+body:not(.is-phone).pill-tabs.layout-card:where(:not(.clean-theme)) .workspace-tab-header {
     background-color: transparent !important;
     box-shadow: none !important;
 }
 
-body.pill-tabs .workspace-tab-header:not(.is-active),
-body:not(.is-phone).pill-tabs.layout-card .workspace-tab-header:not(.is-active),
-body:not(.is-phone).pill-tabs.layout-card.theme-dark .workspace-tab-header:not(.is-active) {
+body.pill-tabs:where(:not(.clean-theme)) .workspace-tab-header:not(.is-active),
+body:not(.is-phone).pill-tabs.layout-card:where(:not(.clean-theme)) .workspace-tab-header:not(.is-active),
+body:not(.is-phone).pill-tabs.layout-card.theme-dark:where(:not(.clean-theme)) .workspace-tab-header:not(.is-active) {
     background-color: transparent !important;
 }
 
-body.pill-tabs .workspace-tab-header:not(.is-active):hover,
-body:not(.is-phone).pill-tabs.layout-card .workspace-tab-header:not(.is-active):hover,
-body:not(.is-phone).pill-tabs.layout-card.theme-dark .workspace-tab-header:not(.is-active):hover {
+body.pill-tabs:where(:not(.clean-theme)) .workspace-tab-header:not(.is-active):hover,
+body:not(.is-phone).pill-tabs.layout-card:where(:not(.clean-theme)) .workspace-tab-header:not(.is-active):hover,
+body:not(.is-phone).pill-tabs.layout-card.theme-dark:where(:not(.clean-theme)) .workspace-tab-header:not(.is-active):hover {
     background-color: rgba(var(--primary-color-rgb), 0.07) !important;
 }
 
-body:not(.is-mobile).pill-tabs .workspace-tab-header.is-active,
-body:not(.is-phone).pill-tabs.layout-card .workspace-tab-header.is-active,
-body:not(.is-phone).pill-tabs.layout-card.theme-dark .workspace-tab-header.is-active {
+body:not(.is-mobile).pill-tabs:where(:not(.clean-theme)) .workspace-tab-header.is-active,
+body:not(.is-phone).pill-tabs.layout-card:where(:not(.clean-theme)) .workspace-tab-header.is-active,
+body:not(.is-phone).pill-tabs.layout-card.theme-dark:where(:not(.clean-theme)) .workspace-tab-header.is-active {
     transform: none;
     background-color: rgba(var(--primary-color-rgb), 0.14) !important;
     backdrop-filter: blur(var(--tf-blur-s)) saturate(150%);
@@ -12982,23 +12991,23 @@ body.tf-liquid-chrome:not(.is-mobile).enable-floating-nav .nav-buttons-container
 /* Tab pills — editor tab strip. layout-card draws the capsule shape; here
    we just reskin its fill (its own background/border/transform !important
    rules are scoped :not(.tf-liquid-chrome) above so these can take over). */
-body.tf-liquid-chrome.layout-card:not(.is-phone) .workspace-tab-header {
+body.tf-liquid-chrome.layout-card:not(.is-phone):where(:not(.clean-theme)) .workspace-tab-header {
     background-color: var(--lg-fill) !important;
 }
 
 @supports (backdrop-filter: blur(1px)) {
-    body.tf-liquid-chrome.layout-card:not(.is-mobile):not(.is-phone) .workspace-tab-header {
+    body.tf-liquid-chrome.layout-card:not(.is-mobile):not(.is-phone):where(:not(.clean-theme)) .workspace-tab-header {
         backdrop-filter: var(--lg-blur);
         -webkit-backdrop-filter: var(--lg-blur);
     }
 }
 
-body.tf-liquid-chrome.layout-card:not(.is-phone) .workspace-tab-header:not(.is-active):hover {
+body.tf-liquid-chrome.layout-card:not(.is-phone):where(:not(.clean-theme)) .workspace-tab-header:not(.is-active):hover {
     background-color: var(--lg-fill-raised) !important;
 }
 
-body.tf-liquid-chrome.layout-card:not(.is-phone) .workspace-tab-header.is-active,
-body.tf-liquid-chrome .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header.is-active {
+body.tf-liquid-chrome.layout-card:not(.is-phone):where(:not(.clean-theme)) .workspace-tab-header.is-active,
+body.tf-liquid-chrome:where(:not(.clean-theme)) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header.is-active {
     background-color: var(--lg-fill-raised) !important;
     box-shadow: var(--lg-rim), var(--lg-shadow) !important;
     border: none !important;
@@ -13008,13 +13017,13 @@ body.tf-liquid-chrome .workspace-split:is(.mod-left-split, .mod-right-split, .mo
 
 /* Tab pills — sidebar pane switcher (Files/Search/Bookmarks, Outline/
    Backlinks/Tags): one shared glass capsule housing icon-only tabs. */
-body.tf-liquid-chrome:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header-container-inner {
+body.tf-liquid-chrome:not(.is-mobile):where(:not(.clean-theme)) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header-container-inner {
     background-color: var(--lg-fill) !important;
     box-shadow: var(--lg-rim), var(--lg-shadow);
 }
 
 @supports (backdrop-filter: blur(1px)) {
-    body.tf-liquid-chrome:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header-container-inner {
+    body.tf-liquid-chrome:not(.is-mobile):where(:not(.clean-theme)) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header-container-inner {
         backdrop-filter: var(--lg-blur);
         -webkit-backdrop-filter: var(--lg-blur);
     }
@@ -13619,23 +13628,23 @@ body.tf-hover-lift .view-header:hover {
     transform: translateY(-2px);
 }
 
-body.tf-hover-lift .workspace-tab-header:hover {
+body.tf-hover-lift:where(:not(.clean-theme)) .workspace-tab-header:hover {
     transform: scale(1.04);
 }
 
-body.tf-hover-lift .workspace-tab-header.is-active {
+body.tf-hover-lift:where(:not(.clean-theme)) .workspace-tab-header.is-active {
     transform: scale(1.02);
 }
 
-body.tf-hover-lift .workspace-tab-header.is-active:hover {
+body.tf-hover-lift:where(:not(.clean-theme)) .workspace-tab-header.is-active:hover {
     transform: scale(1.04);
 }
 
-body.tf-hover-lift:not(.is-phone).depth-shadows.layout-card:not(.tf-liquid-chrome) .workspace-tab-header.is-active:not(.workspace-split:is(.mod-left-split, .mod-primary-split, .mod-right-split, .mod-secondary-split) .workspace-tab-header) {
+body.tf-hover-lift:not(.is-phone).depth-shadows.layout-card:not(.tf-liquid-chrome):where(:not(.clean-theme)) .workspace-tab-header.is-active:not(.workspace-split:is(.mod-left-split, .mod-primary-split, .mod-right-split, .mod-secondary-split) .workspace-tab-header) {
     transform: translateY(-2px) !important;
 }
 
-body.tf-hover-lift:not(.is-phone).depth-shadows.layout-card .workspace-tab-header:not(.is-active):hover {
+body.tf-hover-lift:not(.is-phone).depth-shadows.layout-card:where(:not(.clean-theme)) .workspace-tab-header:not(.is-active):hover {
     transform: scale(1.02);
 }
 
@@ -14038,9 +14047,6 @@ body.clean-theme {
 body.clean-theme .workspace-tab-header.is-active .workspace-tab-header-inner-title {
     color: var(--text-normal);
 }
-body.clean-theme .workspace-tab-header.is-active::after {
-    background: #c6613f;
-}
 
 /* Clean: neutralize TerraFlow decoration. Claude's surfaces are flat: no pills,
    gradients, glass, glow or colour bands. Doubled class lifts specificity over
@@ -14306,10 +14312,8 @@ body.clean-theme.clean-theme {
     --background-modifier-border-focus: var(--interactive-accent);
 }
 
-/* Clean: top bars and dock tab strips are flat icon rows, not raised capsules.
-   !important mirrors the depth-shadows capsule rules (~10048) it must beat. */
-body.clean-theme.clean-theme.layout-card:not(.tf-x) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header-container-inner,
-body.clean-theme.clean-theme .workspace-split .workspace-tab-header-container .workspace-tab-header-container-inner,
+/* Clean: the ribbon and nav buttons are flat icon rows, not raised capsules.
+   !important mirrors the depth-shadows capsule rules it must beat. */
 body.clean-theme.clean-theme .nav-buttons-container,
 body.clean-theme.clean-theme .workspace-ribbon {
     background: transparent !important;
@@ -14318,18 +14322,20 @@ body.clean-theme.clean-theme .workspace-ribbon {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
 }
+
+/* Clean: flat tabs. Decorative tab rules skip this season, so nothing here
+   needs !important. */
 body.clean-theme.clean-theme .workspace-tab-header-container .workspace-tab-header {
-    box-shadow: none !important;
-    border-radius: var(--radius-m);
     background: transparent;
-    transform: none;
+    border-radius: var(--radius-m);
+    box-shadow: none;
 }
 body.clean-theme.clean-theme .workspace-tab-header-container .workspace-tab-header:hover {
     background: var(--clean-ghost-hover);
 }
 body.clean-theme.clean-theme .workspace-tab-header-container .workspace-tab-header.is-active {
     background: var(--clean-ghost-selected);
-    box-shadow: none !important;
+    color: var(--text-normal);
 }
 
 /* Clean: body text is never tinted (Claude text is flat neutral). Beats the
