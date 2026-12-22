@@ -1228,7 +1228,6 @@ settings:
     --shadow-3: 0 6px 18px rgba(0, 0, 0, .10);
     --shadow-overlay: 0 10px 40px rgba(0, 0, 0, 0.16);
     --shadow-overlay-dark: 0 12px 48px rgba(0, 0, 0, 0.45);
-    --accent-glow: 0 0 12px rgba(var(--primary-color-rgb), .35);
     --fast: 0.15s var(--ease-apple);
     --slow: 0.32s var(--ease-apple);
     --weight-normal: 400;
@@ -1236,9 +1235,7 @@ settings:
     --weight-semibold: 600;
     --weight-bold: 700;
     --line-tight: 1.5;
-    --link-opacity-normal: .1;
     --link-opacity-hover: .18;
-    --link-opacity-unresolved: .05;
     --link-opacity-unresolved-hover: .12;
     --theme-folder-opacity: .12;
     --heading-text-multiplier: .85;
@@ -1267,9 +1264,6 @@ settings:
     --heading-scale-x-6: 1.1;
 
     --outline-item-spacing: .5em;
-    --layer-status-bar: 1000;
-    --checklist-done-color: var(--emphasis-color);
-    --checklist-done-decoration: line-through;
     /* Apple sheet curve + standard durations (iOS-style overlays) */
     --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
     --dur-instant: 0.12s;
@@ -1318,10 +1312,8 @@ settings:
     /* Opacity Tokens */
     --opacity-subtle: 0.1;
     --opacity-divider: 0.15;
-    --opacity-overlay: 0.2;
     --opacity-border: 0.45;
     --opacity-hover: 0.08;
-    --opacity-active: 0.12;
     --opacity-light-overlay: 0.3;
 
     /* Border Tokens */
@@ -1359,6 +1351,8 @@ body {
     --line-height-normal: var(--line-normal);
     --file-line-width: var(--line-width, 64ch);
     --glass-bg: rgba(var(--background-secondary-rgb), var(--tf-glass-tint, 65%));
+    /* Hover glow on links and controls. The season color exists only on body. */
+    --accent-glow: 0 0 12px rgba(var(--primary-color-rgb), .35);
     /* File tree row height. Hook for a future density select. */
     --tf-nav-row: 30px;
     /* Tonal ladder in the season hue: hover < active < selected */
@@ -1512,6 +1506,21 @@ body {
     --color-base-100: var(--text-normal);
 }
 
+/* Season defaults. A season block sets one of these only when it differs.
+   :where keeps the weight below every season block, and [class*="-theme"]
+   leaves Obsidian's own colors alone when no season is chosen. */
+:is(.theme-light, .theme-dark):where([class*="-theme"]) {
+    --interactive-accent: var(--primary-color);
+    --interactive-accent-hover: var(--primary-color-dark);
+    --link-color: var(--primary-color);
+    --link-color-hover: var(--primary-color-dark);
+    --link-unresolved-color: var(--primary-color);
+    --blockquote-border-color: var(--primary-color);
+    --checkbox-color: var(--primary-color);
+    --text-accent: var(--primary-color-dark);
+    --code-normal: var(--text-normal);
+}
+
 /* --- Academia Theme --- */
 
 .academia-theme {
@@ -1534,21 +1543,14 @@ body {
     --primary-color: #C6AD75;
     --primary-color-rgb: 198, 173, 117;
     --primary-color-dark: #947E5A;
-    --interactive-accent: var(--primary-color);
-    --interactive-accent-hover: var(--primary-color-dark);
     --link-color: #d78a68;
     --link-color-hover: #a8522d;
-    --link-unresolved-color: var(--primary-color);
-    --blockquote-border-color: var(--primary-color);
-    --checkbox-color: var(--primary-color);
-    --text-accent: var(--primary-color-dark);
     --divider-color: rgba(0, 0, 0, var(--opacity-border));
     --background-modifier-border: rgba(0, 0, 0, 0.4);
     --background-modifier-border-focus: rgba(0, 0, 0, 0.6);
     --text-selection: #451B1B;
     --scrollbar-thumb: rgba(198, 173, 117, .35);
     --code-background: #513A3B;
-    --code-normal: var(--text-normal);
     --code-comment: #A88B84;
     --code-function: #C6AD75;
     --code-important: #D7BDBC;
@@ -1619,19 +1621,10 @@ body {
     --primary-color: #223e8c;
     --primary-color-rgb: 34, 62, 140;
     --primary-color-dark: #1a2f6b;
-    --interactive-accent: var(--primary-color);
-    --interactive-accent-hover: var(--primary-color-dark);
-    --link-color: var(--primary-color);
-    --link-color-hover: var(--primary-color-dark);
-    --link-unresolved-color: var(--primary-color);
-    --blockquote-border-color: var(--primary-color);
-    --checkbox-color: var(--primary-color);
-    --text-accent: var(--primary-color-dark);
     --divider-color: #c0c4d188;
     --text-selection: #bec2ce;
     --scrollbar-thumb: rgba(34, 62, 140, .35);
     --code-background: #d4d7e1;
-    --code-normal: var(--text-normal);
     --code-comment: #707592;
     --code-function: #223e8c;
     --code-important: #6341a5;
@@ -1693,19 +1686,10 @@ body {
     --primary-color: #728eb9;
     --primary-color-rgb: 114, 142, 185;
     --primary-color-dark: #5a73a3;
-    --interactive-accent: var(--primary-color);
-    --interactive-accent-hover: var(--primary-color-dark);
-    --link-color: var(--primary-color);
-    --link-color-hover: var(--primary-color-dark);
-    --link-unresolved-color: var(--primary-color);
-    --blockquote-border-color: var(--primary-color);
-    --checkbox-color: var(--primary-color);
-    --text-accent: var(--primary-color-dark);
     --divider-color: #1b1e3188;
     --text-selection: #1d2033;
     --scrollbar-thumb: rgba(114, 142, 185, .35);
     --code-background: #171826;
-    --code-normal: var(--text-normal);
     --code-comment: #656987;
     --code-function: #728eb9;
     --code-important: #8e7ebb;
@@ -1775,19 +1759,11 @@ body {
     --primary-color: #7E69AB;
     --primary-color-rgb: 126, 105, 171;
     --primary-color-dark: #5A4A81;
-    --interactive-accent: var(--primary-color);
-    --interactive-accent-hover: var(--primary-color-dark);
-    --link-color: var(--primary-color);
-    --link-color-hover: var(--primary-color-dark);
     --link-unresolved-color: var(--emphasis-color-light);
-    --blockquote-border-color: var(--primary-color);
-    --checkbox-color: var(--primary-color);
-    --text-accent: var(--primary-color-dark);
     --divider-color: #E2DFED;
     --text-selection: #ECE9F5;
     --scrollbar-thumb: rgba(126, 105, 171, .3);
     --code-background: #F3F1F8;
-    --code-normal: var(--text-normal);
     --code-comment: #8883a2;
     --code-function: #7E69AB;
     --code-important: #5A4A81;
@@ -1849,19 +1825,11 @@ body {
     --primary-color: #BBADFF;
     --primary-color-rgb: 187, 173, 255;
     --primary-color-dark: #7B62DA;
-    --interactive-accent: var(--primary-color);
-    --interactive-accent-hover: var(--primary-color-dark);
-    --link-color: var(--primary-color);
-    --link-color-hover: var(--primary-color-dark);
     --link-unresolved-color: var(--emphasis-color-light);
-    --blockquote-border-color: var(--primary-color);
-    --checkbox-color: var(--primary-color);
-    --text-accent: var(--primary-color-dark);
     --divider-color: #23212F88;
     --text-selection: #2D2A3D;
     --scrollbar-thumb: rgba(187, 173, 255, .35);
     --code-background: #1C1A26;
-    --code-normal: var(--text-normal);
     --code-comment: #6B6877;
     --code-function: #BBADFF;
     --code-important: #7B62DA;
@@ -1931,19 +1899,11 @@ body {
     --primary-color: #d97756;
     --primary-color-rgb: 217, 119, 86;
     --primary-color-dark: #ae4e36;
-    --interactive-accent: var(--primary-color);
-    --interactive-accent-hover: var(--primary-color-dark);
     --link-color: #d36039;
-    --link-color-hover: var(--primary-color-dark);
-    --link-unresolved-color: var(--primary-color);
-    --blockquote-border-color: var(--primary-color);
-    --checkbox-color: var(--primary-color);
-    --text-accent: var(--primary-color-dark);
     --divider-color: #d2cfc588;
     --text-selection: #f0e0d0;
     --scrollbar-thumb: rgba(217, 119, 86, .35);
     --code-background: #f5efe0;
-    --code-normal: var(--text-normal);
     --code-comment: #707592;
     --code-function: #d36039;
     --code-important: #ae4e36;
@@ -2005,19 +1965,10 @@ body {
     --primary-color: #f0916f;
     --primary-color-rgb: 240, 145, 111;
     --primary-color-dark: #e27a5a;
-    --interactive-accent: var(--primary-color);
-    --interactive-accent-hover: var(--primary-color-dark);
-    --link-color: var(--primary-color);
-    --link-color-hover: var(--primary-color-dark);
-    --link-unresolved-color: var(--primary-color);
-    --blockquote-border-color: var(--primary-color);
-    --checkbox-color: var(--primary-color);
-    --text-accent: var(--primary-color-dark);
     --divider-color: #4a473e88;
     --text-selection: #4a3d2e;
     --scrollbar-thumb: rgba(240, 145, 111, .35);
     --code-background: #3a3832;
-    --code-normal: var(--text-normal);
     --code-comment: #9c9584;
     --code-function: #f2a882;
     --code-important: #e27a5a;
@@ -2087,19 +2038,10 @@ body {
     --primary-color: #4a7c9b;
     --primary-color-rgb: 74, 124, 155;
     --primary-color-dark: #2c4a5e;
-    --interactive-accent: var(--primary-color);
-    --interactive-accent-hover: var(--primary-color-dark);
-    --link-color: var(--primary-color);
-    --link-color-hover: var(--primary-color-dark);
-    --link-unresolved-color: var(--primary-color);
-    --blockquote-border-color: var(--primary-color);
-    --checkbox-color: var(--primary-color);
-    --text-accent: var(--primary-color-dark);
     --divider-color: #c8d9ed88;
     --text-selection: #d1e8ff;
     --scrollbar-thumb: rgba(125, 179, 221, .35);
     --code-background: #e1f0ff;
-    --code-normal: var(--text-normal);
     --code-comment: rgba(26, 45, 61, .6);
     --code-function: #4a7c9b;
     --code-important: #2c4a5e;
@@ -2161,19 +2103,10 @@ body {
     --primary-color: #7db3dd;
     --primary-color-rgb: 125, 179, 221;
     --primary-color-dark: #5a91bd;
-    --interactive-accent: var(--primary-color);
-    --interactive-accent-hover: var(--primary-color-dark);
-    --link-color: var(--primary-color);
-    --link-color-hover: var(--primary-color-dark);
-    --link-unresolved-color: var(--primary-color);
-    --blockquote-border-color: var(--primary-color);
-    --checkbox-color: var(--primary-color);
-    --text-accent: var(--primary-color-dark);
     --divider-color: #3a4a5c88;
     --text-selection: #1f3347;
     --scrollbar-thumb: rgba(125, 179, 221, .35);
     --code-background: #212831;
-    --code-normal: var(--text-normal);
     --code-comment: rgba(212, 225, 237, .6);
     --code-function: #7db3dd;
     --code-important: #5a91bd;
@@ -2243,19 +2176,11 @@ body {
     --primary-color: #72a043;
     --primary-color-rgb: 114, 160, 67;
     --primary-color-dark: #4a6b2e;
-    --interactive-accent: var(--primary-color);
-    --interactive-accent-hover: var(--primary-color-dark);
     --link-color: #6b963f;
-    --link-color-hover: var(--primary-color-dark);
-    --link-unresolved-color: var(--primary-color);
-    --blockquote-border-color: var(--primary-color);
-    --checkbox-color: var(--primary-color);
-    --text-accent: var(--primary-color-dark);
     --divider-color: #d4e6c788;
     --text-selection: #e6f2d1;
     --scrollbar-thumb: rgba(168, 212, 111, .4);
     --code-background: #f0f7e6;
-    --code-normal: var(--text-normal);
     --code-comment: rgba(31, 46, 26, .6);
     --code-function: #5a7a33;
     --code-important: #3d5422;
@@ -2317,19 +2242,10 @@ body {
     --primary-color: #9bc95f;
     --primary-color-rgb: 155, 201, 95;
     --primary-color-dark: #7ba049;
-    --interactive-accent: var(--primary-color);
-    --interactive-accent-hover: var(--primary-color-dark);
-    --link-color: var(--primary-color);
-    --link-color-hover: var(--primary-color-dark);
-    --link-unresolved-color: var(--primary-color);
-    --blockquote-border-color: var(--primary-color);
-    --checkbox-color: var(--primary-color);
-    --text-accent: var(--primary-color-dark);
     --divider-color: #3d4f2e88;
     --text-selection: #2a4220;
     --scrollbar-thumb: rgba(155, 201, 95, .4);
     --code-background: #2a3125;
-    --code-normal: var(--text-normal);
     --code-comment: rgba(212, 232, 196, .6);
     --code-function: #a8d46f;
     --code-important: #7ba049;
@@ -2399,14 +2315,6 @@ body {
     --primary-color: #d63384;
     --primary-color-rgb: 214, 51, 132;
     --primary-color-dark: #a02659;
-    --interactive-accent: var(--primary-color);
-    --interactive-accent-hover: var(--primary-color-dark);
-    --link-color: var(--primary-color);
-    --link-color-hover: var(--primary-color-dark);
-    --link-unresolved-color: var(--primary-color);
-    --blockquote-border-color: var(--primary-color);
-    --checkbox-color: var(--primary-color);
-    --text-accent: var(--primary-color-dark);
     --divider-color: #f0e6e088;
     --text-selection: #f0f0f0;
     --scrollbar-thumb: rgba(242, 139, 184, .35);
@@ -2473,19 +2381,10 @@ body {
     --primary-color: #f28bb8;
     --primary-color-rgb: 242, 139, 184;
     --primary-color-dark: #e55a73;
-    --interactive-accent: var(--primary-color);
-    --interactive-accent-hover: var(--primary-color-dark);
-    --link-color: var(--primary-color);
-    --link-color-hover: var(--primary-color-dark);
-    --link-unresolved-color: var(--primary-color);
-    --blockquote-border-color: var(--primary-color);
-    --checkbox-color: var(--primary-color);
-    --text-accent: var(--primary-color-dark);
     --divider-color: #5c3d2f88;
     --text-selection: #4a2833;
     --scrollbar-thumb: rgba(242, 139, 184, .35);
     --code-background: #2f2828;
-    --code-normal: var(--text-normal);
     --code-comment: rgba(240, 212, 232, .6);
     --code-function: #f28bb8;
     --code-important: #e55a73;
@@ -2925,19 +2824,10 @@ body {
     --primary-color: #bc5c00;
     --primary-color-rgb: 188, 92, 0;
     --primary-color-dark: #944800;
-    --interactive-accent: var(--primary-color);
-    --interactive-accent-hover: var(--primary-color-dark);
-    --link-color: var(--primary-color);
-    --link-color-hover: var(--primary-color-dark);
-    --link-unresolved-color: var(--primary-color);
-    --blockquote-border-color: var(--primary-color);
-    --checkbox-color: var(--primary-color);
-    --text-accent: var(--primary-color-dark);
     --divider-color: #d6c0b388;
     --text-selection: #eedbc4;
     --scrollbar-thumb: rgba(176, 155, 143, .45);
     --code-background: #e9e1db;
-    --code-normal: var(--text-normal);
     --code-comment: #8f7663;
     --code-function: #607fb1;
     --code-important: #bc5c00;
@@ -3005,19 +2895,10 @@ body {
     --primary-color: #e49b5d;
     --primary-color-rgb: 228, 155, 93;
     --primary-color-dark: #c97e41;
-    --interactive-accent: var(--primary-color);
-    --interactive-accent-hover: var(--primary-color-dark);
-    --link-color: var(--primary-color);
-    --link-color-hover: var(--primary-color-dark);
-    --link-unresolved-color: var(--primary-color);
-    --blockquote-border-color: var(--primary-color);
-    --checkbox-color: var(--primary-color);
-    --text-accent: var(--primary-color-dark);
     --divider-color: #63585188;
     --text-selection: #45382c;
     --scrollbar-thumb: rgba(228, 155, 93, .35);
     --code-background: #34302c;
-    --code-normal: var(--text-normal);
     --code-comment: #8f7c69;
     --code-function: #7f91b2;
     --code-important: #e49b5d;
@@ -3097,19 +2978,14 @@ body {
     --primary-color: #045d77;
     --primary-color-rgb: 4, 93, 119;
     --primary-color-dark: #034d62;
-    --interactive-accent: var(--primary-color);
-    --interactive-accent-hover: var(--primary-color-dark);
     --link-color: #a35021;
     --link-color-hover: #83401a;
     --link-unresolved-color: var(--link-color);
-    --blockquote-border-color: var(--primary-color);
     --checkbox-color: #96979f;
-    --text-accent: var(--primary-color-dark);
     --divider-color: #d7d7dd88;
     --text-selection: #d2dfe8;
     --scrollbar-thumb: rgba(124, 141, 160, .45);
     --code-background: #e3e3e9;
-    --code-normal: var(--text-normal);
     --code-comment: #9699a3;
     --code-function: #166775;
     --code-important: #b4640e;
@@ -3176,14 +3052,11 @@ body {
     --primary-color: #7aa2f7;
     --primary-color-rgb: 122, 162, 247;
     --primary-color-dark: #6586cc;
-    --interactive-accent: var(--primary-color);
-    --interactive-accent-hover: var(--primary-color-dark);
     --link-color: #bb9af7;
     --link-color-hover: #9d7cd8;
     --link-unresolved-color: var(--link-color);
     --blockquote-border-color: #414868;
     --checkbox-color: #e0af68;
-    --text-accent: var(--primary-color-dark);
     --divider-color: #1a1c2888;
     --text-selection: #4b538a;
     --scrollbar-thumb: rgba(96, 105, 163, .35);
@@ -3559,18 +3432,18 @@ body.theme-dark.enable-monochrome {
     --mono-line-faint: rgba(232, 232, 232, .1);
 }
 
-.theme-dark.enable-monochrome :is(.markdown-rendered, .markdown-preview-view) table th {
+.theme-dark.enable-monochrome:where(:not(.clean-theme)) :is(.markdown-rendered, .markdown-preview-view) table th {
     background-color: var(--mono-well) !important;
     color: var(--mono-ink) !important;
     border-block-end: var(--border-thick) solid var(--mono-line) !important;
 }
 
-.theme-dark.enable-monochrome :is(.markdown-rendered, .markdown-preview-view) table thead tr,
-.theme-light.enable-monochrome :is(.markdown-rendered, .markdown-preview-view) table thead tr {
+.theme-dark.enable-monochrome:where(:not(.clean-theme)) :is(.markdown-rendered, .markdown-preview-view) table thead tr,
+.theme-light.enable-monochrome:where(:not(.clean-theme)) :is(.markdown-rendered, .markdown-preview-view) table thead tr {
     background-color: var(--mono-well) !important;
 }
 
-.theme-dark.enable-monochrome .markdown-rendered table tbody tr {
+.theme-dark.enable-monochrome:where(:not(.clean-theme)) .markdown-rendered table tbody tr {
     border-block-end: var(--border-thin) solid var(--mono-line-faint);
 }
 
@@ -3677,7 +3550,7 @@ body.theme-dark.enable-monochrome {
     stroke: var(--mono-ink) !important;
 }
 
-.theme-light.enable-monochrome :is(.markdown-rendered, .markdown-preview-view) table th {
+.theme-light.enable-monochrome:where(:not(.clean-theme)) :is(.markdown-rendered, .markdown-preview-view) table th {
     background-color: var(--mono-well) !important;
     color: #000000 !important;
     border-block-end: var(--border-thick) solid rgba(0, 0, 0, .2) !important;
@@ -3905,24 +3778,21 @@ body.focus-mode.theme-dark {
 body.focus-mode :is(
     .markdown-preview-view h1, .markdown-preview-view h2, .markdown-preview-view h3,
     .markdown-preview-view h4, .markdown-preview-view h5, .markdown-preview-view h6,
-    .markdown-source-view.mod-cm6 .cm-line .cm-header-1,
-    .markdown-source-view.mod-cm6 .cm-line .cm-header-2,
-    .markdown-source-view.mod-cm6 .cm-line .cm-header-3,
-    .markdown-source-view.mod-cm6 .cm-line .cm-header-4,
-    .markdown-source-view.mod-cm6 .cm-line .cm-header-5,
-    .markdown-source-view.mod-cm6 .cm-line .cm-header-6
+    .markdown-source-view.mod-cm6 .cm-line.HyperMD-header,
+    .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"]
 ) {
     background: transparent !important;
     border-color: transparent !important;
     box-shadow: none !important;
     text-shadow: none !important;
+    --tf-h-px: 0px !important;
     padding-inline: 0 !important;
     border-radius: 0 !important;
     color: var(--heading-primary) !important;
 }
 
 /* --- Mute callout decorations — structure survives, colour noise goes --- */
-body.focus-mode .callout {
+body.focus-mode:where(:not(.clean-theme)) .callout {
     background-color: var(--background-secondary) !important;
     border-inline-start-color: var(--text-muted) !important;
 }
@@ -4048,7 +3918,6 @@ body:not(.is-phone).layout-card .workspace-tab-header-container {
     background-color: transparent;
     height: 50px;
     padding: 8px 5px 1px 5px;
-    display: flex;
     align-items: center;
     /* Container query context: tabs adapt to THIS pane's width, not the window's */
     container-type: inline-size;
@@ -4067,7 +3936,6 @@ body:not(.is-phone).layout-card .workspace-tab-header-container {
 }
 
 body:not(.is-phone).layout-card .workspace-tab-header-container-inner {
-    display: flex;
     align-items: center;
     height: 100%;
     margin: 0;
@@ -4075,19 +3943,14 @@ body:not(.is-phone).layout-card .workspace-tab-header-container-inner {
     gap: 6px;
 }
 
-body:not(.is-phone).layout-card:not(.tf-liquid-chrome) .workspace-tab-header {
-    background-color: rgba(var(--background-secondary-rgb), .3);
+body:not(.is-phone).layout-card .workspace-tab-header {
     border-radius: var(--r3);
     height: var(--height-input);
-    display: flex;
     transition: background-color var(--transition-ui), transform var(--transition-ui), box-shadow var(--transition-ui), border-radius var(--transition-ui);
 }
 
-body:not(.is-phone).layout-card.tf-liquid-chrome .workspace-tab-header {
-    border-radius: var(--r3);
-    height: var(--height-input);
-    display: flex;
-    transition: background-color var(--transition-ui), transform var(--transition-ui), box-shadow var(--transition-ui), border-radius var(--transition-ui);
+body:not(.is-phone).layout-card:not(.tf-liquid-chrome) .workspace-tab-header {
+    background-color: rgba(var(--background-secondary-rgb), .3);
 }
 
 /* Contrast boost (when depth shadows disabled) */
@@ -4101,10 +3964,6 @@ body:not(.is-phone):not(.depth-shadows).layout-card:not(.tf-liquid-chrome) .work
     box-shadow: 0 0 20px rgba(var(--primary-color-rgb), 0.15);
 }
 
-body:not(.is-phone):not(.depth-shadows).layout-card .workspace-tab-header:not(.is-active):hover {
-    background-color: rgba(var(--background-secondary-rgb), 0.4);
-}
-
 /* Elevated active tab (when depth shadows enabled) */
 body:not(.is-phone).depth-shadows.layout-card:not(.tf-liquid-chrome) .workspace-tab-header {
     background-color: rgba(var(--background-secondary-rgb), .3);
@@ -4114,7 +3973,6 @@ body:not(.is-phone).depth-shadows.layout-card:not(.tf-liquid-chrome) .workspace-
     background-color: var(--background-primary) !important;
     border: none !important;
     transform: translateY(-1px) !important;
-    box-shadow: var(--depth-2);
 }
 
 body:not(.is-phone).depth-shadows.layout-card .workspace-tab-header:not(.is-active):hover {
@@ -4411,43 +4269,76 @@ body.tf-heading-even {
     --tf-h3-weight: var(--weight-semibold);
 }
 
-/* Base heading styles (Preview and Source Mode) */
-.markdown-preview-view h1,
-.markdown-preview-view h2,
-.markdown-preview-view h3,
-.markdown-preview-view h4,
-.markdown-preview-view h5,
-.markdown-preview-view h6,
-.markdown-reading-view h1,
-.markdown-reading-view h2,
-.markdown-reading-view h3,
-.markdown-reading-view h4,
-.markdown-reading-view h5,
-.markdown-reading-view h6,
+/* Base heading styles.
+   Reading view draws the chip on the heading element. Live Preview draws it on
+   the line's ::before, because the editor splits a heading into one span per
+   bold, italic or link, and a chip on those spans breaks apart. Level tokens
+   (--h-color, --h-rgb, --scale) and padding tokens (--tf-h-*) sit on the
+   heading and the line, so a style sets each value once for both views. */
+:is(.markdown-preview-view, .markdown-reading-view) :is(h1, h2, h3, h4, h5, h6),
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header,
 .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"] {
-    display: inline-flex;
-    padding-block: var(--heading-pad-y);
-    padding-inline: var(--heading-pad-x);
+    font-weight: var(--weight-semibold);
+    letter-spacing: -.01em;
+}
+
+:is(.markdown-preview-view, .markdown-reading-view) :is(h1, h2, h3, h4, h5, h6),
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header {
+    --tf-h-py: var(--heading-pad-y);
+    --tf-h-px: var(--heading-pad-x);
     line-height: var(--line-tight);
+    transition: transform var(--transition-ui), box-shadow var(--transition-ui);
+}
+
+/* inline-block, not inline-flex: flex items trim the spaces around bold and links. */
+:is(.markdown-preview-view, .markdown-reading-view) :is(h1, h2, h3, h4, h5, h6) {
+    display: inline-block;
+    position: relative;
+    margin: 0;
+    padding: var(--tf-h-py) var(--tf-h-px);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header {
+    --tf-h-gap: var(--p-spacing);
+    isolation: isolate;
+    box-sizing: border-box;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    padding-inline: var(--tf-h-px);
+    padding-block-end: var(--tf-h-py);
+}
+
+/* Obsidian pads the line top to space headings, and drops that padding for a
+   heading, a blank line, then a heading (0,8,0). The chip starts below it. */
+:where(.markdown-source-view.mod-cm6 .cm-line).HyperMD-header {
+    padding-block-start: calc(var(--tf-h-gap) + var(--tf-h-py)) !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header + .HyperMD-empty-line + .HyperMD-header {
+    --tf-h-gap: 0px;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header::before {
+    content: '';
+    position: absolute;
+    inset: var(--tf-h-gap) 0 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* A shrunk line would leave a right-to-left heading on the left. */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header[dir="rtl"] {
+    margin-left: auto !important;
+}
+
+:is(.markdown-preview-view, .markdown-reading-view) :is(h1, h2, h3, h4, h5, h6),
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header::before {
     border-radius: var(--r2);
     -electron-corner-smoothing: var(--squircle-main);
     corner-shape: var(--tf-corner-shape, squircle);
-    position: relative;
-    font-weight: var(--weight-semibold);
-    letter-spacing: -.01em;
     box-shadow: var(--shadow-1);
     background-image: linear-gradient(to bottom, rgba(255, 255, 255, .1), rgba(0, 0, 0, .05));
     background-blend-mode: overlay;
-    transition: transform var(--transition-ui), box-shadow var(--transition-ui);
-    margin: 0;
-}
-
-/* Reading view headings hold inline children (bold, links). inline-flex
-   made each piece a flex item and trimmed the spaces at its edges, so
-   "with **bold** part" read "withboldpart". inline-block keeps the chip
-   shape and normal word spacing. Live Preview pieces are joined below. */
-:is(.markdown-preview-view, .markdown-reading-view) :is(h1, h2, h3, h4, h5, h6) {
-    display: inline-block;
 }
 
 /* Reading view only. In the editor, translateZ put each heading span on
@@ -4458,72 +4349,100 @@ body:not(.is-mobile) :is(.markdown-preview-view, .markdown-reading-view) :is(h1,
 }
 
 .markdown-preview-view h1,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1,
 .markdown-source-view.mod-cm6 .cm-line .cm-header-1 {
     --scale: var(--heading-scale-1);
     --scale-x: var(--heading-scale-x-1);
     --h-rgb: var(--heading-primary-rgb);
     --h-color: var(--heading-primary);
-    background-color: rgba(var(--heading-primary-rgb), var(--heading-bg-opacity));
-    color: hsl(from var(--heading-primary) h s calc(l * var(--heading-text-multiplier)));
+    --h-rule: 4px;
+    --h-bar: 5px;
     font-size: var(--h1-size);
     letter-spacing: -0.02em;
 }
 
 .markdown-preview-view h2,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2,
 .markdown-source-view.mod-cm6 .cm-line .cm-header-2 {
     --scale: var(--heading-scale-2);
     --scale-x: var(--heading-scale-x-2);
     --h-rgb: var(--heading-secondary-rgb);
     --h-color: var(--heading-secondary);
-    background-color: rgba(var(--heading-secondary-rgb), var(--heading-bg-opacity));
-    color: hsl(from var(--heading-secondary) h s calc(l * var(--heading-text-multiplier)));
+    --h-rule: 3px;
+    --h-bar: 4px;
     font-size: var(--h2-size);
     letter-spacing: -0.015em;
 }
 
 .markdown-preview-view h3,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3,
 .markdown-source-view.mod-cm6 .cm-line .cm-header-3 {
     --scale: var(--heading-scale-3);
     --scale-x: var(--heading-scale-x-3);
     --h-rgb: var(--heading-tertiary-rgb);
     --h-color: var(--heading-tertiary);
-    background-color: rgba(var(--heading-tertiary-rgb), var(--heading-bg-opacity));
-    color: hsl(from var(--heading-tertiary) h s calc(l * var(--heading-text-multiplier)));
+    --h-rule: 2.5px;
+    --h-bar: 4px;
     font-size: var(--h3-size);
     font-weight: var(--tf-h3-weight);
 }
 
 .markdown-preview-view h4,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-4,
 .markdown-source-view.mod-cm6 .cm-line .cm-header-4 {
     --scale: var(--heading-scale-4);
     --scale-x: var(--heading-scale-x-4);
     --h-rgb: var(--heading-quaternary-rgb);
     --h-color: var(--heading-quaternary);
-    background-color: rgba(var(--heading-quaternary-rgb), var(--heading-bg-opacity));
-    color: hsl(from var(--heading-quaternary) h s calc(l * var(--heading-text-multiplier)));
+    --h-rule: 2px;
+    --h-bar: 3px;
     font-size: var(--h4-size);
 }
 
 .markdown-preview-view h5,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-5,
 .markdown-source-view.mod-cm6 .cm-line .cm-header-5 {
     --scale: var(--heading-scale-5);
     --scale-x: var(--heading-scale-x-5);
     --h-rgb: var(--heading-quinary-rgb);
     --h-color: var(--heading-quinary);
-    background-color: rgba(var(--heading-quinary-rgb), var(--heading-bg-opacity));
-    color: hsl(from var(--heading-quinary) h s calc(l * var(--heading-text-multiplier)));
+    --h-rule: 2px;
+    --h-bar: 3px;
     font-size: var(--h5-size);
 }
 
 .markdown-preview-view h6,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-6,
 .markdown-source-view.mod-cm6 .cm-line .cm-header-6 {
     --scale: var(--heading-scale-6);
     --scale-x: var(--heading-scale-x-6);
     --h-rgb: var(--heading-senary-rgb);
     --h-color: var(--heading-senary);
-    background-color: rgba(var(--heading-senary-rgb), var(--heading-bg-opacity));
-    color: hsl(from var(--heading-senary) h s calc(l * var(--heading-text-multiplier)));
+    --h-rule: 1.5px;
+    --h-bar: 3px;
     font-size: var(--h6-size);
+}
+
+.markdown-preview-view :is(h1, h2, h3, h4, h5, h6),
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header::before {
+    background-color: rgba(var(--h-rgb), var(--heading-bg-opacity));
+}
+
+.markdown-preview-view :is(h1, h2, h3, h4, h5, h6),
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header,
+.markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-header) [class*="cm-header-"] {
+    color: hsl(from var(--h-color) h s calc(l * var(--heading-text-multiplier)));
+}
+
+/* Bold, italic and struck text keep the heading's color in the editor. */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header :is(.cm-strong, .cm-em, .cm-strikethrough):not(.cm-highlight, .cm-link, .cm-url, .cm-hmd-internal-link, .cm-hmd-external-link) {
+    color: inherit;
+}
+
+/* Same in reading view. The callout selector beats the callout ink rule. */
+:is(.markdown-rendered, .markdown-preview-view) :is(h1, h2, h3, h4, h5, h6) :is(strong, b, em, i),
+.callout .callout-content :is(h1, h2, h3, h4, h5, h6) :is(strong, b, em, i) {
+    color: inherit;
 }
 
 /* Reading mode: a paragraph break in live preview is one empty line (one line
@@ -4540,33 +4459,9 @@ body:not(.is-mobile) :is(.markdown-preview-view, .markdown-reading-view) :is(h1,
     margin-top: var(--p-spacing);
 }
 
-/* Live-preview heading font-size, applied at the LINE level rather than the
-   .cm-header-N span: Obsidian's own core CSS forces the span's font-size to
-   `inherit !important` (so any span-level rule here is dead regardless of
-   !important or specificity), while the .cm-line itself gets its size from
-   Obsidian's own un-important `.HyperMD-header-N { font-size: var(--h1-size) }`.
-   Overriding the line directly beats that cleanly with no !important needed,
-   and the span then just inherits the corrected line size as Obsidian's own
-   rule already intends. (Confirmed live: span-level !important alone
-   double-scaled headings, compounding on top of the line's own --hN-size.) */
-.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1 { font-size: var(--h1-size); }
-.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 { font-size: var(--h2-size); }
-.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3 { font-size: var(--h3-size); }
-.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-4 { font-size: var(--h4-size); }
-.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-5 { font-size: var(--h5-size); }
-.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-6 { font-size: var(--h6-size); }
-
 /* Suppress <br> artifacts from trailing double-spaces in headings */
 .markdown-preview-view :is(h1, h2, h3, h4, h5, h6) > br {
     display: none;
-}
-
-/* Suppress trailing-space/hard-break decoration spans in live preview */
-.markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"]:is(.cm-trailing-space-a, .cm-trailing-space-b, .cm-hmd-escape-backslash, .cm-hmd-escape-char) {
-    background: none !important;
-    padding: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
 }
 
 /* Heading Fold Indicator. The editor indicator sits on the .cm-line, so
@@ -4601,6 +4496,11 @@ body:not(.is-mobile) :is(.markdown-preview-view, .markdown-reading-view) :is(h1,
     opacity: 1;
 }
 
+/* The chevron sits before the text; move it out past the chip's padding. */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header .cm-fold-indicator .collapse-indicator {
+    inset-inline-end: var(--tf-h-px);
+}
+
 /* Heading fold chevron: keep NATIVE inline flow — absolute stretch centers on padding-top, lands too high; do not re-add */
 
 /* Reveal arrow on hover */
@@ -4629,337 +4529,164 @@ body.h6-case-upper :is(h6, .cm-header-6) {
     letter-spacing: 0.02em !important;
 }
 
-/* Heading Hover Effects. Live Preview splits a heading into several spans
-   (the ##### marker, bold, links), so hovering one span lights every
-   heading span on the line, or the pieces show two tones. :where keeps
-   the old 0,5,0 weight so heading styles still override the shadow. */
-.markdown-preview-view :is(h1, h2, h3, h4, h5, h6):hover,
-.markdown-source-view.mod-cm6 .cm-line.HyperMD-header:where(:has([class*="cm-header-"]:hover)) :is(.cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6) {
+/* Heading Hover Effects */
+:is(.markdown-preview-view :is(h1, h2, h3, h4, h5, h6), .markdown-source-view.mod-cm6 .cm-line.HyperMD-header):hover {
     filter: brightness(1.05);
-    box-shadow: var(--shadow-1);
 }
 
 /* --- Heading Style Variants --- */
-
 /* Underline Style */
-.heading-style-underline .markdown-preview-view h1,
-.heading-style-underline .markdown-preview-view h2,
-.heading-style-underline .markdown-preview-view h3,
-.heading-style-underline .markdown-preview-view h4,
-.heading-style-underline .markdown-preview-view h5,
-.heading-style-underline .markdown-preview-view h6,
-.heading-style-underline .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"] {
-    background: transparent;
-    box-shadow: none;
-    padding-block: .2em;
-    padding-inline: 0;
-    border-block-end: var(--border-heavy) solid;
-    border-radius: 0;
+.heading-style-underline :is(.markdown-preview-view, .markdown-reading-view) :is(h1, h2, h3, h4, h5, h6),
+.heading-style-underline .markdown-source-view.mod-cm6 .cm-line.HyperMD-header {
+    --tf-h-py: .2em;
+    --tf-h-px: 0px;
+    border-block-end: var(--h-rule) solid var(--h-color);
 }
 
-.heading-style-underline .markdown-preview-view h1,
-.heading-style-underline .markdown-source-view.mod-cm6 .cm-line .cm-header-1 {
-    border-block-end-color: var(--heading-primary);
-    border-block-end-width: 4px;
-}
-
-.heading-style-underline .markdown-preview-view h2,
-.heading-style-underline .markdown-source-view.mod-cm6 .cm-line .cm-header-2 {
-    border-block-end-color: var(--heading-secondary);
-    border-block-end-width: 3px;
-}
-
-.heading-style-underline .markdown-preview-view h3,
-.heading-style-underline .markdown-source-view.mod-cm6 .cm-line .cm-header-3 {
-    border-block-end-color: var(--heading-tertiary);
-    border-block-end-width: 2.5px;
-}
-
-.heading-style-underline .markdown-preview-view h4,
-.heading-style-underline .markdown-source-view.mod-cm6 .cm-line .cm-header-4 {
-    border-block-end-color: var(--heading-quaternary);
-    border-block-end-width: 2px;
-}
-
-.heading-style-underline .markdown-preview-view h5,
-.heading-style-underline .markdown-source-view.mod-cm6 .cm-line .cm-header-5 {
-    border-block-end-color: var(--heading-quinary);
-    border-block-end-width: 2px;
-}
-
-.heading-style-underline .markdown-preview-view h6,
-.heading-style-underline .markdown-source-view.mod-cm6 .cm-line .cm-header-6 {
-    border-block-end-color: var(--heading-senary);
-    border-block-end-width: 1.5px;
-}
-
-.heading-style-underline :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-line) :is(h1, h2, h3, h4, h5, h6, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6):hover {
-    transform: none;
-    filter: brightness(1.1);
+.heading-style-underline .markdown-preview-view :is(h1, h2, h3, h4, h5, h6):hover {
     border-block-end-width: calc(var(--border-width, 2px) + 1px);
 }
 
 /* Border Accent Style */
-.heading-style-border .markdown-preview-view h1,
-.heading-style-border .markdown-preview-view h2,
-.heading-style-border .markdown-preview-view h3,
-.heading-style-border .markdown-preview-view h4,
-.heading-style-border .markdown-preview-view h5,
-.heading-style-border .markdown-preview-view h6,
-.heading-style-border .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"] {
-    background: transparent;
-    box-shadow: none;
-    padding-block: .2em;
+.heading-style-border :is(.markdown-preview-view, .markdown-reading-view) :is(h1, h2, h3, h4, h5, h6),
+.heading-style-border .markdown-source-view.mod-cm6 .cm-line.HyperMD-header {
+    --tf-h-py: .2em;
+    --tf-h-px: .5em;
     padding-inline-start: .8em;
-    padding-inline-end: .5em;
-    border-inline-start: 4px solid;
-    border-radius: 0;
 }
 
-.heading-style-border .markdown-preview-view h1,
-.heading-style-border .markdown-source-view.mod-cm6 .cm-line .cm-header-1 {
-    border-inline-start-color: var(--heading-primary);
-    border-inline-start-width: 5px;
+.heading-style-border .markdown-source-view.mod-cm6 .cm-line.HyperMD-header {
+    padding-inline-start: calc(.8em + var(--h-bar));
 }
 
-.heading-style-border .markdown-preview-view h2,
-.heading-style-border .markdown-source-view.mod-cm6 .cm-line .cm-header-2 {
-    border-inline-start-color: var(--heading-secondary);
+.heading-style-border :is(.markdown-preview-view, .markdown-reading-view) :is(h1, h2, h3, h4, h5, h6),
+.heading-style-border .markdown-source-view.mod-cm6 .cm-line.HyperMD-header::before {
+    border-inline-start: var(--h-bar) solid var(--h-color);
 }
 
-.heading-style-border .markdown-preview-view h3,
-.heading-style-border .markdown-source-view.mod-cm6 .cm-line .cm-header-3 {
-    border-inline-start-color: var(--heading-tertiary);
-}
-
-.heading-style-border .markdown-preview-view h4,
-.heading-style-border .markdown-source-view.mod-cm6 .cm-line .cm-header-4 {
-    border-inline-start-color: var(--heading-quaternary);
-    border-inline-start-width: 3px;
-}
-
-.heading-style-border .markdown-preview-view h5,
-.heading-style-border .markdown-source-view.mod-cm6 .cm-line .cm-header-5 {
-    border-inline-start-color: var(--heading-quinary);
-    border-inline-start-width: 3px;
-}
-
-.heading-style-border .markdown-preview-view h6,
-.heading-style-border .markdown-source-view.mod-cm6 .cm-line .cm-header-6 {
-    border-inline-start-color: var(--heading-senary);
-    border-inline-start-width: 3px;
-}
-
-.heading-style-border :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-line) :is(h1, h2, h3, h4, h5, h6, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6):hover {
+.heading-style-border :is(.markdown-preview-view :is(h1, h2, h3, h4, h5, h6), .markdown-source-view.mod-cm6 .cm-line.HyperMD-header):hover {
     transform: translateX(2px);
-    filter: brightness(1.1);
 }
 
 /* Minimal Style */
-.heading-style-minimal .markdown-preview-view h1,
-.heading-style-minimal .markdown-preview-view h2,
-.heading-style-minimal .markdown-preview-view h3,
-.heading-style-minimal .markdown-preview-view h4,
-.heading-style-minimal .markdown-preview-view h5,
-.heading-style-minimal .markdown-preview-view h6,
-.heading-style-minimal .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"] {
+.heading-style-minimal :is(.markdown-preview-view, .markdown-reading-view) :is(h1, h2, h3, h4, h5, h6),
+.heading-style-minimal .markdown-source-view.mod-cm6 .cm-line.HyperMD-header {
+    --tf-h-py: .2em;
+    --tf-h-px: 0px;
+}
+
+:is(.heading-style-underline, .heading-style-border, .heading-style-minimal) :is(.markdown-preview-view, .markdown-reading-view) :is(h1, h2, h3, h4, h5, h6),
+:is(.heading-style-underline, .heading-style-border, .heading-style-minimal) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header::before {
     background: transparent;
     box-shadow: none;
-    padding-block: .2em;
-    padding-inline: 0;
     border-radius: 0;
 }
 
-.heading-style-minimal :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-line) :is(h1, h2, h3, h4, h5, h6, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6):hover {
-    transform: none;
+:is(.heading-style-underline, .heading-style-border) :is(.markdown-preview-view :is(h1, h2, h3, h4, h5, h6), .markdown-source-view.mod-cm6 .cm-line.HyperMD-header):hover {
+    filter: brightness(1.1);
+}
+
+.heading-style-minimal :is(.markdown-preview-view :is(h1, h2, h3, h4, h5, h6), .markdown-source-view.mod-cm6 .cm-line.HyperMD-header):hover {
     filter: brightness(1.15);
 }
 
 /* Gradient Style */
-.heading-style-gradient .markdown-preview-view h1,
-.heading-style-gradient .markdown-preview-view h2,
-.heading-style-gradient .markdown-preview-view h3,
-.heading-style-gradient .markdown-preview-view h4,
-.heading-style-gradient .markdown-preview-view h5,
-.heading-style-gradient .markdown-preview-view h6,
-.heading-style-gradient .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"] {
-    background-image: linear-gradient(135deg, currentColor 0%, currentColor 100%);
+.heading-style-gradient .markdown-preview-view :is(h1, h2, h3, h4, h5, h6),
+.heading-style-gradient .markdown-source-view.mod-cm6 .cm-line.HyperMD-header::before {
+    background: linear-gradient(135deg, rgba(var(--h-rgb), 0.4), rgba(var(--h-rgb), 0.2));
     background-blend-mode: normal;
 }
 
-.heading-style-gradient .markdown-preview-view h1,
-.heading-style-gradient .markdown-source-view.mod-cm6 .cm-line .cm-header-1 {
-    background: linear-gradient(135deg, rgba(var(--heading-primary-rgb), 0.4), rgba(var(--heading-primary-rgb), 0.2));
+/* Badge Style */
+.heading-style-badge .markdown-preview-view :is(h1, h2, h3, h4, h5, h6),
+.heading-style-badge .markdown-source-view.mod-cm6 .cm-line.HyperMD-header {
+    --tf-h-py: .3em;
+    --tf-h-px: .8em;
 }
 
-.heading-style-gradient .markdown-preview-view h2,
-.heading-style-gradient .markdown-source-view.mod-cm6 .cm-line .cm-header-2 {
-    background: linear-gradient(135deg, rgba(var(--heading-secondary-rgb), 0.4), rgba(var(--heading-secondary-rgb), 0.2));
-}
-
-.heading-style-gradient .markdown-preview-view h3,
-.heading-style-gradient .markdown-source-view.mod-cm6 .cm-line .cm-header-3 {
-    background: linear-gradient(135deg, rgba(var(--heading-tertiary-rgb), 0.4), rgba(var(--heading-tertiary-rgb), 0.2));
-}
-
-.heading-style-gradient .markdown-preview-view h4,
-.heading-style-gradient .markdown-source-view.mod-cm6 .cm-line .cm-header-4 {
-    background: linear-gradient(135deg, rgba(var(--heading-quaternary-rgb), 0.4), rgba(var(--heading-quaternary-rgb), 0.2));
-}
-
-.heading-style-gradient .markdown-preview-view h5,
-.heading-style-gradient .markdown-source-view.mod-cm6 .cm-line .cm-header-5 {
-    background: linear-gradient(135deg, rgba(var(--heading-quinary-rgb), 0.4), rgba(var(--heading-quinary-rgb), 0.2));
-}
-
-.heading-style-gradient .markdown-preview-view h6,
-.heading-style-gradient .markdown-source-view.mod-cm6 .cm-line .cm-header-6 {
-    background: linear-gradient(135deg, rgba(var(--heading-senary-rgb), 0.4), rgba(var(--heading-senary-rgb), 0.2));
-}
-
-/* Badge (Pill) Style */
-.heading-style-badge .markdown-preview-view h1,
-.heading-style-badge .markdown-preview-view h2,
-.heading-style-badge .markdown-preview-view h3,
-.heading-style-badge .markdown-preview-view h4,
-.heading-style-badge .markdown-preview-view h5,
-.heading-style-badge .markdown-preview-view h6,
-.heading-style-badge .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"] {
+.heading-style-badge .markdown-preview-view :is(h1, h2, h3, h4, h5, h6),
+.heading-style-badge .markdown-source-view.mod-cm6 .cm-line.HyperMD-header::before {
     border-radius: var(--radius-pill);
-    padding: .3em .8em;
     background-image: none;
     -electron-corner-smoothing: 0%;
 }
 
 /* Glass Style - Frosted, soft tint per heading level */
-.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) :is(h1, h2, h3, h4, h5, h6, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6) {
-    border-radius: var(--r3);
-    border: var(--border-thin) solid var(--glass-border);
-    background-color: rgba(var(--background-secondary-rgb), 0.3);
-    box-shadow:
-        0 6px 16px rgba(0, 0, 0, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.4);
-    position: relative;
-    overflow: visible !important;
-    transition: transform var(--transition-ui), box-shadow var(--transition-ui);
-    width: fit-content;
-    max-inline-size: 100%;
-    display: inline-block;
+:is(.heading-style-glass, .heading-style-liquid) .markdown-preview-view :is(h1, h2, h3, h4, h5, h6),
+:is(.heading-style-glass, .heading-style-liquid) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header {
+    --tf-h-py: calc(var(--heading-pad-y) * var(--scale));
+    --tf-h-px: calc(var(--heading-pad-x) * var(--scale-x));
     line-height: 1.4;
 }
 
-/* GPU hints desktop-only — these break iOS scroll containment */
-body:not(.is-mobile).heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) :is(h1, h2, h3, h4, h5, h6, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6) {
+:is(.heading-style-glass, .heading-style-liquid) .markdown-preview-view :is(h1, h2, h3, h4, h5, h6) {
+    width: fit-content;
+    max-inline-size: 100%;
+}
+
+.heading-style-glass .markdown-preview-view :is(h1, h2, h3, h4, h5, h6),
+.heading-style-glass .markdown-source-view.mod-cm6 .cm-line.HyperMD-header::before {
+    border-radius: var(--r3);
+    border: var(--border-thin) solid var(--glass-border);
+    background-color: rgba(var(--h-rgb), var(--tf-h-glass));
+    box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.heading-style-glass {
+    --tf-h-glass: 0.28;
+}
+
+.theme-dark.heading-style-glass {
+    --tf-h-glass: 0.3;
+}
+
+.theme-dark.heading-style-glass .markdown-preview-view :is(h1, h2, h3, h4, h5, h6),
+.theme-dark.heading-style-glass .markdown-source-view.mod-cm6 .cm-line.HyperMD-header::before {
+    border-color: rgba(var(--h-rgb), 0.35);
+}
+
+:is(.heading-style-glass, .heading-style-liquid) :is(.markdown-preview-view :is(h1, h2, h3, h4, h5, h6), .markdown-source-view.mod-cm6 .cm-line.HyperMD-header) {
+    color: hsl(from var(--h-color) h s 28%);
+}
+
+.theme-dark:is(.heading-style-glass, .heading-style-liquid) :is(.markdown-preview-view :is(h1, h2, h3, h4, h5, h6), .markdown-source-view.mod-cm6 .cm-line.HyperMD-header) {
+    color: hsl(from var(--h-color) h s 90%);
+}
+
+/* GPU hints desktop-only: these break iOS scroll containment */
+body:not(.is-mobile).heading-style-glass .markdown-preview-view :is(h1, h2, h3, h4, h5, h6) {
     contain: layout style;
 }
 
-/* Backdrop-filter desktop-only — per-heading blur repaints on every scroll frame on iOS */
+/* Backdrop-filter desktop-only: per-heading blur repaints on every scroll frame on iOS */
 @supports (backdrop-filter: blur(1px)) {
-    body:not(.is-mobile):not(.disable-glass-menus).heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) :is(h1, h2, h3, h4, h5, h6, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6) {
+    body:not(.is-mobile):not(.disable-glass-menus).heading-style-glass .markdown-preview-view :is(h1, h2, h3, h4, h5, h6),
+    body:not(.is-mobile):not(.disable-glass-menus).heading-style-glass .markdown-source-view.mod-cm6 .cm-line.HyperMD-header::before {
         backdrop-filter: blur(var(--tf-blur-s)) saturate(160%) brightness(1.03);
         -webkit-backdrop-filter: blur(var(--tf-blur-s)) saturate(160%) brightness(1.03);
     }
-}
-
-/* Glass padding scale - consolidated using heading scale variables */
-.heading-style-glass :is(h1, h2, h3, h4, h5, h6, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6) {
-    padding: calc(var(--heading-pad-y) * var(--scale)) calc(var(--heading-pad-x) * var(--scale-x));
 }
 
 .heading-style-glass :is(h6, .cm-header-6) {
     font-weight: 700;
 }
 
-.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) :is(h1, h2, h3, h4, h5, h6, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6):hover {
+.heading-style-glass .markdown-preview-view :is(h1, h2, h3, h4, h5, h6):hover,
+.heading-style-glass .markdown-source-view.mod-cm6 .cm-line.HyperMD-header:hover::before {
     box-shadow:
         0 10px 22px rgba(0, 0, 0, 0.18),
         inset 0 1px 0 rgba(255, 255, 255, 0.45);
-    filter: brightness(1.05);
-}
-
-/* Light Mode
-   No !important: each rule spells out the same ancestor :is() the structural
-   Glass rule above uses (:is(.markdown-preview-view, .markdown-source-view.mod-cm6
-   .cm-content)), applied to a bare h1/.cm-header-1 instead of a collapsed
-   :is(h1, .cm-header-1) — the collapse is what dropped specificity below both
-   the structural rule and the base per-level heading rule, which is why this
-   used to need !important to win at all. */
-.theme-light.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) h1,
-.theme-light.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) .cm-header-1 {
-    background-color: rgba(var(--heading-primary-rgb), 0.28);
-    color: hsl(from var(--heading-primary) h s 28%);
-}
-.theme-light.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) h2,
-.theme-light.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) .cm-header-2 {
-    background-color: rgba(var(--heading-secondary-rgb), 0.28);
-    color: hsl(from var(--heading-secondary) h s 28%);
-}
-.theme-light.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) h3,
-.theme-light.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) .cm-header-3 {
-    background-color: rgba(var(--heading-tertiary-rgb), 0.28);
-    color: hsl(from var(--heading-tertiary) h s 28%);
-}
-.theme-light.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) h4,
-.theme-light.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) .cm-header-4 {
-    background-color: rgba(var(--heading-quaternary-rgb), 0.28);
-    color: hsl(from var(--heading-quaternary) h s 28%);
-}
-.theme-light.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) h5,
-.theme-light.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) .cm-header-5 {
-    background-color: rgba(var(--heading-quinary-rgb), 0.28);
-    color: hsl(from var(--heading-quinary) h s 28%);
-}
-.theme-light.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) h6,
-.theme-light.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) .cm-header-6 {
-    background-color: rgba(var(--heading-senary-rgb), 0.28);
-    color: hsl(from var(--heading-senary) h s 28%);
-}
-
-/* Dark Mode */
-.theme-dark.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) h1,
-.theme-dark.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) .cm-header-1 {
-    background-color: rgba(var(--heading-primary-rgb), 0.3);
-    color: hsl(from var(--heading-primary) h s 90%);
-    border-color: rgba(var(--heading-primary-rgb), 0.35);
-}
-.theme-dark.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) h2,
-.theme-dark.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) .cm-header-2 {
-    background-color: rgba(var(--heading-secondary-rgb), 0.3);
-    color: hsl(from var(--heading-secondary) h s 90%);
-    border-color: rgba(var(--heading-secondary-rgb), 0.35);
-}
-.theme-dark.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) h3,
-.theme-dark.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) .cm-header-3 {
-    background-color: rgba(var(--heading-tertiary-rgb), 0.3);
-    color: hsl(from var(--heading-tertiary) h s 90%);
-    border-color: rgba(var(--heading-tertiary-rgb), 0.35);
-}
-.theme-dark.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) h4,
-.theme-dark.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) .cm-header-4 {
-    background-color: rgba(var(--heading-quaternary-rgb), 0.3);
-    color: hsl(from var(--heading-quaternary) h s 90%);
-    border-color: rgba(var(--heading-quaternary-rgb), 0.35);
-}
-.theme-dark.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) h5,
-.theme-dark.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) .cm-header-5 {
-    background-color: rgba(var(--heading-quinary-rgb), 0.3);
-    color: hsl(from var(--heading-quinary) h s 90%);
-    border-color: rgba(var(--heading-quinary-rgb), 0.35);
-}
-.theme-dark.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) h6,
-.theme-dark.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) .cm-header-6 {
-    background-color: rgba(var(--heading-senary-rgb), 0.3);
-    color: hsl(from var(--heading-senary) h s 90%);
-    border-color: rgba(var(--heading-senary-rgb), 0.35);
 }
 
 /* Liquid Glass Style — same material as Liquid Glass callouts/blockquotes:
    per-level tint (--h-rgb/--h-color set in the base heading rules) under
    specular inset rims, refraction blur, and a hover sheen sweep */
-.heading-style-liquid :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) :is(h1, h2, h3, h4, h5, h6, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6) {
+.heading-style-liquid .markdown-preview-view :is(h1, h2, h3, h4, h5, h6),
+.heading-style-liquid .markdown-source-view.mod-cm6 .cm-line.HyperMD-header::before {
     border-radius: var(--r3);
     border: none;
-    position: relative;
     background:
         radial-gradient(ellipse at top left,
             rgba(var(--h-rgb), .26) 0%,
@@ -4972,16 +4699,11 @@ body:not(.is-mobile).heading-style-glass :is(.markdown-preview-view, .markdown-s
         inset 0 1px 0 rgba(255, 255, 255, .5),
         inset 0 0 0 1px rgba(255, 255, 255, .12),
         0 8px 24px rgba(0, 0, 0, .12);
-    color: hsl(from var(--h-color) h s 28%);
     transition: box-shadow var(--transition-ui), filter var(--transition-ui);
-    width: fit-content;
-    max-inline-size: 100%;
-    display: inline-block;
-    line-height: 1.4;
-    padding: calc(var(--heading-pad-y) * var(--scale)) calc(var(--heading-pad-x) * var(--scale-x));
 }
 
-.theme-dark.heading-style-liquid :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) :is(h1, h2, h3, h4, h5, h6, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6) {
+.theme-dark.heading-style-liquid .markdown-preview-view :is(h1, h2, h3, h4, h5, h6),
+.theme-dark.heading-style-liquid .markdown-source-view.mod-cm6 .cm-line.HyperMD-header::before {
     background:
         radial-gradient(ellipse at top left,
             rgba(var(--h-rgb), .34) 0%,
@@ -4994,12 +4716,12 @@ body:not(.is-mobile).heading-style-glass :is(.markdown-preview-view, .markdown-s
         inset 0 1px 0 rgba(255, 255, 255, .22),
         inset 0 0 0 1px rgba(255, 255, 255, .08),
         0 10px 28px rgba(0, 0, 0, .3);
-    color: hsl(from var(--h-color) h s 90%);
 }
 
 /* GPU-expensive refraction blur desktop-only (same gating as Glass headings) */
 @supports (backdrop-filter: blur(1px)) {
-    body:not(.is-mobile):not(.disable-glass-menus).heading-style-liquid :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) :is(h1, h2, h3, h4, h5, h6, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6) {
+    body:not(.is-mobile):not(.disable-glass-menus).heading-style-liquid .markdown-preview-view :is(h1, h2, h3, h4, h5, h6),
+    body:not(.is-mobile):not(.disable-glass-menus).heading-style-liquid .markdown-source-view.mod-cm6 .cm-line.HyperMD-header::before {
         backdrop-filter: blur(var(--tf-blur-l)) saturate(190%);
         -webkit-backdrop-filter: blur(var(--tf-blur-l)) saturate(190%);
     }
@@ -5030,21 +4752,22 @@ body:not(.is-mobile):not(.terraflow-quiet).heading-style-liquid :is(.markdown-pr
     transition: background-position 0.9s var(--ease-apple);
 }
 
-.heading-style-liquid :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) :is(h1, h2, h3, h4, h5, h6, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6):hover {
+.heading-style-liquid .markdown-preview-view :is(h1, h2, h3, h4, h5, h6):hover,
+.heading-style-liquid .markdown-source-view.mod-cm6 .cm-line.HyperMD-header:hover::before {
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, .55),
         inset 0 0 0 1px rgba(255, 255, 255, .16),
         0 10px 28px rgba(0, 0, 0, .18);
-    filter: brightness(1.04);
 }
 
 /* Heading Alignment Options */
-/* Center-aligned headings: the heading stays an inline chip sized to its
-   text, and its line (Live Preview) or block wrapper (Reading view) centers
-   it with text-align. The old flex line plus auto margins spread a heading
-   split by bold or links into separate chips, and auto margins never
-   centered the inline reading-view heading at all. */
-body.heading-align-center .markdown-source-view.mod-cm6 .cm-line[class*="HyperMD-header"],
+/* Center-aligned headings: the chip stays sized to its text. The reading-view
+   wrapper centers it, and in Live Preview the line centers itself. */
+body.heading-align-center .markdown-source-view.mod-cm6 .cm-line.HyperMD-header {
+    margin-inline: auto !important;
+    text-align: center;
+}
+
 body.heading-align-center :is(.markdown-preview-view, .markdown-reading-view) div:has(> :is(h1, h2, h3, h4, h5, h6)) {
     text-align: center;
 }
@@ -5202,9 +4925,16 @@ body.link-style-default :is(p, li)>:is(a, .internal-link, .external-link, .cm-li
 }
 
 /* Unresolved Links Logic (Stays consistent across styles but adapts background) */
-:is(.markdown-rendered .internal-link.is-unresolved, .markdown-source-view.mod-cm6 .cm-hmd-internal-link.is-unresolved, .markdown-source-view.mod-cm6 .cm-hmd-internal-link.cm-hmd-unresolved) {
+/* Live Preview nests a separate .is-unresolved span inside the link span */
+:is(.markdown-rendered .internal-link.is-unresolved, .markdown-source-view.mod-cm6 .cm-hmd-internal-link .is-unresolved) {
     opacity: 0.8;
     border-block-end: 1px dashed var(--callout-color, var(--primary-color)) !important;
+}
+
+/* Live Preview colors the inner span of an external link itself, which hid the
+   link style's color. Follow the link span, as reading view does. */
+.markdown-source-view.mod-cm6 :is(.cm-link, .cm-url) .cm-underline {
+    color: inherit;
 }
 
 .markdown-source-view.mod-cm6 .cm-underline {
@@ -5239,14 +4969,17 @@ body.link-style-default :is(p, li)>:is(a, .internal-link, .external-link, .cm-li
 .multi-select-pill {
     display: inline-flex !important;
     align-items: center !important;
-    border-radius: var(--r2);
-    background-color: rgba(var(--primary-color-rgb), .15) !important;
     padding: 2px 4px 2px 10px !important;
     gap: 4px !important;
+}
+
+.multi-select-pill:where(body:not(.clean-theme) *) {
+    border-radius: var(--r2);
+    background-color: rgba(var(--primary-color-rgb), .15) !important;
     box-shadow: var(--shadow-1);
 }
 
-.theme-dark .multi-select-pill {
+.theme-dark .multi-select-pill:where(body:not(.clean-theme) *) {
     background-color: rgba(var(--primary-color-rgb), .18) !important;
 }
 
@@ -5271,17 +5004,17 @@ body.link-style-default :is(p, li)>:is(a, .internal-link, .external-link, .cm-li
     opacity: 1 !important;
 }
 
-.theme-dark :is(.multi-select-pill-content span, .multi-select-pill-content) {
+.theme-dark :is(.multi-select-pill-content span, .multi-select-pill-content):where(body:not(.clean-theme) *) {
     background-color: rgba(var(--primary-color-rgb), .18);
     box-shadow: var(--shadow-1);
 }
 
-:is(.multi-select-pill-content:hover span, .multi-select-pill-content:hover) {
+:is(.multi-select-pill-content:hover span, .multi-select-pill-content:hover):where(body:not(.clean-theme) *) {
     background-color: rgba(var(--primary-color-rgb), .25);
     color: var(--primary-color-dark);
 }
 
-.theme-dark :is(.multi-select-pill-content:hover span, .multi-select-pill-content:hover) {
+.theme-dark :is(.multi-select-pill-content:hover span, .multi-select-pill-content:hover):where(body:not(.clean-theme) *) {
     background-color: rgba(var(--primary-color-rgb), .35);
 }
 
@@ -5634,6 +5367,16 @@ body .nav-files-container .nav-folder-title.is-selected {
     /* Readable type-tinted ink for links, bold and headings inside callouts.
        Declared on .callout, not body: var(--callout-color) only exists here. */
     --tf-callout-ink: color-mix(in oklch, var(--callout-color) var(--tf-callout-ink-mix, 35%), var(--text-normal));
+    border-radius: var(--r4) var(--r1) var(--r4) var(--r1);
+    -electron-corner-smoothing: var(--squircle-main);
+    corner-shape: var(--tf-corner-shape, squircle);
+}
+
+/* The Clean season has flat callouts. Decorative callout rules opt out of it
+   with :where(), which adds no specificity, so Clean has nothing to cancel and
+   every other season cascades as before. Give new decorative callout rules the
+   same :where(). Pass Stack and Header band still apply in Clean. */
+.callout:where(body:not(.clean-theme) *) {
     background:
         radial-gradient(ellipse at bottom right,
             color-mix(in srgb, var(--callout-color) 15%, transparent) 0%,
@@ -5641,14 +5384,11 @@ body .nav-files-container .nav-folder-title.is-selected {
         linear-gradient(135deg,
             color-mix(in srgb, var(--callout-color) 1%, transparent) 0%,
             color-mix(in srgb, var(--callout-color) 3%, transparent) 100%);
-    border-radius: var(--r4) var(--r1) var(--r4) var(--r1);
-    -electron-corner-smoothing: var(--squircle-main);
-    corner-shape: var(--tf-corner-shape, squircle);
     border: none;
     border-inline-start: var(--border-heavy) solid var(--callout-color);
 }
 
-.theme-dark .callout {
+.theme-dark .callout:where(body:not(.clean-theme) *) {
     background:
         radial-gradient(ellipse at bottom right,
             color-mix(in srgb, var(--callout-color) 25%, transparent) 0%,
@@ -5670,6 +5410,9 @@ body .nav-files-container .nav-folder-title.is-selected {
     padding-inline: 0;
     background: transparent;
     border-block-end: none;
+}
+
+.callout .callout-title:where(body:not(.clean-theme) *) {
     color: hsl(from var(--callout-color) h s calc(l * .7));
     text-shadow: 0 1px 2px color-mix(in srgb, var(--callout-color) 10%, transparent);
 }
@@ -5739,7 +5482,7 @@ body.theme-dark {
    and attribute pin this at 0,4,0, the specificity the old per-type :is()
    rules had, so each style's background shorthand still loses to it exactly
    as before. Lower it only after reviewing those shorthands. */
-.callout.callout[data-callout][data-callout] {
+.callout.callout[data-callout][data-callout]:where(body:not(.clean-theme) *) {
     background-color: color-mix(in srgb, var(--callout-color) calc(var(--tf-callout-wash, .12) * 100%), transparent);
 }
 
@@ -5808,7 +5551,7 @@ body {
     --primary-color-rgb: var(--callout-example-rgb);
 }
 
-.callout:is([data-callout="quote"], [data-callout="cite"]) {
+.callout[data-callout="quote"] {
     --primary-color-rgb: var(--callout-quote-rgb);
 }
 
@@ -5825,7 +5568,7 @@ body.tf-nested-callout-inherit .callout .callout {
 }
 
 /* Tinted body text: same slider strength, toward the callout color */
-body.tinted-body-text .callout {
+body.tinted-body-text:where(:not(.clean-theme)) .callout {
     --text-normal: color-mix(in srgb, var(--callout-color) var(--body-text-tint, 20%), rgb(var(--text-normal-rgb)));
 }
 
@@ -5855,11 +5598,11 @@ body.inline-code-accent .cm-callout .cm-inline-code:not(.cm-formatting):hover {
     box-shadow: 0 2px 6px color-mix(in srgb, var(--callout-color) 20%, transparent);
 }
 
-:is(.callout, .cm-callout) .callout-content {
+:is(.callout, .cm-callout):where(body:not(.clean-theme) *) .callout-content {
     color: hsl(from var(--callout-color) h s calc(l * 0.6));
 }
 
-.theme-dark :is(.callout, .cm-callout) .callout-content {
+.theme-dark :is(.callout, .cm-callout):where(body:not(.clean-theme) *) .callout-content {
     color: hsl(from var(--callout-color) h s calc(l * 1.3));
 }
 
@@ -5867,11 +5610,16 @@ body.inline-code-accent .cm-callout .cm-inline-code:not(.cm-formatting):hover {
     color: var(--tf-callout-ink);
 }
 
-:is(.callout, .cm-callout) .callout-title :is(a, strong, em, .internal-link, .external-link) {
+/* Bold and italic keep the title color, Clean included. */
+:is(.callout, .cm-callout) .callout-title :is(strong, b, em, i) {
+    color: inherit;
+}
+
+:is(.callout, .cm-callout):where(body:not(.clean-theme) *) .callout-title :is(a, strong, em, .internal-link, .external-link) {
     color: inherit !important;
 }
 
-.theme-dark :is(.callout, .cm-callout) :is(.callout-title, .callout-icon svg) {
+.theme-dark :is(.callout, .cm-callout):where(body:not(.clean-theme) *) :is(.callout-title, .callout-icon svg) {
     color: hsl(from var(--callout-color) h s calc(l * 1.2));
 }
 
@@ -5882,7 +5630,7 @@ body.inline-code-accent .cm-callout .cm-inline-code:not(.cm-formatting):hover {
    padding-inline needs !important like its color/background siblings here —
    without it, body.link-style-default's higher-specificity rule silently won
    instead, leaving callout links at the wrong (4px, not 3px) padding. */
-:is(.callout, .cm-callout) {
+:is(.callout, .cm-callout):where(body:not(.clean-theme) *) {
     & a,
     & .internal-link,
     & .external-link {
@@ -5933,17 +5681,16 @@ body.inline-code-accent .cm-callout .cm-inline-code:not(.cm-formatting):hover {
     }
 }
 
-[data-callout] :is(a, .internal-link, .external-link, .cm-url) {
+[data-callout]:where(body:not(.clean-theme) *) :is(a, .internal-link, .external-link, .cm-url) {
     border-block-end-color: var(--callout-color) !important;
 }
 
-body.link-style-underline [data-callout] :is(a, .internal-link, .external-link, .cm-url) {
+body.link-style-underline:where(:not(.clean-theme)) [data-callout] :is(a, .internal-link, .external-link, .cm-url) {
     border-block-end-color: var(--callout-color) !important;
 }
 
 
-
-[data-callout] .is-unresolved {
+[data-callout]:where(body:not(.clean-theme) *) .is-unresolved {
     opacity: .75;
     background: color-mix(in srgb, var(--callout-color) 8%, transparent) !important;
     color: inherit;
@@ -5951,28 +5698,28 @@ body.link-style-underline [data-callout] :is(a, .internal-link, .external-link, 
     text-decoration: none !important;
 }
 
-:is(.callout, .cm-callout) :is(.internal-link.is-unresolved, .is-unresolved) {
+:is(.callout, .cm-callout):where(body:not(.clean-theme) *) :is(.internal-link.is-unresolved, .is-unresolved) {
     border-bottom: 1px dashed var(--callout-color) !important;
     text-decoration: none !important;
 }
 
-:is(.callout, .cm-callout) :is(.callout-content, .callout-title) .is-unresolved:hover,
-:is(.callout, .cm-callout) :is(.callout-content, .callout-title) .internal-link.is-unresolved:hover {
+:is(.callout, .cm-callout):where(body:not(.clean-theme) *) :is(.callout-content, .callout-title) .is-unresolved:hover,
+:is(.callout, .cm-callout):where(body:not(.clean-theme) *) :is(.callout-content, .callout-title) .internal-link.is-unresolved:hover {
     background: color-mix(in srgb, var(--callout-color) 15%, transparent) !important;
     opacity: .9;
 }
 
-:is(.callout, .cm-callout) .callout-content :is(.internal-link.is-unresolved, .is-unresolved):hover {
+:is(.callout, .cm-callout):where(body:not(.clean-theme) *) .callout-content :is(.internal-link.is-unresolved, .is-unresolved):hover {
     color: var(--tf-callout-ink) !important;
     border-bottom: 1px dashed var(--callout-color) !important;
 }
 
-:is(.callout, .cm-callout) .callout-title :is(.internal-link.is-unresolved, .is-unresolved):hover {
+:is(.callout, .cm-callout):where(body:not(.clean-theme) *) .callout-title :is(.internal-link.is-unresolved, .is-unresolved):hover {
     color: inherit !important;
     border-bottom: 1px dashed var(--callout-color) !important;
 }
 
-:is(.callout, .cm-callout) .callout-content :is(s, del, .cm-strikethrough) {
+:is(.callout, .cm-callout):where(body:not(.clean-theme) *) .callout-content :is(s, del, .cm-strikethrough) {
     color: var(--callout-color);
     text-decoration-color: var(--callout-color);
 }
@@ -5982,12 +5729,12 @@ body.link-style-underline [data-callout] :is(a, .internal-link, .external-link, 
     text-decoration-color: currentColor;
 }
 
-.theme-dark :is(.callout, .cm-callout) .callout-content :is(s, del, .cm-strikethrough) {
+.theme-dark :is(.callout, .cm-callout):where(body:not(.clean-theme) *) .callout-content :is(s, del, .cm-strikethrough) {
     color: hsl(from var(--callout-color) h s calc(l * 1.1));
     text-decoration-color: hsl(from var(--callout-color) h s calc(l * 1.1));
 }
 
-:is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight) {
+:is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight):where(body:not(.clean-theme) *) {
     padding: 3px 4px;
     border-radius: var(--r1);
     -electron-corner-smoothing: var(--squircle-main);
@@ -6006,7 +5753,7 @@ body.link-style-underline [data-callout] :is(a, .internal-link, .external-link, 
     box-shadow: 0 1px 2px color-mix(in srgb, var(--callout-color) 15%, transparent);
 }
 
-.theme-dark :is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight) {
+.theme-dark :is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight):where(body:not(.clean-theme) *) {
     --tf-hl-ctx: color-mix(in oklch, var(--callout-color) 25%, transparent);
     --tf-hl-ink-ctx: hsl(from var(--callout-color) h s calc(l * 1.1));
     background-color: var(--tf-hl);
@@ -6016,12 +5763,12 @@ body.link-style-underline [data-callout] :is(a, .internal-link, .external-link, 
     text-shadow: 0 1px 1px rgba(0, 0, 0, .3);
 }
 
-:is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight):hover {
+:is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight):where(body:not(.clean-theme) *):hover {
     --tf-hl-ctx: color-mix(in oklch, var(--callout-color) 30%, transparent);
     transform: translateY(-2px);
 }
 
-.theme-dark :is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight):hover {
+.theme-dark :is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight):where(body:not(.clean-theme) *):hover {
     --tf-hl-ctx: color-mix(in oklch, var(--callout-color) 35%, transparent);
 }
 
@@ -6081,14 +5828,14 @@ body.link-style-underline [data-callout] :is(a, .internal-link, .external-link, 
 /* Callout Style Variants */
 
 /* Modern Glass Style - structural properties apply on all devices */
-.callout-style-glass .callout {
+.callout-style-glass:where(:not(.clean-theme)) .callout {
     border-inline-start: none;
     border-radius: var(--r4);
     position: relative;
 }
 
 /* GPU-expensive blur + multi-layer shadow desktop-only */
-body:not(.is-mobile).callout-style-glass .callout {
+body:not(.is-mobile).callout-style-glass:where(:not(.clean-theme)) .callout {
     backdrop-filter: blur(var(--tf-blur-m)) saturate(180%) brightness(1.06);
     -webkit-backdrop-filter: blur(var(--tf-blur-m)) saturate(180%) brightness(1.06);
     box-shadow:
@@ -6096,12 +5843,12 @@ body:not(.is-mobile).callout-style-glass .callout {
         inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
-.callout-style-glass .markdown-source-view.mod-cm6 .cm-callout {
+.callout-style-glass:where(:not(.clean-theme)) .markdown-source-view.mod-cm6 .cm-callout {
     border: none;
     outline: none;
 }
 
-.callout-style-glass .callout::after {
+.callout-style-glass:where(:not(.clean-theme)) .callout::after {
     content: '';
     position: absolute;
     inset-block-start: 0;
@@ -6115,7 +5862,7 @@ body:not(.is-mobile).callout-style-glass .callout {
 }
 
 /* Dark glass callout: gradient background applies on all devices */
-.theme-dark.callout-style-glass .callout {
+.theme-dark.callout-style-glass:where(:not(.clean-theme)) .callout {
     background:
         radial-gradient(ellipse at top left, color-mix(in srgb, var(--callout-color) 30%, transparent) 0%, transparent 62%),
         radial-gradient(ellipse at bottom right, color-mix(in srgb, var(--callout-color) 22%, transparent) 0%, transparent 62%),
@@ -6124,7 +5871,7 @@ body:not(.is-mobile).callout-style-glass .callout {
 }
 
 /* Desktop-only: heavy blur + multi-layer shadow */
-body:not(.is-mobile).theme-dark.callout-style-glass .callout {
+body:not(.is-mobile).theme-dark.callout-style-glass:where(:not(.clean-theme)) .callout {
     backdrop-filter: blur(var(--tf-blur-l)) saturate(160%) brightness(0.98);
     -webkit-backdrop-filter: blur(var(--tf-blur-l)) saturate(160%) brightness(0.98);
     box-shadow:
@@ -6132,7 +5879,7 @@ body:not(.is-mobile).theme-dark.callout-style-glass .callout {
         inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
-.callout-style-glass .callout:hover {
+.callout-style-glass:where(:not(.clean-theme)) .callout:hover {
     box-shadow:
         0 12px 40px rgba(0, 0, 0, var(--opacity-divider)),
         inset 0 1px 0 rgba(255, 255, 255, 0.4),
@@ -6140,7 +5887,7 @@ body:not(.is-mobile).theme-dark.callout-style-glass .callout {
 }
 
 /* Vibrant Glow Style - Deep jewel tones, luminous text */
-body.callout-style-vibrant .callout {
+body.callout-style-vibrant:where(:not(.clean-theme)) .callout {
     background: linear-gradient(135deg,
             hsl(from var(--callout-color) h 65% 45%) 0%,
             hsl(from var(--callout-color) h 55% 32%) 100%) !important;
@@ -6154,40 +5901,40 @@ body.callout-style-vibrant .callout {
     overflow: hidden;
 }
 
-body.callout-style-vibrant .callout .callout-title {
+body.callout-style-vibrant:where(:not(.clean-theme)) .callout .callout-title {
     color: hsl(from var(--callout-color) h 85% 95%) !important;
     font-weight: 700 !important;
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3) !important;
 }
 
-body.callout-style-vibrant .callout :is(.callout-icon, .callout-icon svg) {
+body.callout-style-vibrant:where(:not(.clean-theme)) .callout :is(.callout-icon, .callout-icon svg) {
     color: hsl(from var(--callout-color) h 95% 85%) !important;
     filter: drop-shadow(0 0 4px color-mix(in srgb, var(--callout-color) 60%, transparent)) !important;
 }
 
-body.callout-style-vibrant .callout .callout-content {
+body.callout-style-vibrant:where(:not(.clean-theme)) .callout .callout-content {
     color: hsl(from var(--callout-color) h 40% 90%) !important;
     opacity: 0.95 !important;
 }
 
-body.callout-style-vibrant .callout :is(a, .internal-link, .external-link) {
+body.callout-style-vibrant:where(:not(.clean-theme)) .callout :is(a, .internal-link, .external-link) {
     color: hsl(from var(--callout-color) h 90% 85%) !important;
     background: rgba(255, 255, 255, 0.1) !important;
     text-decoration: underline !important;
     text-underline-offset: 3px;
 }
 
-body.callout-style-vibrant .callout :is(a, .internal-link, .external-link):hover {
+body.callout-style-vibrant:where(:not(.clean-theme)) .callout :is(a, .internal-link, .external-link):hover {
     background: rgba(255, 255, 255, 0.2) !important;
     color: white !important;
 }
 
-body.callout-style-vibrant .callout :is(strong, em) {
+body.callout-style-vibrant:where(:not(.clean-theme)) .callout :is(strong, em) {
     color: white !important;
     filter: drop-shadow(0 0 2px color-mix(in srgb, var(--callout-color) 40%, transparent));
 }
 
-body.theme-dark.callout-style-vibrant .callout {
+body.theme-dark.callout-style-vibrant:where(:not(.clean-theme)) .callout {
     background: linear-gradient(135deg,
             hsl(from var(--callout-color) h 75% 38%) 0%,
             hsl(from var(--callout-color) h 65% 22%) 100%) !important;
@@ -6198,7 +5945,7 @@ body.theme-dark.callout-style-vibrant .callout {
 }
 
 @media (hover: hover) {
-    body.callout-style-vibrant .callout:hover {
+    body.callout-style-vibrant:where(:not(.clean-theme)) .callout:hover {
         box-shadow:
             0 15px 40px -12px rgba(0, 0, 0, 0.5),
             0 10px 20px -5px color-mix(in srgb, var(--callout-color) 60%, transparent) !important;
@@ -6207,14 +5954,14 @@ body.theme-dark.callout-style-vibrant .callout {
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    body.callout-style-vibrant .callout:hover {
+    body.callout-style-vibrant:where(:not(.clean-theme)) .callout:hover {
         transform: translateY(-2px);
     }
 }
 
 /* Soft Card Style - ported from wavecnct.com: flat tinted panel,
    full 2px accent-mixed border, no left rule */
-.callout-style-card .callout {
+.callout-style-card:where(:not(.clean-theme)) .callout {
     --callout-padding: 1.25rem;
     background: color-mix(in srgb, var(--callout-color) 6%, var(--background-primary));
     border: var(--border-thick) solid color-mix(in srgb, var(--callout-color) 45%, var(--background-primary));
@@ -6229,21 +5976,21 @@ body.theme-dark.callout-style-vibrant .callout {
     border-inline-start-color: color-mix(in srgb, var(--callout-color) 45%, var(--background-primary)) !important;
 }
 
-.callout-style-card .callout .callout-title {
+.callout-style-card:where(:not(.clean-theme)) .callout .callout-title {
     color: var(--text-normal);
     text-shadow: none;
 }
 
-.callout-style-card .markdown-source-view.mod-cm6 .cm-callout {
+.callout-style-card:where(:not(.clean-theme)) .markdown-source-view.mod-cm6 .cm-callout {
     border: none;
     outline: none;
 }
 
-.theme-dark.callout-style-card .callout {
+.theme-dark.callout-style-card:where(:not(.clean-theme)) .callout {
     box-shadow: 0 2px 8px color-mix(in srgb, var(--callout-color) 18%, transparent);
 }
 
-body:not(.is-mobile).callout-style-card .callout:hover {
+body:not(.is-mobile).callout-style-card:where(:not(.clean-theme)) .callout:hover {
     box-shadow: 0 6px 16px color-mix(in srgb, var(--callout-color) 16%, transparent);
     border-color: color-mix(in srgb, var(--callout-color) 60%, var(--background-primary));
 }
@@ -6475,7 +6222,7 @@ body:not(.is-mobile).callout-style-card .callout:hover {
    1-2 more classes than the callout-aware highlight rule above, so it always
    wins on specificity alone -- verified by direct comparison: (0,6,1) here
    vs (0,5,1) there (dark: (0,7,1) vs (0,6,1)). No !important needed. */
-.highlight-style-marker :is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight) {
+.highlight-style-marker :is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight):where(body:not(.clean-theme) *) {
     background-color: transparent;
     background-image: linear-gradient(transparent 55%, color-mix(in oklch, var(--tf-hl-solid) 45%, transparent) 55%);
     background-repeat: no-repeat;
@@ -6489,13 +6236,13 @@ body:not(.is-mobile).callout-style-card .callout:hover {
     text-shadow: none;
 }
 
-.theme-dark.highlight-style-marker :is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight) {
+.theme-dark.highlight-style-marker :is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight):where(body:not(.clean-theme) *) {
     background-image: linear-gradient(transparent 55%, color-mix(in oklch, var(--tf-hl-solid) 55%, transparent) 55%);
     color: var(--tf-hl-ink);
     text-shadow: none;
 }
 
-.highlight-style-marker :is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight):hover {
+.highlight-style-marker :is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight):where(body:not(.clean-theme) *):hover {
     background-image: linear-gradient(transparent 45%, color-mix(in oklch, var(--tf-hl-solid) 55%, transparent) 45%);
     transform: none;
 }
@@ -6520,7 +6267,7 @@ body:not(.is-mobile).callout-style-card .callout:hover {
 }
 
 /* Blockquote Styling */
-:is(.markdown-preview-view blockquote, .markdown-rendered blockquote, div:not(.CodeMirror-activeline)>.HyperMD-quote, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote) {
+:is(.markdown-preview-view blockquote, .markdown-rendered blockquote, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote) {
     border-radius: var(--r3);
     -electron-corner-smoothing: var(--squircle-main);
     corner-shape: var(--tf-corner-shape, squircle);
@@ -6556,11 +6303,11 @@ body:not(.is-mobile).callout-style-card .callout:hover {
     border-radius: var(--r3) 0 0 var(--r3);
 }
 
-.theme-dark :is(.markdown-preview-view blockquote, .markdown-rendered blockquote, div:not(.CodeMirror-activeline)>.HyperMD-quote, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote) {
+.theme-dark :is(.markdown-preview-view blockquote, .markdown-rendered blockquote, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote) {
     background-color: rgba(var(--background-secondary-rgb), .8);
 }
 
-:is(.markdown-preview-view blockquote, .markdown-rendered blockquote, div:not(.CodeMirror-activeline)>.HyperMD-quote, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote):hover {
+:is(.markdown-preview-view blockquote, .markdown-rendered blockquote, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote):hover {
     box-shadow: var(--shadow-3);
     border-radius: var(--r3);
     -electron-corner-smoothing: var(--squircle-main);
@@ -6568,27 +6315,27 @@ body:not(.is-mobile).callout-style-card .callout:hover {
     border-block-end: var(--border-thin) solid rgba(var(--primary-color-rgb), .2);
 }
 
-:is(.markdown-preview-view blockquote strong, .markdown-rendered blockquote strong, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote .cm-strong) {
+:is(.markdown-preview-view blockquote strong:not(:is(h1, h2, h3, h4, h5, h6) *), .markdown-rendered blockquote strong:not(:is(h1, h2, h3, h4, h5, h6) *), .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote .cm-strong) {
     color: var(--emphasis-color);
     font-weight: var(--weight-bold);
     text-shadow: none;
     transition: color var(--transition-ui);
 }
 
-:is(.markdown-preview-view blockquote em, .markdown-rendered blockquote em, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote .cm-em) {
+:is(.markdown-preview-view blockquote em:not(:is(h1, h2, h3, h4, h5, h6) *), .markdown-rendered blockquote em:not(:is(h1, h2, h3, h4, h5, h6) *), .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote .cm-em) {
     color: var(--emphasis-color);
     font-style: italic;
     text-shadow: none;
     transition: color var(--transition-ui);
 }
 
-.theme-dark :is(.markdown-preview-view blockquote strong, .markdown-rendered blockquote strong, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote .cm-strong) {
+.theme-dark :is(.markdown-preview-view blockquote strong:not(:is(h1, h2, h3, h4, h5, h6) *), .markdown-rendered blockquote strong:not(:is(h1, h2, h3, h4, h5, h6) *), .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote .cm-strong) {
     color: var(--emphasis-color-light);
     font-weight: var(--weight-bold);
     filter: brightness(1.05);
 }
 
-.theme-dark :is(.markdown-preview-view blockquote em, .markdown-rendered blockquote em, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote .cm-em) {
+.theme-dark :is(.markdown-preview-view blockquote em:not(:is(h1, h2, h3, h4, h5, h6) *), .markdown-rendered blockquote em:not(:is(h1, h2, h3, h4, h5, h6) *), .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote .cm-em) {
     color: var(--emphasis-color-light);
     font-style: italic;
     text-shadow: 0 1px 2px rgba(0, 0, 0, .3);
@@ -6661,7 +6408,7 @@ body:not(.is-mobile).callout-style-card .callout:hover {
 
 /* Light: a seasonal tint instead of a black 10% overlay, which turned cream
    palettes (Autumn) muddy gray. Lighter fill also raises code-text contrast. */
-.theme-light :is(.markdown-rendered pre, .markdown-preview-view pre, .markdown-source-view.mod-cm6 .cm-embed-block.cm-embed-codeblock) {
+.theme-light :is(.markdown-rendered pre, .markdown-preview-view pre) {
     background-image: linear-gradient(rgba(var(--primary-color-rgb), .05), rgba(var(--primary-color-rgb), .05));
 }
 
@@ -6671,27 +6418,6 @@ body:not(.is-mobile).callout-style-card .callout:hover {
 :is(.markdown-rendered pre, .markdown-preview-view pre):hover {
     box-shadow: var(--shadow-3);
     border-color: rgba(var(--primary-color-rgb), .15);
-}
-
-/* Source Mode Code Block Container */
-.markdown-source-view.mod-cm6 .cm-embed-block.cm-embed-codeblock {
-    background-color: var(--background-secondary-alt);
-    background-image: linear-gradient(rgba(0, 0, 0, .1), rgba(0, 0, 0, .1));
-    border-radius: var(--r3);
-    -electron-corner-smoothing: var(--squircle-main);
-    corner-shape: var(--tf-corner-shape, squircle);
-    border: var(--border-thick) solid rgba(var(--primary-color-rgb), .15);
-    box-shadow: var(--shadow-2), inset 0 2px 6px rgba(0, 0, 0, .1);
-    margin-block: var(--s3);
-    margin-inline: 0;
-    overflow: hidden;
-}
-
-.theme-dark .markdown-source-view.mod-cm6 .cm-embed-block.cm-embed-codeblock {
-    background-color: var(--background-secondary-alt);
-    background-image: linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .35));
-    border-color: rgba(var(--primary-color-rgb), .3);
-    box-shadow: var(--shadow-3), inset 0 2px 8px rgba(0, 0, 0, .25);
 }
 
 /* Source Mode Code Block Lines - Apply darker background for contrast.
@@ -6877,9 +6603,10 @@ body:not(.is-mobile).callout-style-card .callout:hover {
     outline-offset: -1px;
 }
 
-/* Table Styling */
-.markdown-rendered table,
-.markdown-preview-view table {
+/* Table Styling. Decorative table rules skip the flat Clean season with :where(),
+   which adds no specificity (same method as the callouts). */
+.markdown-rendered table:where(body:not(.clean-theme) *),
+.markdown-preview-view table:where(body:not(.clean-theme) *) {
     border-radius: var(--r3);
     -electron-corner-smoothing: var(--squircle-main);
     corner-shape: var(--tf-corner-shape, squircle);
@@ -6902,7 +6629,7 @@ body:not(.is-mobile).callout-style-card .callout:hover {
 /* Table row/cell rules, consolidated under one shared ancestor via native CSS
    nesting (&) — was 16 separate rules each repeating
    ":is(.markdown-rendered, .markdown-preview-view) table". */
-:is(.markdown-rendered, .markdown-preview-view) table {
+:is(.markdown-rendered, .markdown-preview-view) table:where(body:not(.clean-theme) *) {
     & th:first-child {
         border-top-left-radius: var(--r3);
     }
@@ -8280,15 +8007,11 @@ body.theme-light:not(.disable-modal-frost) .modal-bg {
 
 .workspace-tab-header {
     border-radius: var(--r3) var(--r3) 0 0;
-    overflow: visible;
     -electron-corner-smoothing: var(--squircle-main);
-    corner-shape: var(--tf-corner-shape, squircle);
     margin-inline-end: 0;
-    margin-block-end: 0;
     background-color: rgba(var(--background-secondary-rgb), 0.9);
     color: var(--text-muted);
     border: none;
-    position: relative;
     z-index: 1;
 }
 
@@ -8319,25 +8042,10 @@ body.theme-light:not(.disable-modal-frost) .modal-bg {
     background-color: var(--background-primary);
     color: var(--text-normal);
     font-weight: var(--weight-semibold);
-    z-index: 2;
-}
-
-.workspace-tab-header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .theme-dark .workspace-tab-header {
     background-color: rgba(var(--background-secondary-rgb), 0.95);
-}
-
-.theme-dark .workspace-tab-header.is-active {
-    background-color: var(--background-primary);
-}
-
-.workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
-    background-color: transparent !important;
 }
 
 /* Explicit styling for inactive tabs. Editor tab strip only — excluded from
@@ -8892,15 +8600,9 @@ body:not(.disable-scrollbars) :is(
 }
 
 .theme-dark .popover {
-    background-color: var(--glass-bg);
-    border-color: var(--glass-border);
     box-shadow: var(--shadow-overlay-dark);
     backdrop-filter: blur(var(--tf-blur-m)) saturate(140%);
     -webkit-backdrop-filter: blur(var(--tf-blur-m)) saturate(140%);
-}
-
-.popover .popover-content {
-    padding: var(--s2);
 }
 
 /* Command Palette / Prompt Styling */
@@ -8923,8 +8625,6 @@ body:not(.disable-scrollbars) :is(
 }
 
 .theme-dark .prompt {
-    background-color: var(--glass-bg);
-    border-color: var(--glass-border);
     box-shadow: var(--shadow-overlay-dark);
     backdrop-filter: blur(var(--tf-blur-l)) saturate(150%);
     -webkit-backdrop-filter: blur(var(--tf-blur-l)) saturate(150%);
@@ -8985,8 +8685,6 @@ body:not(.disable-scrollbars) :is(
 }
 
 .theme-dark .suggestion-container {
-    background-color: var(--glass-bg);
-    border-color: var(--glass-border);
     box-shadow: var(--shadow-overlay-dark);
     backdrop-filter: blur(var(--tf-blur-m)) saturate(140%);
     -webkit-backdrop-filter: blur(var(--tf-blur-m)) saturate(140%);
@@ -9066,8 +8764,6 @@ body:not(.disable-scrollbars) :is(
 }
 
 .theme-dark .menu {
-    background-color: var(--glass-bg);
-    border-color: var(--glass-border);
     box-shadow: var(--shadow-overlay-dark);
     backdrop-filter: blur(var(--tf-blur-m)) saturate(140%);
     -webkit-backdrop-filter: blur(var(--tf-blur-m)) saturate(140%);
@@ -9204,8 +8900,6 @@ input[type="submit"],
 .checkbox-container,
 .vertical-tab-nav-item,
 .setting-item,
-.suggestion-item,
-.menu-item,
 select,
 .dropdown,
 .combobox-button,
@@ -9378,6 +9072,11 @@ input[type="submit"]:hover,
     box-shadow: var(--accent-glow);
 }
 
+/* Modes that promise a flat or quiet interface keep the hover glow off */
+body:is(.disable-shadows, .terraflow-quiet, .focus-mode, .enable-monochrome, .clean-theme) {
+    --accent-glow: none;
+}
+
 body.disable-shadows {
     --shadow-1: none !important;
     --shadow-2: none !important;
@@ -9415,7 +9114,6 @@ body.layout-card .workspace-tab-container {
 body.layout-card .workspace-leaf-content {
     background-color: var(--card-bg) !important;
     border-radius: var(--card-radius);
-    transform: none !important;
 }
 
 /* Remove all borders from EVERYTHING (desktop and mobile; the sidebar-only
@@ -9441,25 +9139,6 @@ body.layout-card .workspace-split.mod-horizontal {
     border-radius: 0;
     border: none !important;
     box-shadow: none;
-    transform: none !important;
-    z-index: auto !important;
-
-}
-
-body:not(.is-mobile).layout-card .workspace-split:hover,
-body:not(.is-mobile).layout-card .workspace-split:focus,
-body:not(.is-mobile).layout-card .workspace-split:focus-within,
-body:not(.is-mobile).layout-card .workspace-split.mod-vertical:hover,
-body:not(.is-mobile).layout-card .workspace-split.mod-vertical:focus,
-body:not(.is-mobile).layout-card .workspace-split.mod-vertical:focus-within,
-body:not(.is-mobile).layout-card .workspace-split.mod-horizontal:hover,
-body:not(.is-mobile).layout-card .workspace-split.mod-horizontal:focus,
-body:not(.is-mobile).layout-card .workspace-split.mod-horizontal:focus-within {
-    background-color: var(--background-secondary) !important;
-    border-radius: 0;
-    border: none !important;
-    box-shadow: none;
-    transform: none !important;
     z-index: auto !important;
 }
 
@@ -9498,31 +9177,24 @@ body.tf-flat-sidebars:not(.is-mobile).layout-card .workspace-split:is(.mod-left-
 }
 
 /* Tab header hover scale effect - sidebars only (desktop only) */
-body:not(.is-mobile).layout-card .workspace-split:is(.mod-left-split, .mod-primary-split) .workspace-tab-header-inner:hover,
-body:not(.is-mobile).layout-card .workspace-split:is(.mod-right-split, .mod-secondary-split) .workspace-tab-header-inner:hover {
+body:not(.is-mobile).layout-card .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header-inner:hover {
     transform: scale(1.05) !important;
-    transition: transform var(--transition-ui);
 }
 
-body:not(.is-mobile).layout-card .workspace-split:is(.mod-left-split, .mod-primary-split) .workspace-tab-header-inner,
-body:not(.is-mobile).layout-card .workspace-split:is(.mod-right-split, .mod-secondary-split) .workspace-tab-header-inner {
+body:not(.is-mobile).layout-card .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header-inner {
     transition: transform var(--transition-ui);
 }
 
 /* Sidebar Pill Styles for Card Layout (Refined) */
 /* !important is load-bearing (measured 2026-09-28): beats native .workspace-tab-header-container background (--tab-container-background) and padding. */
 body:not(.is-mobile).layout-card .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header-container {
-    background-color: transparent !important;
     padding: 8px 5px 1px 5px !important;
     border: none !important;
     height: 50px !important;
-    display: flex !important;
-    align-items: center !important;
 }
 
 /* !important is load-bearing (measured 2026-09-28): beats native .workspace-tab-header-container-inner padding and the .mod-primary-split padding. */
-body:not(.is-mobile).layout-card:not(.tf-liquid-chrome) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header-container-inner {
-    background-color: rgba(var(--primary-color-rgb), 0.08) !important;
+body:not(.is-mobile).layout-card .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header-container-inner {
     border-radius: var(--radius-pill);
     padding: 1px 4px 1px !important;
     margin: 0 auto !important;
@@ -9532,22 +9204,10 @@ body:not(.is-mobile).layout-card:not(.tf-liquid-chrome) .workspace-split:is(.mod
     max-width: calc(100% - 40px);
     justify-content: center !important;
     border: none !important;
-    display: flex !important;
-    align-items: center !important;
 }
 
-body:not(.is-mobile).layout-card.tf-liquid-chrome .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header-container-inner {
-    border-radius: var(--radius-pill);
-    padding: 1px 4px 1px !important;
-    margin: 0 auto !important;
-    gap: 3px !important;
-    height: 42px !important;
-    width: fit-content !important;
-    max-width: calc(100% - 40px);
-    justify-content: center !important;
-    border: none !important;
-    display: flex !important;
-    align-items: center !important;
+body:not(.is-mobile).layout-card:not(.tf-liquid-chrome) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header-container-inner {
+    background-color: rgba(var(--primary-color-rgb), 0.08) !important;
 }
 
 body:not(.is-mobile).layout-card .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header {
@@ -9565,7 +9225,6 @@ body:not(.is-mobile).layout-card .workspace-split:is(.mod-left-split, .mod-right
 body:not(.is-mobile).layout-card:not(.tf-liquid-chrome) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header.is-active {
     background-color: var(--background-primary) !important;
     border-radius: var(--r4);
-    border: none !important;
     box-shadow: none;
     color: var(--text-normal) !important;
     transform: none !important;
@@ -9697,8 +9356,6 @@ body:not(.is-mobile).layout-card .view-header :is(.view-actions, .view-header-na
     height: var(--height-button-sm);
     width: fit-content;
     border: none;
-    display: flex;
-    align-items: center;
     justify-content: center;
 }
 
@@ -9707,9 +9364,6 @@ body.layout-card .view-header :is(.view-actions, .view-header-nav-buttons) .clic
     height: 26px !important;
     width: 26px !important;
     display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    background-color: transparent !important;
     transition: background-color var(--transition-ui), box-shadow var(--transition-ui), color var(--transition-ui), transform var(--transition-ui);
     padding: 0 !important;
     color: var(--text-muted) !important;
@@ -9804,14 +9458,16 @@ body.layout-card .search-result-file-match:hover {
 /* The "Tray" background in Card Layout */
 /* !important is load-bearing (measured 2026-09-28): beats the .tag-container padding !important set in the search block above (1 rule, higher specificity). */
 body.layout-card .tag-container {
-    background-color: rgba(var(--primary-color-rgb), 0.04);
-    border-radius: var(--card-radius);
     padding: var(--s3) !important;
     border: none;
 }
+body.layout-card:where(:not(.clean-theme)) .tag-container {
+    background-color: rgba(var(--primary-color-rgb), 0.04);
+    border-radius: var(--card-radius);
+}
 
 /* Individual Tag Pills */
-.tag-container .tree-item-self.tag-pane-tag {
+.tag-container:where(body:not(.clean-theme) *) .tree-item-self.tag-pane-tag {
     background-color: var(--background-primary) !important;
     border: none;
     border-radius: var(--r4);
@@ -9824,14 +9480,14 @@ body.layout-card .tag-container {
     box-shadow: none;
 }
 
-.tag-container .tree-item-self.tag-pane-tag:hover {
+.tag-container:where(body:not(.clean-theme) *) .tree-item-self.tag-pane-tag:hover {
     background-color: rgba(var(--primary-color-rgb), 0.05) !important;
     border-color: transparent !important;
     transform: translateY(-1px) !important;
 }
 
 /* The flair / count pill */
-.tag-container .tag-pane-tag-count {
+.tag-container:where(body:not(.clean-theme) *) .tag-pane-tag-count {
     background-color: rgba(var(--primary-color-rgb), 0.1);
     color: var(--text-muted) !important;
     padding: 2px 10px;
@@ -9881,11 +9537,6 @@ body.show-header-on-hover .view-header:hover {
 }
 
 /* Fix for Card Layout if enabled */
-/* !important is load-bearing (measured 2026-09-28): hover twin of the two rules above, keeps the header flat when hover styles apply. */
-body.show-header-on-hover.layout-card .view-header:hover {
-    background-color: transparent !important;
-    border-block-end: none !important;
-}
 
 /* ============================== */
 /*       AUTO-HIDE RIBBON         */
@@ -9959,7 +9610,7 @@ body:not(.is-mobile).ribbon-autohide .workspace-ribbon:is(.mod-left, .mod-primar
 }
 
 /* Modern Glass Style - Frosted glass effect */
-.blockquote-style-glass :is(.markdown-preview-view blockquote, .markdown-rendered blockquote, div:not(.CodeMirror-activeline)>.HyperMD-quote, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote) {
+.blockquote-style-glass :is(.markdown-preview-view blockquote, .markdown-rendered blockquote, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote) {
     background: linear-gradient(135deg, rgba(var(--background-secondary-rgb), 0.6), rgba(var(--background-secondary-rgb), 0.4));
     border: var(--border-thin) solid rgba(255, 255, 255, 0.2);
     border-inline-start: var(--border-heavy) solid var(--blockquote-border-color);
@@ -9967,7 +9618,7 @@ body:not(.is-mobile).ribbon-autohide .workspace-ribbon:is(.mod-left, .mod-primar
     box-shadow: 0 4px 12px rgba(0, 0, 0, var(--opacity-subtle));
 }
 
-.theme-dark.blockquote-style-glass :is(.markdown-preview-view blockquote, .markdown-rendered blockquote, div:not(.CodeMirror-activeline)>.HyperMD-quote, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote) {
+.theme-dark.blockquote-style-glass :is(.markdown-preview-view blockquote, .markdown-rendered blockquote, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote) {
     background: linear-gradient(135deg, rgba(var(--background-secondary-rgb), 0.38), rgba(var(--background-secondary-rgb), 0.22));
     border-color: rgba(255, 255, 255, 0.2);
     box-shadow:
@@ -9975,7 +9626,7 @@ body:not(.is-mobile).ribbon-autohide .workspace-ribbon:is(.mod-left, .mod-primar
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-.blockquote-style-glass :is(.markdown-preview-view blockquote, .markdown-rendered blockquote, div:not(.CodeMirror-activeline)>.HyperMD-quote, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote):hover {
+.blockquote-style-glass :is(.markdown-preview-view blockquote, .markdown-rendered blockquote, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote):hover {
     box-shadow: 0 6px 16px rgba(0, 0, 0, var(--opacity-divider));
     border: var(--border-thin) solid rgba(255, 255, 255, var(--opacity-light-overlay));
     border-inline-start: var(--border-heavy) solid var(--blockquote-border-color);
@@ -10050,13 +9701,6 @@ body.is-mobile .prompt {
     overflow: hidden;
 }
 
-/* Fix heading backgrounds wrapping poorly on narrow screens */
-body.is-mobile.heading-style-badge .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3) .cm-formatting-header + span {
-    display: inline !important;
-    white-space: normal !important;
-    word-break: break-word !important;
-}
-
 /* Remove hover effects on touch devices - they cause stuck states */
 @media (hover: none) and (pointer: coarse) {
     /* Catch-all: kill any hover-driven transform on touch (iOS fires phantom hovers during scroll) */
@@ -10064,25 +9708,9 @@ body.is-mobile.heading-style-badge .cm-line:is(.HyperMD-header-1, .HyperMD-heade
         transform: none !important;
     }
 
-    /* Remove all translateY hover effects */
-    .metadata-container:hover,
-    .view-header:hover,
-    .workspace-tab-header:hover,
-    .nav-file:hover,
-    .nav-folder:hover,
-    .tree-item-self:hover {
-        transform: none !important;
-    }
-
     /* Remove hover backgrounds on cards */
     body.layout-card .workspace-leaf:hover {
         box-shadow: none;
-    }
-
-    /* Simplify link hovers on touch */
-    .markdown-rendered a:hover,
-    .markdown-rendered .internal-link:hover {
-        transform: none !important;
     }
 }
 
@@ -10095,7 +9723,6 @@ body.is-mobile {
 
 /* Fix heading pill backgrounds on mobile - prevent multi-line wrapping issues */
 body.is-mobile.heading-style-badge {
-    .cm-line.HyperMD-header .cm-formatting-header + span,
     .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
         display: inline !important;
         padding-inline: 0.5em !important;
@@ -10109,7 +9736,6 @@ body.is-mobile.heading-style-badge {
 body.is-mobile .metadata-container,
 body.is-mobile.layout-card .metadata-container {
     background: var(--background-secondary) !important;
-    background-color: var(--background-secondary) !important;
     border: 1px solid var(--background-modifier-border) !important;
     border-radius: var(--r2);
     overflow: visible !important;
@@ -10213,23 +9839,8 @@ body.is-mobile .mod-raised {
     box-shadow: none !important;
 }
 
-/* Honour prefers-reduced-motion on mobile: kill transitions on all overlay elements */
-body.reduce-motion.is-mobile .mobile-tab-switcher,
-body.reduce-motion.is-mobile .menu,
-body.reduce-motion.is-mobile .suggestion-container,
-body.reduce-motion.is-mobile .prompt,
-body.reduce-motion.is-mobile .modal,
-body.reduce-motion.is-mobile .modal-bg {
-    transition: none !important;
-}
-
-/* Mobile metadata card: match the active season/mode's own surface color
-   instead of a hardcoded hsl() formula, which used to ignore Monochrome,
-   Paper, and Focus Mode's tuned --background-secondary values. */
 body.is-mobile .metadata-container {
     transform: none !important;
-    background: var(--background-secondary) !important;
-    background-color: var(--background-secondary) !important;
 }
 
 body.is-mobile .metadata-content,
@@ -10277,12 +9888,12 @@ body.depth-shadows.theme-dark {
 }
 
 /* Callouts, Metadata, Canvas cards - depth 2 base */
-body.depth-shadows :is(.callout, .metadata-container, .canvas-card) {
+body.depth-shadows :is(.callout:where(body:not(.clean-theme) *), .metadata-container, .canvas-card) {
     box-shadow: var(--depth-2);
     transition: box-shadow 0.3s var(--ease-spring-sm), transform 0.3s var(--ease-spring-sm);
 }
 
-body.depth-shadows .callout:hover {
+body.depth-shadows:where(:not(.clean-theme)) .callout:hover {
     box-shadow: var(--depth-3);
 }
 
@@ -10351,12 +9962,12 @@ body.depth-shadows button:not(.clickable-icon):hover {
 }
 
 /* Tags in properties - subtle depth */
-body.depth-shadows .multi-select-pill {
+body.depth-shadows:where(:not(.clean-theme)) .multi-select-pill {
     box-shadow: var(--depth-1);
     transition: box-shadow var(--transition-ui), transform var(--transition-ui);
 }
 
-body.depth-shadows .multi-select-pill:hover {
+body.depth-shadows:where(:not(.clean-theme)) .multi-select-pill:hover {
     box-shadow: var(--depth-2);
     transform: translateY(-1px) !important;
 }
@@ -10606,45 +10217,6 @@ body.inline-code-accent .cm-inline-code:not(.cm-formatting):hover {
     padding: 8px 4px;
 }
 
-/* Ribbon actions container */
-.side-dock-ribbon-action {
-    margin: 4px 0;
-    transition: opacity var(--transition-ui), transform var(--transition-ui);
-}
-
-/* Ribbon action buttons */
-.side-dock-ribbon-action .clickable-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: var(--r2);
-    transition: background-color var(--transition-ui), color var(--transition-ui), transform var(--transition-ui);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--icon-color);
-}
-
-.side-dock-ribbon-action .clickable-icon:hover {
-    background-color: rgba(var(--primary-color-rgb), 0.1);
-    color: var(--primary-color);
-    transform: scale(1.05);
-}
-
-/* Active ribbon button */
-.side-dock-ribbon-action.is-active .clickable-icon {
-    background-color: rgba(var(--primary-color-rgb), 0.15);
-    color: var(--primary-color);
-}
-
-/* With depth shadows enabled */
-body.depth-shadows .side-dock-ribbon-action .clickable-icon:hover {
-    box-shadow: var(--depth-1);
-}
-
-body.depth-shadows .side-dock-ribbon-action.is-active .clickable-icon {
-    box-shadow: var(--depth-2);
-}
-
 /* Card layout specific - Pill container (applies whether sidebar is open or
    collapsed). Desktop only: .workspace-ribbon.side-dock-ribbon:is(.mod-left, .mod-primary)
    doesn't exist on mobile, which uses the drawer ribbon instead. */
@@ -10672,7 +10244,6 @@ body:not(.is-mobile).layout-card .workspace-ribbon.side-dock-ribbon:is(.mod-left
 body:not(.is-mobile).layout-card:not(.tf-liquid-chrome) .workspace-ribbon.side-dock-ribbon:is(.mod-left, .mod-primary) {
     background-color: rgba(var(--primary-color-rgb), 0.08) !important;
     border: none !important;
-    box-shadow: none;
 }
 
 /* Fix height consistency when sidebar is collapsed */
@@ -10686,17 +10257,6 @@ body.mod-macos.is-hidden-frameless.layout-card .workspace-ribbon.side-dock-ribbo
     margin-top: 90px !important;
 }
 
-/* When left sidebar is closed, ensure ribbon still looks the same */
-body:not(.is-mobile).layout-card:not(.is-left-sidedock-open) .workspace-ribbon.side-dock-ribbon:is(.mod-left, .mod-primary):not(.is-collapsed) {
-    border-radius: var(--radius-pill);
-}
-
-body:not(.is-mobile).layout-card:not(.tf-liquid-chrome):not(.is-left-sidedock-open) .workspace-ribbon.side-dock-ribbon:is(.mod-left, .mod-primary):not(.is-collapsed) {
-    background-color: rgba(var(--primary-color-rgb), 0.08) !important;
-    border: none !important;
-    box-shadow: none;
-}
-
 /* Hide/fix :before pseudo-element in card layout */
 body:not(.is-mobile).layout-card .workspace-ribbon:is(.mod-left, .mod-primary):before {
     display: none;
@@ -10704,25 +10264,6 @@ body:not(.is-mobile).layout-card .workspace-ribbon:is(.mod-left, .mod-primary):b
 
 body.layout-card .side-dock-ribbon-action {
     margin: 0 !important;
-}
-
-body.layout-card .side-dock-ribbon-action .clickable-icon {
-    background-color: transparent !important;
-    border-radius: var(--r3);
-}
-
-body.layout-card:not(.tf-liquid-chrome) .side-dock-ribbon-action .clickable-icon:hover {
-    background-color: rgba(var(--background-secondary-rgb), 0.5) !important;
-}
-
-body.layout-card:not(.tf-liquid-chrome) .side-dock-ribbon-action.is-active .clickable-icon {
-    background-color: var(--background-primary) !important;
-    border-radius: var(--r3);
-}
-
-/* Depth shadows for ribbon pill - DISABLED for seamless look */
-body:not(.is-mobile).depth-shadows.layout-card .workspace-ribbon.side-dock-ribbon:is(.mod-left, .mod-primary):not(.is-collapsed) {
-    box-shadow: none;
 }
 
 /* Ribbon autohide functionality when ribbon is disabled in Obsidian settings */
@@ -10897,7 +10438,7 @@ body.low-contrast .workspace-ribbon {
 }
 
 /* Blockquotes vanish on the unified surface: hairline outline + text-mixed fill */
-body.low-contrast.blockquote-style-default :is(.markdown-preview-view blockquote, .markdown-rendered blockquote, div:not(.CodeMirror-activeline)>.HyperMD-quote, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote) {
+body.low-contrast.blockquote-style-default :is(.markdown-preview-view blockquote, .markdown-rendered blockquote, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote) {
     background-color: color-mix(in srgb, var(--text-normal) 5%, transparent);
     border-block: var(--border-thin) solid color-mix(in srgb, var(--text-normal) 14%, transparent);
     border-inline-end: var(--border-thin) solid color-mix(in srgb, var(--text-normal) 14%, transparent);
@@ -11012,7 +10553,7 @@ body.high-contrast.theme-light, body.high-contrast.theme-dark {
 }
 
 /* Panels that carry their own look need an explicit edge */
-body.high-contrast :is(.markdown-rendered blockquote, .markdown-rendered pre, .markdown-rendered table, .metadata-container, .modal, .menu, .suggestion-container, .prompt) {
+body.high-contrast :is(.markdown-rendered blockquote, .markdown-rendered pre, .markdown-rendered table:where(body:not(.clean-theme) *), .metadata-container, .modal, .menu, .suggestion-container, .prompt) {
     border: var(--border-width) solid color-mix(in srgb, var(--text-normal) 32%, transparent) !important;
 }
 
@@ -11020,7 +10561,7 @@ body.high-contrast .callout {
     border: var(--border-width) solid color-mix(in srgb, var(--callout-color) 75%, var(--hc-end)) !important;
 }
 
-body.high-contrast.blockquote-style-default :is(div:not(.CodeMirror-activeline)>.HyperMD-quote, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote) {
+body.high-contrast.blockquote-style-default :is(.markdown-source-view.mod-cm6 .cm-line.HyperMD-quote) {
     border-block: var(--border-thin) solid color-mix(in srgb, var(--text-normal) 32%, transparent);
     border-inline-end: var(--border-thin) solid color-mix(in srgb, var(--text-normal) 32%, transparent);
 }
@@ -11045,11 +10586,6 @@ body.neutral-chrome :is(
     .view-actions .clickable-icon,
     .modal-close-button
 ):hover {
-    color: var(--text-normal);
-    background-color: color-mix(in srgb, var(--text-normal) 7%, transparent);
-}
-
-body.neutral-chrome .side-dock-ribbon-action .clickable-icon:hover {
     color: var(--text-normal);
     background-color: color-mix(in srgb, var(--text-normal) 7%, transparent);
 }
@@ -11570,19 +11106,19 @@ body.alt-checkboxes :is(.markdown-source-view.mod-cm6 .HyperMD-task-line, .markd
 /* Inspired by Baseline (github.com/aaaaalexis/obsidian-baseline) */
 
 /* Live-preview table widget parity with reading-mode striping/hover */
-.theme-light .markdown-source-view.mod-cm6 .cm-table-widget table tbody tr:nth-child(even) {
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget table:where(body:not(.clean-theme) *) tbody tr:nth-child(even) {
     background-color: rgba(0, 0, 0, .03);
 }
 
-.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget table tbody tr:nth-child(even) {
+.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget table:where(body:not(.clean-theme) *) tbody tr:nth-child(even) {
     background-color: rgba(255, 255, 255, .03);
 }
 
-.markdown-source-view.mod-cm6 .cm-table-widget table tbody tr:hover {
+.markdown-source-view.mod-cm6 .cm-table-widget table:where(body:not(.clean-theme) *) tbody tr:hover {
     background-color: rgba(var(--primary-color-rgb), .05);
 }
 
-.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget table tbody tr:hover {
+.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget table:where(body:not(.clean-theme) *) tbody tr:hover {
     background-color: rgba(var(--primary-color-rgb), .08);
 }
 
@@ -12213,7 +11749,7 @@ body.pill-tabs .workspace-tab-header-container-inner {
 body.pill-tabs .workspace-tab-header,
 body:not(.is-phone).pill-tabs.layout-card .workspace-tab-header {
     border-radius: var(--radius-pill) !important;
-    -electron-corner-smoothing: 0;
+    -electron-corner-smoothing: 0%;
     background-color: transparent !important;
     box-shadow: none !important;
 }
@@ -12222,11 +11758,6 @@ body.pill-tabs .workspace-tab-header:not(.is-active),
 body:not(.is-phone).pill-tabs.layout-card .workspace-tab-header:not(.is-active),
 body:not(.is-phone).pill-tabs.layout-card.theme-dark .workspace-tab-header:not(.is-active) {
     background-color: transparent !important;
-}
-
-body.pill-tabs .workspace-tab-header:hover,
-body.pill-tabs .workspace-tab-header.is-active:hover {
-    transform: none;
 }
 
 body.pill-tabs .workspace-tab-header:not(.is-active):hover,
@@ -12390,7 +11921,7 @@ body.tf-aurora-title .inline-title {
 /* Slow drift — quiet mode keeps the gradient but stops the motion;
    focus mode and prefers-reduced-motion already zero animation durations */
 body.tf-aurora-title:not(.terraflow-quiet) .inline-title {
-    animation: tf-aurora-drift 14s ease-in-out infinite;
+    animation: tf-aurora-drift 14s steps(35) infinite;
 }
 
 /* Pause the drift while Obsidian is in the background so the app can idle;
@@ -12399,11 +11930,29 @@ body.tf-aurora-title:not(.is-mobile):not(.is-focused) .inline-title {
     animation-play-state: paused;
 }
 
+/* background-position repaints the title on every frame and never stops, so it
+   moves in 20 steps a second instead of at the display's refresh rate. The
+   stops trace an ease-in-out curve; steps() applies between each pair. */
 @keyframes tf-aurora-drift {
 
     0%,
     100% {
         background-position: 0% 50%;
+    }
+
+    12.5%,
+    87.5% {
+        background-position: 12.9% 50%;
+    }
+
+    25%,
+    75% {
+        background-position: 50% 50%;
+    }
+
+    37.5%,
+    62.5% {
+        background-position: 87.1% 50%;
     }
 
     50% {
@@ -12416,7 +11965,7 @@ body.tf-aurora-title:not(.is-mobile):not(.is-focused) .inline-title {
 /* ============================== */
 
 /* Structural properties on all devices; !important mirrors the other callout styles */
-.callout-style-liquid .callout {
+.callout-style-liquid:where(:not(.clean-theme)) .callout {
     border: none;
     border-inline-start: none;
     border-radius: var(--r4);
@@ -12436,7 +11985,7 @@ body.tf-aurora-title:not(.is-mobile):not(.is-focused) .inline-title {
         0 8px 24px rgba(0, 0, 0, .12);
 }
 
-.theme-dark.callout-style-liquid .callout {
+.theme-dark.callout-style-liquid:where(:not(.clean-theme)) .callout {
     background:
         radial-gradient(ellipse at top left,
             color-mix(in srgb, var(--callout-color) 30%, transparent) 0%,
@@ -12452,18 +12001,18 @@ body.tf-aurora-title:not(.is-mobile):not(.is-focused) .inline-title {
 }
 
 /* GPU-expensive refraction blur desktop-only (same gating as Modern Glass) */
-body:not(.is-mobile).callout-style-liquid .callout {
+body:not(.is-mobile).callout-style-liquid:where(:not(.clean-theme)) .callout {
     backdrop-filter: blur(var(--tf-blur-l)) saturate(190%);
     -webkit-backdrop-filter: blur(var(--tf-blur-l)) saturate(190%);
 }
 
-.callout-style-liquid .markdown-source-view.mod-cm6 .cm-callout {
+.callout-style-liquid:where(:not(.clean-theme)) .markdown-source-view.mod-cm6 .cm-callout {
     border: none;
     outline: none;
 }
 
 /* Specular sheen: sweeps across on hover, snaps back invisibly on leave */
-.callout-style-liquid .callout::after {
+.callout-style-liquid:where(:not(.clean-theme)) .callout::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -12477,7 +12026,7 @@ body:not(.is-mobile).callout-style-liquid .callout {
     pointer-events: none;
 }
 
-body:not(.is-mobile):not(.terraflow-quiet).callout-style-liquid .callout:hover::after {
+body:not(.is-mobile):not(.terraflow-quiet).callout-style-liquid:where(:not(.clean-theme)) .callout:hover::after {
     transform: translateX(130%);
     transition: transform 0.9s var(--ease-apple);
 }
@@ -12575,7 +12124,7 @@ body.callout-style-band .callout > .callout-content > :last-child {
 /* Nested: a lighter band and a hairline frame instead of the generic
    nested accent bar. 0,3,1 beats the 0,2,0 and 0,3,0 resets below.
    The band tokens re-resolve per element, so the lower mix applies here. */
-body.callout-style-band .callout .callout {
+body.callout-style-band:where(:not(.clean-theme)) .callout .callout {
     --tf-callout-band: calc(12% * var(--tf-band-k));
     border: var(--border-thin) solid var(--tf-callout-border);
     border-radius: var(--r3);
@@ -12747,8 +12296,9 @@ body.callout-style-pass-stack .markdown-preview-section > div:has(> .callout.is-
    hovered embeds again with overflow:hidden. Let just the joined widget
    paint its lip underneath the next one, in normal sibling paint order.
    Every pass also needs the unclipped box so its drop shadow fades out
-   instead of ending in a hard line at the widget's lower edge. */
-body.callout-style-pass-stack .markdown-source-view.mod-cm6 .cm-content > .cm-callout:has(> .markdown-rendered > .callout) {
+   instead of ending in a hard line at the widget's lower edge. Callout
+   focus needs it in every style: its ring sits outside the callout. */
+body:is(.callout-style-pass-stack, .tf-lf-callouts) .markdown-source-view.mod-cm6 .cm-content > .cm-callout:has(> .markdown-rendered > .callout) {
     contain: layout !important;
     overflow: visible;
 }
@@ -12812,29 +12362,30 @@ body.callout-style-pass-stack .markdown-source-view.mod-cm6 .cm-content > .cm-ca
    tokens (--tf-pass-light, -shade, -ink, -shadow) live on body above. */
 
 /* Headings: each level becomes a small pass in its heading hue. */
-.heading-style-pass .HyperMD-header {
-    --tf-split-leading: calc(var(--line-tight) * 1em + .6em + 2px);
-}
-
-.heading-style-pass :is(.markdown-preview-view, .markdown-reading-view, .markdown-source-view.mod-cm6 .cm-line) :is(h1, h2, h3, h4, h5, h6, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6) {
+.heading-style-pass :is(:is(.markdown-preview-view, .markdown-reading-view) :is(h1, h2, h3, h4, h5, h6), .markdown-source-view.mod-cm6 .cm-line.HyperMD-header) {
+    --tf-h-py: .3em;
+    --tf-h-px: .75em;
     --tf-pass-lit: oklch(from var(--h-color) var(--tf-pass-light) min(var(--tf-pass-c-lit), calc(c * var(--tf-pass-boost-lit))) h / 1);
     --tf-pass-face: oklch(from var(--h-color) var(--tf-pass-shade) min(var(--tf-pass-c-face), calc(c * var(--tf-pass-boost-face))) h / 1);
+    /* Tinted by the heading's own hue, like other heading styles; vivid sets the mix to 0%. */
+    color: color-mix(in srgb, var(--h-color) var(--tf-pass-title-mix), var(--tf-pass-ink));
+    text-shadow: none;
+}
+
+.heading-style-pass :is(.markdown-preview-view, .markdown-reading-view) :is(h1, h2, h3, h4, h5, h6),
+.heading-style-pass .markdown-source-view.mod-cm6 .cm-line.HyperMD-header::before {
     background: linear-gradient(115deg, var(--tf-pass-lit), var(--tf-pass-face) 85%) var(--tf-pass-face);
     background-blend-mode: normal;
     border: 1px solid color-mix(in srgb, var(--h-color) var(--tf-pass-edge-mix), var(--tf-pass-face));
     border-radius: var(--r4);
     box-shadow: var(--tf-pass-shadow);
-    /* Tinted by the heading's own hue, like other heading styles; vivid sets the mix to 0%. */
-    color: color-mix(in srgb, var(--h-color) var(--tf-pass-title-mix), var(--tf-pass-ink));
-    text-shadow: none;
-    padding: .3em .75em;
 }
 
 /* Highlights and tags run inline and Live Preview splits them into
    several spans, so they use a top-to-bottom gradient that stays
    continuous across each split instead of the callout's diagonal. */
 .highlight-style-pass :is(.markdown-rendered mark, span.cm-highlight, .markdown-preview-view mark, .cm-s-obsidian span.cm-highlight),
-.highlight-style-pass :is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight) {
+.highlight-style-pass :is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight):where(body:not(.clean-theme) *) {
     --tf-pass-lit: oklch(from var(--tf-hl-solid) var(--tf-pass-light) min(var(--tf-pass-c-lit), calc(c * var(--tf-pass-boost-lit))) h / 1);
     --tf-pass-face: oklch(from var(--tf-hl-solid) var(--tf-pass-shade) min(var(--tf-pass-c-face), calc(c * var(--tf-pass-boost-face))) h / 1);
     background: linear-gradient(to bottom, var(--tf-pass-lit), var(--tf-pass-face)) var(--tf-pass-face);
@@ -12848,71 +12399,15 @@ body.callout-style-pass-stack .markdown-source-view.mod-cm6 .cm-content > .cm-ca
     box-decoration-break: clone;
 }
 
-/* Live Preview splits a heading at inline formatting (bold, links) and
-   puts hidden marker widgets between the pieces, so siblings are matched
-   with ~ (one heading per line). Join the pieces into one pass: flat inner
-   edges, no inner padding, and a top-to-bottom gradient across each cut. */
-.heading-style-pass .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"]:is(:has(~ [class*="cm-header-"]), [class*="cm-header-"] ~ *) {
-    background-image: linear-gradient(to bottom, var(--tf-pass-lit), var(--tf-pass-face));
-}
-
-.heading-style-pass .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"]:has(~ [class*="cm-header-"]) {
-    border-inline-end: 0;
-    border-start-end-radius: 0;
-    border-end-end-radius: 0;
-    padding-inline-end: 0;
-}
-
-.heading-style-pass .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"] ~ [class*="cm-header-"] {
-    border-inline-start: 0;
-    border-start-start-radius: 0;
-    border-end-start-radius: 0;
-    padding-inline-start: 0;
-}
-
-/* Live Preview splits a heading at bold, italic or links into several
-   inline spans. A wrapped inline span draws its chip one line box at a
-   time, so a long split heading broke into separate pieces. When a
-   heading is split, the line draws the one chip and the pieces go flat. */
-.heading-style-pass .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1 { --h-color: var(--heading-primary); }
-.heading-style-pass .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 { --h-color: var(--heading-secondary); }
-.heading-style-pass .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3 { --h-color: var(--heading-tertiary); }
-.heading-style-pass .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-4 { --h-color: var(--heading-quaternary); }
-.heading-style-pass .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-5 { --h-color: var(--heading-quinary); }
-.heading-style-pass .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-6 { --h-color: var(--heading-senary); }
-
-.heading-style-pass .markdown-source-view.mod-cm6 .cm-line.HyperMD-header:has([class*="cm-header-"] ~ [class*="cm-header-"]) {
-    --tf-pass-lit: oklch(from var(--h-color) var(--tf-pass-light) min(var(--tf-pass-c-lit), calc(c * var(--tf-pass-boost-lit))) h / 1);
-    --tf-pass-face: oklch(from var(--h-color) var(--tf-pass-shade) min(var(--tf-pass-c-face), calc(c * var(--tf-pass-boost-face))) h / 1);
-    inline-size: fit-content;
-    max-inline-size: 100%;
-    box-sizing: border-box;
-    background: linear-gradient(115deg, var(--tf-pass-lit), var(--tf-pass-face) 85%) var(--tf-pass-face);
-    border: 1px solid color-mix(in srgb, var(--h-color) var(--tf-pass-edge-mix), var(--tf-pass-face));
-    border-radius: var(--r4);
-    box-shadow: var(--tf-pass-shadow);
-    padding: .3em .75em;
-}
-
-.heading-style-pass .markdown-source-view.mod-cm6 .cm-line.HyperMD-header:has([class*="cm-header-"] ~ [class*="cm-header-"]) [class*="cm-header-"] {
-    background: none !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    line-height: var(--line-tight) !important;
-}
-
 /* ============================== */
 /*   JOINED INLINE PIECES (editor) */
 /* ============================== */
-/* Live Preview splits ==a **b**==, [a **b**](url) and "# a **b**" into one
+/* Live Preview splits ==a **b**== and [a **b**](url) into one
    span per formatting run, with the hidden markers left between them as
    empty contenteditable=false spans wrapped in img.cm-widgetBuffer (up to
    six in a row seen: "**" closing next to "==" closing, a hidden URL).
-   Every span drew its own chip, so bold or italic split one highlight,
-   link or heading into several. Square off and unpad the inner edges so
+   Every span drew its own chip, so bold or italic split one highlight
+   or link into several. Square off and unpad the inner edges so
    the pieces read as one. Reading mode nests <strong> in one element and
    needs none of this.
    Joined pieces drop their drop shadow: each piece's side blur painted a
@@ -12967,99 +12462,6 @@ body .markdown-source-view.mod-cm6 .cm-line span:is(.cm-highlight, [class*="cm-h
     color: var(--link-color);
 }
 
-/* Keep a single badge intact. When CodeMirror splits it at formatting
-   boundaries, let words wrap across spans instead of moving whole runs.
-   Inline padding does not reserve line height, so allow for the badge. */
-/* Hover brightness and hover lift put the chip on its own layer, which
-   paints over the caret again while the mouse rests on the heading being
-   edited. The line holding the cursor skips them. */
-body .markdown-source-view.mod-cm6 .cm-line.cm-active [class*="cm-header-"] {
-    transform: none !important;
-    filter: none !important;
-}
-
-body .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"] {
-    display: inline-block;
-    /* A positioned chip span with a background paints over the native
-       caret, so the cursor vanished in headings. Nothing in the editor
-       anchors to the span (the fold indicator sits on the .cm-line). */
-    position: static;
-}
-
-body .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"]:is(:has(~ [class*="cm-header-"]), [class*="cm-header-"] ~ *) {
-    display: inline;
-    line-height: var(--tf-split-leading, calc(var(--line-tight) * 1em + 2 * var(--heading-pad-y) + 2px));
-}
-
-body .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"]:has(~ [class*="cm-header-"]) {
-    padding-inline-end: 0;
-    margin-inline-end: 0;
-    border-inline-end: 0;
-    border-start-end-radius: 0;
-    border-end-end-radius: 0;
-    box-shadow: none;
-}
-
-body .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"] ~ [class*="cm-header-"] {
-    padding-inline-start: 0;
-    margin-inline-start: 0;
-    border-inline-start: 0;
-    border-start-start-radius: 0;
-    border-end-start-radius: 0;
-    box-shadow: none;
-}
-
-/* Gradient and Liquid headings draw a diagonal (and, for Liquid, a
-   top-left radial) fill that restarts in every piece, so a joined heading
-   showed bands. A top-to-bottom fill is continuous across vertical cuts
-   (the Pass style does the same). Liquid keeps its inset top sheen; its
-   inset ring and drop shadow would draw seams. */
-body.heading-style-gradient .markdown-source-view.mod-cm6 .cm-line .cm-header-1:is(:has(~ [class*="cm-header-"]), [class*="cm-header-"] ~ *) {
-    background: linear-gradient(to bottom, rgba(var(--heading-primary-rgb), 0.4), rgba(var(--heading-primary-rgb), 0.2));
-}
-
-body.heading-style-gradient .markdown-source-view.mod-cm6 .cm-line .cm-header-2:is(:has(~ [class*="cm-header-"]), [class*="cm-header-"] ~ *) {
-    background: linear-gradient(to bottom, rgba(var(--heading-secondary-rgb), 0.4), rgba(var(--heading-secondary-rgb), 0.2));
-}
-
-body.heading-style-gradient .markdown-source-view.mod-cm6 .cm-line .cm-header-3:is(:has(~ [class*="cm-header-"]), [class*="cm-header-"] ~ *) {
-    background: linear-gradient(to bottom, rgba(var(--heading-tertiary-rgb), 0.4), rgba(var(--heading-tertiary-rgb), 0.2));
-}
-
-body.heading-style-gradient .markdown-source-view.mod-cm6 .cm-line .cm-header-4:is(:has(~ [class*="cm-header-"]), [class*="cm-header-"] ~ *) {
-    background: linear-gradient(to bottom, rgba(var(--heading-quaternary-rgb), 0.4), rgba(var(--heading-quaternary-rgb), 0.2));
-}
-
-body.heading-style-gradient .markdown-source-view.mod-cm6 .cm-line .cm-header-5:is(:has(~ [class*="cm-header-"]), [class*="cm-header-"] ~ *) {
-    background: linear-gradient(to bottom, rgba(var(--heading-quinary-rgb), 0.4), rgba(var(--heading-quinary-rgb), 0.2));
-}
-
-body.heading-style-gradient .markdown-source-view.mod-cm6 .cm-line .cm-header-6:is(:has(~ [class*="cm-header-"]), [class*="cm-header-"] ~ *) {
-    background: linear-gradient(to bottom, rgba(var(--heading-senary-rgb), 0.4), rgba(var(--heading-senary-rgb), 0.2));
-}
-
-body.heading-style-liquid .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"]:is(:has(~ [class*="cm-header-"]), [class*="cm-header-"] ~ *) {
-    background: linear-gradient(to bottom,
-        rgba(255, 255, 255, .18) 0%,
-        rgba(var(--h-rgb), .2) 45%,
-        rgba(var(--background-primary-rgb), .3) 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5);
-}
-
-body.theme-dark.heading-style-liquid .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"]:is(:has(~ [class*="cm-header-"]), [class*="cm-header-"] ~ *) {
-    background: linear-gradient(to bottom,
-        rgba(255, 255, 255, .07) 0%,
-        rgba(var(--h-rgb), .26) 45%,
-        rgba(var(--background-primary-rgb), .4) 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22);
-}
-
-/* Keep italic overhang above the next heading fragment's background.
-   The spans are already positioned, so no spacing adjustment is needed. */
-body .markdown-source-view.mod-cm6 .cm-line span.cm-em[class*="cm-header-"]:has(~ [class*="cm-header-"]) {
-    z-index: 1;
-}
-
 /* Bold inside a heading. Headings are already semibold (600, H3 700), so
    bold at 700 barely showed in reading mode and not at all in Live Preview,
    where the heading rule outranked .cm-strong and left it at 600. Bold now
@@ -13082,20 +12484,6 @@ body .markdown-source-view.mod-cm6 .cm-line .cm-header-3.cm-strong {
 body.heading-style-glass :is(.markdown-rendered, .markdown-preview-view) h6 :is(strong, b),
 body.heading-style-glass .markdown-source-view.mod-cm6 .cm-line .cm-header-6.cm-strong {
     font-weight: 900;
-}
-
-/* Strikethrough in a heading: the heading's background-image (sheen or
-   Pass gradient) replaces the animated strike line, and layering the two
-   breaks the strike-draw animation (it sizes every layer). Use a plain
-   line-through on heading pieces instead. */
-body .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"].cm-strikethrough {
-    text-decoration: line-through 2px;
-    /* The strike rule's size, position, repeat and strike-draw animation
-       would land on the heading's own gradient and shrink it to 2px. */
-    animation: none;
-    background-size: auto;
-    background-position: 0 0;
-    background-repeat: repeat;
 }
 
 /* ============================== */
@@ -13132,7 +12520,7 @@ body .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"].cm-strikethrou
    two inside `body:not(.is-mobile).callout-style-X :is(...)`, which is
    0,3,1 — higher than this rule's 0,2,0 — so source order alone doesn't
    win against them (verified live: nested blur survived without it). */
-.callout .callout {
+.callout .callout:where(body:not(.clean-theme) *) {
     background-image: none;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -13147,7 +12535,7 @@ body .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"].cm-strikethrou
    callout kept its parent style's gradients. 0,3,0 here ties those rules
    and wins on source order. border-inline-start-color: dark Glass sets
    border-color at 0,3,0, which dims the accent bar on custom types. */
-.theme-dark .callout .callout {
+.theme-dark .callout .callout:where(body:not(.clean-theme) *) {
     background-image: none;
     border-inline-start-color: var(--callout-color);
 }
@@ -13174,7 +12562,7 @@ body.tf-nested-callout-inherit .callout .callout {
 /* ============================== */
 
 /* Shared material: seasonal tint + specular insets (mirrors Liquid Glass callouts) */
-.blockquote-style-liquid :is(.markdown-preview-view blockquote, .markdown-rendered blockquote, div:not(.CodeMirror-activeline)>.HyperMD-quote, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote) {
+.blockquote-style-liquid :is(.markdown-preview-view blockquote, .markdown-rendered blockquote, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote) {
     background:
         radial-gradient(ellipse at top left,
             rgba(var(--primary-color-rgb), .14) 0%,
@@ -13186,7 +12574,7 @@ body.tf-nested-callout-inherit .callout .callout {
     border-inline-start: var(--border-heavy) solid rgba(var(--primary-color-rgb), .65);
 }
 
-.theme-dark.blockquote-style-liquid :is(.markdown-preview-view blockquote, .markdown-rendered blockquote, div:not(.CodeMirror-activeline)>.HyperMD-quote, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote) {
+.theme-dark.blockquote-style-liquid :is(.markdown-preview-view blockquote, .markdown-rendered blockquote, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote) {
     background:
         radial-gradient(ellipse at top left,
             rgba(var(--primary-color-rgb), .2) 0%,
@@ -13236,7 +12624,7 @@ body:not(.is-mobile):not(.terraflow-quiet).blockquote-style-liquid :is(.markdown
 /* ============================== */
 
 /* Same chip as the live preview hashtag halves below (padding, shadow, pill) */
-body.tf-liquid-tags :is(.markdown-rendered, .markdown-preview-view) a.tag {
+body.tf-liquid-tags:where(:not(.clean-theme)) :is(.markdown-rendered, .markdown-preview-view) a.tag {
     background:
         linear-gradient(160deg,
             rgba(255, 255, 255, .22) 0%,
@@ -13250,7 +12638,7 @@ body.tf-liquid-tags :is(.markdown-rendered, .markdown-preview-view) a.tag {
     transition: transform var(--transition-ui), box-shadow var(--transition-ui);
 }
 
-body.tf-liquid-tags:not(.is-mobile):not(.terraflow-quiet) :is(.markdown-rendered, .markdown-preview-view) a.tag:hover {
+body.tf-liquid-tags:where(:not(.clean-theme)):not(.is-mobile):not(.terraflow-quiet) :is(.markdown-rendered, .markdown-preview-view) a.tag:hover {
     transform: translateY(-1px);
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, .5),
@@ -13259,13 +12647,13 @@ body.tf-liquid-tags:not(.is-mobile):not(.terraflow-quiet) :is(.markdown-rendered
 }
 
 /* Gel press, same language as buttons */
-body.tf-liquid-tags :is(.markdown-rendered, .markdown-preview-view) a.tag:active {
+body.tf-liquid-tags:where(:not(.clean-theme)) :is(.markdown-rendered, .markdown-preview-view) a.tag:active {
     transform: scale(1.03, 0.94);
     transition: transform 0.1s var(--ease-apple);
 }
 
 /* Live-preview hashtag halves share one continuous chip */
-body.tf-liquid-tags .cm-line :is(.cm-hashtag-begin, .cm-hashtag-end) {
+body.tf-liquid-tags:where(:not(.clean-theme)) .cm-line :is(.cm-hashtag-begin, .cm-hashtag-end) {
     background: linear-gradient(160deg,
             rgba(255, 255, 255, .22) 0%,
             rgba(var(--primary-color-rgb), .16) 100%);
@@ -13273,21 +12661,21 @@ body.tf-liquid-tags .cm-line :is(.cm-hashtag-begin, .cm-hashtag-end) {
     color: var(--primary-color);
 }
 
-body.tf-liquid-tags .cm-line .cm-hashtag-begin {
+body.tf-liquid-tags:where(:not(.clean-theme)) .cm-line .cm-hashtag-begin {
     border-start-start-radius: var(--radius-pill);
     border-end-start-radius: var(--radius-pill);
     padding-inline-start: 0.5em;
 }
 
-body.tf-liquid-tags .cm-line .cm-hashtag-end {
+body.tf-liquid-tags:where(:not(.clean-theme)) .cm-line .cm-hashtag-end {
     border-start-end-radius: var(--radius-pill);
     border-end-end-radius: var(--radius-pill);
     padding-inline-end: 0.6em;
 }
 
 /* Pass chips (from PASS FAMILY). Placed after Liquid Tags so Pass wins when both toggles are on. */
-body.tf-pass-tags :is(.markdown-rendered, .markdown-preview-view) a.tag,
-body.tf-pass-tags .cm-line :is(.cm-hashtag-begin, .cm-hashtag-end) {
+body.tf-pass-tags:where(:not(.clean-theme)) :is(.markdown-rendered, .markdown-preview-view) a.tag,
+body.tf-pass-tags:where(:not(.clean-theme)) .cm-line :is(.cm-hashtag-begin, .cm-hashtag-end) {
     --tf-pass-lit: oklch(from var(--primary-color) var(--tf-pass-light) min(var(--tf-pass-c-lit), calc(c * var(--tf-pass-boost-lit))) h / 1);
     --tf-pass-face: oklch(from var(--primary-color) var(--tf-pass-shade) min(var(--tf-pass-c-face), calc(c * var(--tf-pass-boost-face))) h / 1);
     background: linear-gradient(to bottom, var(--tf-pass-lit), var(--tf-pass-face)) var(--tf-pass-face);
@@ -13297,20 +12685,20 @@ body.tf-pass-tags .cm-line :is(.cm-hashtag-begin, .cm-hashtag-end) {
     text-shadow: none;
 }
 
-body.tf-pass-tags :is(.markdown-rendered, .markdown-preview-view) a.tag {
+body.tf-pass-tags:where(:not(.clean-theme)) :is(.markdown-rendered, .markdown-preview-view) a.tag {
     border-radius: var(--radius-pill);
     padding: .2em .6em .2em .5em;
 }
 
 /* Live Preview hashtag halves share one chip: no inner edge. */
-body.tf-pass-tags .cm-line .cm-hashtag-begin {
+body.tf-pass-tags:where(:not(.clean-theme)) .cm-line .cm-hashtag-begin {
     border-inline-end: 0;
     border-start-start-radius: var(--radius-pill);
     border-end-start-radius: var(--radius-pill);
     padding-inline-start: .5em;
 }
 
-body.tf-pass-tags .cm-line .cm-hashtag-end {
+body.tf-pass-tags:where(:not(.clean-theme)) .cm-line .cm-hashtag-end {
     border-inline-start: 0;
     border-start-end-radius: var(--radius-pill);
     border-end-end-radius: var(--radius-pill);
@@ -13369,7 +12757,7 @@ body.tf-liquid-properties:not(.is-mobile):not(.terraflow-quiet) .metadata-contai
 /* Whole table becomes liquid material; overflow releases so headers can stick
    (background and shadow follow the table's own border-radius; corner rounding
    also lives on the cells, so nothing clips wrong) */
-body.tf-liquid-tables :is(.markdown-rendered, .markdown-preview-view) table {
+body.tf-liquid-tables:where(:not(.clean-theme)) :is(.markdown-rendered, .markdown-preview-view) table {
     overflow: visible;
     background:
         radial-gradient(ellipse at top left,
@@ -13384,7 +12772,7 @@ body.tf-liquid-tables :is(.markdown-rendered, .markdown-preview-view) table {
         0 6px 18px rgba(0, 0, 0, .1);
 }
 
-body.theme-dark.tf-liquid-tables :is(.markdown-rendered, .markdown-preview-view) table {
+body.theme-dark.tf-liquid-tables:where(:not(.clean-theme)) :is(.markdown-rendered, .markdown-preview-view) table {
     background:
         radial-gradient(ellipse at top left,
             rgba(var(--primary-color-rgb), .12) 0%,
@@ -13398,13 +12786,13 @@ body.theme-dark.tf-liquid-tables :is(.markdown-rendered, .markdown-preview-view)
         0 8px 22px rgba(0, 0, 0, .26);
 }
 
-body.tf-liquid-tables:not(.is-mobile) :is(.markdown-rendered, .markdown-preview-view) table {
+body.tf-liquid-tables:where(:not(.clean-theme)):not(.is-mobile) :is(.markdown-rendered, .markdown-preview-view) table {
     backdrop-filter: blur(var(--tf-blur-m)) saturate(170%);
     -webkit-backdrop-filter: blur(var(--tf-blur-m)) saturate(170%);
 }
 
 /* Header row: distinct seasonal-accent glass, sticky over the scrolling rows */
-body.tf-liquid-tables:is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view) table tr:nth-child(n) th {
+body.tf-liquid-tables:where(:not(.clean-theme)):is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view) table tr:nth-child(n) th {
     position: sticky;
     inset-block-start: 0;
     z-index: 2;
@@ -13419,13 +12807,13 @@ body.tf-liquid-tables:is(.theme-light, .theme-dark) :is(.markdown-rendered, .mar
         inset 0 -1px 0 rgba(var(--primary-color-rgb), .4);
 }
 
-body.tf-liquid-tables:is(.theme-light, .theme-dark):not(.is-mobile) :is(.markdown-rendered, .markdown-preview-view) table tr:nth-child(n) th {
+body.tf-liquid-tables:where(:not(.clean-theme)):is(.theme-light, .theme-dark):not(.is-mobile) :is(.markdown-rendered, .markdown-preview-view) table tr:nth-child(n) th {
     backdrop-filter: blur(var(--tf-blur-m)) saturate(170%);
     -webkit-backdrop-filter: blur(var(--tf-blur-m)) saturate(170%);
 }
 
 /* Editor tables: same material, no sticky (CM6 scroll model doesn't suit it) */
-body.tf-liquid-tables .markdown-source-view.mod-cm6 .cm-table-widget table {
+body.tf-liquid-tables:where(:not(.clean-theme)) .markdown-source-view.mod-cm6 .cm-table-widget table {
     background:
         radial-gradient(ellipse at top left,
             rgba(var(--primary-color-rgb), .08) 0%,
@@ -13440,7 +12828,7 @@ body.tf-liquid-tables .markdown-source-view.mod-cm6 .cm-table-widget table {
         0 6px 18px rgba(0, 0, 0, .1);
 }
 
-body.tf-liquid-tables:is(.theme-light, .theme-dark) .markdown-source-view.mod-cm6 .cm-table-widget table th {
+body.tf-liquid-tables:where(:not(.clean-theme)):is(.theme-light, .theme-dark) .markdown-source-view.mod-cm6 .cm-table-widget table th {
     filter: none;
     background-color: rgba(var(--background-secondary-rgb), .8);
     background-image: linear-gradient(160deg,
@@ -13671,11 +13059,6 @@ body.tf-liquid-chrome.layout-card:not(.is-mobile) .workspace-ribbon.side-dock-ri
         backdrop-filter: var(--lg-blur);
         -webkit-backdrop-filter: var(--lg-blur);
     }
-}
-
-body.tf-liquid-chrome.layout-card .side-dock-ribbon-action.is-active .clickable-icon {
-    background-color: var(--lg-fill-raised) !important;
-    box-shadow: var(--lg-shadow);
 }
 
 body.tf-liquid-chrome :is(.side-dock-ribbon-action, .side-dock-actions, .workspace-ribbon) .clickable-icon:hover {
@@ -13987,20 +13370,14 @@ body.depth-shadows.theme-dark .prompt {
 /*   GRAPH VIEW                   */
 /* ============================== */
 
-/* Graph view read Obsidian's own hardcoded defaults (app.css .theme-dark/
-   .theme-light) in every season, since nothing here ever set the 8
-   --graph-* variables. Wire them to existing tokens so nodes and edges
-   pick up the active season instead of stock gray/green/yellow. Most of
-   this already inherits correctly once the base ramp above is set — set
-   it explicitly anyway so the mapping is intentional, not incidental. */
-:root {
-    --graph-line: var(--divider-color);
-    --graph-node: var(--text-muted);
-    --graph-node-unresolved: var(--text-faint);
+/* Graph view: node colors from the season. On body, not :root, because the
+   season colors exist only on body and app.css sets its defaults there. Edges,
+   plain nodes, unresolved nodes and labels already follow the season through
+   the native defaults. */
+body {
     --graph-node-focused: var(--primary-color);
     --graph-node-tag: var(--callout-success);
     --graph-node-attachment: var(--callout-warning);
-    --graph-text: var(--text-normal);
 }
 
 .graph-controls {
@@ -14192,36 +13569,32 @@ body.tf-season-mermaid .mermaid .grid .tick line {
    the original lifts when the Hover lift toggle is on. Kept last so it wins
    over every variant rule above. */
 
-body.tf-hover-lift :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-line) :is(h1, h2, h3, h4, h5, h6, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6):hover {
+body.tf-hover-lift :is(.markdown-preview-view :is(h1, h2, h3, h4, h5, h6), .markdown-source-view.mod-cm6 .cm-line.HyperMD-header):hover {
     transform: translateY(-2px);
 }
 
-body.tf-hover-lift.heading-style-badge :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-line) :is(h1, h2, h3, h4, h5, h6, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6):hover {
+body.tf-hover-lift.heading-style-badge :is(.markdown-preview-view :is(h1, h2, h3, h4, h5, h6), .markdown-source-view.mod-cm6 .cm-line.HyperMD-header):hover {
     transform: scale(1.02);
-}
-
-body.tf-hover-lift.heading-style-glass :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) :is(h1, h2, h3, h4, h5, h6, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6):hover {
-    transform: translateY(-2px);
 }
 
 body.tf-hover-lift :is(.callout, .cm-callout) .callout-content :is(h1, h2, h3, h4, h5, h6):hover {
     transform: translateY(-2px);
 }
 
-body.tf-hover-lift .callout:hover {
+body.tf-hover-lift:where(:not(.clean-theme)) .callout:hover {
     transform: translateY(-2px);
 }
 
-body.tf-hover-lift .callout:active {
+body.tf-hover-lift:where(:not(.clean-theme)) .callout:active {
     transform: translateY(0);
     transition-duration: var(--fast);
 }
 
-body.tf-hover-lift.callout-style-glass .callout:hover {
+body.tf-hover-lift.callout-style-glass:where(:not(.clean-theme)) .callout:hover {
     transform: translateY(-3px);
 }
 
-body.tf-hover-lift.depth-shadows .callout:hover {
+body.tf-hover-lift.depth-shadows:where(:not(.clean-theme)) .callout:hover {
     transform: translateY(-2px) !important;
 }
 
@@ -14229,7 +13602,7 @@ body.tf-hover-lift.depth-shadows .metadata-container:hover {
     transform: translateY(-1px) !important;
 }
 
-body.tf-hover-lift :is(.markdown-preview-view blockquote, .markdown-rendered blockquote, div:not(.CodeMirror-activeline)>.HyperMD-quote, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote):hover {
+body.tf-hover-lift :is(.markdown-preview-view blockquote, .markdown-rendered blockquote, .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote):hover {
     transform: translateY(-2px);
 }
 
@@ -14266,7 +13639,7 @@ body.tf-hover-lift:not(.is-phone).depth-shadows.layout-card .workspace-tab-heade
     transform: scale(1.02);
 }
 
-body.terraflow-quiet.tf-hover-lift.depth-shadows .callout:hover,
+body.terraflow-quiet.tf-hover-lift.depth-shadows:where(:not(.clean-theme)) .callout:hover,
 body.terraflow-quiet.tf-hover-lift.depth-shadows .metadata-container:hover {
     transform: translateY(-1px) !important;
 }
@@ -14278,8 +13651,8 @@ body.terraflow-quiet.tf-hover-lift.depth-shadows .metadata-container:hover {
    highlights, weaker Default/Liquid callout tint. Off by default; it only
    removes shadow or tint strength. */
 
-body.tf-softer.heading-style-badge :is(.markdown-preview-view, .markdown-reading-view, .markdown-source-view.mod-cm6 .cm-line) :is(h1, h2, h3, h4, h5, h6, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6),
-body.tf-softer.heading-style-badge :is(.markdown-preview-view, .markdown-reading-view, .markdown-source-view.mod-cm6 .cm-line) :is(h1, h2, h3, h4, h5, h6, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6):hover {
+body.tf-softer.heading-style-badge :is(.markdown-preview-view, .markdown-reading-view) :is(h1, h2, h3, h4, h5, h6),
+body.tf-softer.heading-style-badge .markdown-source-view.mod-cm6 .cm-line.HyperMD-header::before {
     box-shadow: none;
 }
 
@@ -14300,7 +13673,7 @@ body.tf-softer :is(.markdown-rendered mark, span.cm-highlight, .markdown-preview
     text-shadow: none;
 }
 
-body.tf-softer.callout-style-default .callout {
+body.tf-softer.callout-style-default:where(:not(.clean-theme)) .callout {
     background:
         radial-gradient(ellipse at bottom right,
             color-mix(in srgb, var(--callout-color) 10%, transparent) 0%,
@@ -14310,7 +13683,7 @@ body.tf-softer.callout-style-default .callout {
             color-mix(in srgb, var(--callout-color) 2%, transparent) 100%);
 }
 
-body.theme-dark.tf-softer.callout-style-default .callout {
+body.theme-dark.tf-softer.callout-style-default:where(:not(.clean-theme)) .callout {
     background:
         radial-gradient(ellipse at bottom right,
             color-mix(in srgb, var(--callout-color) 16%, transparent) 0%,
@@ -14320,7 +13693,7 @@ body.theme-dark.tf-softer.callout-style-default .callout {
             color-mix(in srgb, var(--callout-color) 6%, transparent) 100%);
 }
 
-body.tf-softer.callout-style-liquid .callout {
+body.tf-softer.callout-style-liquid:where(:not(.clean-theme)) .callout {
     background:
         radial-gradient(ellipse at top left,
             color-mix(in srgb, var(--callout-color) 14%, transparent) 0%,
@@ -14331,7 +13704,7 @@ body.tf-softer.callout-style-liquid .callout {
             rgba(var(--background-primary-rgb), .3) 100%);
 }
 
-body.theme-dark.tf-softer.callout-style-liquid .callout {
+body.theme-dark.tf-softer.callout-style-liquid:where(:not(.clean-theme)) .callout {
     background:
         radial-gradient(ellipse at top left,
             color-mix(in srgb, var(--callout-color) 19%, transparent) 0%,
@@ -14351,7 +13724,7 @@ body.tf-softer:is(.callout-style-default, .callout-style-liquid) {
 /* Softer: nested callouts keep the flat nested look (no gradients), with the
    thinned wash. 0,4,1 ties the dark Softer shorthands above and wins on source
    order; beats the 0,4,0 per-type rules and 0,3,0 dark Liquid. */
-body.tf-softer:is(.callout-style-default, .callout-style-liquid) .callout .callout {
+body.tf-softer:is(.callout-style-default, .callout-style-liquid):where(:not(.clean-theme)) .callout .callout {
     background-image: none;
     background-color: color-mix(in srgb, var(--callout-color) calc(var(--tf-callout-wash, .12) * 100%), transparent);
 }
@@ -14397,6 +13770,8 @@ body.clean-theme {
     --radius-xl: calc(14px * var(--tf-clean-s));
     --card-radius: calc(12px * var(--tf-clean-s));
     --tag-radius: calc(4px * var(--tf-clean-s));
+    --tag-padding-x: 6px;
+    --tag-padding-y: 1px;
 
     --font-text: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     --font-interface: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -14410,11 +13785,8 @@ body.clean-theme {
     --h6-weight: 580;
 
     --clean-ease-out: cubic-bezier(.165, .84, .44, 1);
-    --clean-ease-snap: cubic-bezier(.32, .72, 0, 1);
-    --clean-ease-overshoot: cubic-bezier(.34, 1.3, .64, 1);
     --clean-dur-snap: 120ms;
     --clean-dur-base: 200ms;
-    --anim-motion-ease: var(--clean-ease-out);
 }
 
 /* Claude's list markers use the text color (--cds-prose-marker-color). */
@@ -14428,11 +13800,9 @@ body.clean-theme {
    next to it. */
 body.clean-theme:not(.tf-clean-heavy-text) {
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
 }
 
 body.theme-light.clean-theme {
-    --clean-ink: 25, 25, 25;
     --clean-ring: rgba(25, 25, 25, 0.14);
     --clean-ring-strong: rgba(25, 25, 25, 0.20);
     --clean-ghost-hover: rgba(25, 25, 25, 0.05);
@@ -14443,13 +13813,11 @@ body.theme-light.clean-theme {
     --clean-fill-primary: #191919;
     --clean-fill-primary-hover: #333333;
     --clean-on-primary: #ffffff;
-    --clean-shadow-sm: 0 1px 2px 0 rgba(25, 25, 25, .06), 0 2px 8px 0 rgba(25, 25, 25, .08);
     --clean-shadow-popover: 0 8px 24px #0000001f, 0 2px 6px #00000014;
     --clean-focus: inset 0 0 0 1px var(--background-primary), 0 0 0 1px #2b56a6, 0 0 6px 1px #e8effa;
 }
 
 body.theme-dark.clean-theme {
-    --clean-ink: 255, 255, 255;
     --clean-ring: rgba(255, 255, 255, 0.17);
     --clean-ring-strong: rgba(255, 255, 255, 0.20);
     --clean-ghost-hover: rgba(255, 255, 255, 0.075);
@@ -14460,7 +13828,6 @@ body.theme-dark.clean-theme {
     --clean-fill-primary: #ffffff;
     --clean-fill-primary-hover: #dddddd;
     --clean-on-primary: #191919;
-    --clean-shadow-sm: 0 1px 2px 0 rgba(255, 255, 255, .06), 0 2px 8px 0 #0000003d;
     --clean-shadow-popover: 0 8px 24px #00000052, 0 2px 6px #0003;
     --clean-focus: inset 0 0 0 1px var(--background-primary), 0 0 0 1px #407bd9, 0 0 6px 1px rgba(30, 37, 48, .9);
 }
@@ -14484,13 +13851,8 @@ body.clean-theme .setting-item button:not(.mod-cta):not(.mod-warning) {
     background: transparent;
     border: 0;
     border-radius: var(--radius-m);
-    box-shadow: inset 0 0 0 1px var(--clean-ring), 0 1px 2px 0 rgba(0, 0, 0, .05);
     color: var(--text-normal);
     transition: background-color var(--clean-dur-snap) var(--clean-ease-out);
-}
-body.clean-theme button:not(.mod-cta):not(.mod-warning):not(.clickable-icon):not(.mod-ghost):hover {
-    background: var(--clean-ghost-hover);
-    box-shadow: inset 0 0 0 1px var(--clean-ring), 0 1px 2px 0 rgba(0, 0, 0, .05);
 }
 
 /* Fields: translucent fill, 1px ring, soft blue focus glow */
@@ -14573,7 +13935,6 @@ body.clean-theme .suggestion-item:hover {
 
 /* Prose */
 body.clean-theme .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
-body.clean-theme .cm-s-obsidian .HyperMD-header,
 body.clean-theme .inline-title {
     color: var(--text-normal);
     font-weight: 580;
@@ -14586,12 +13947,9 @@ body.clean-theme .markdown-rendered :not(pre) > code,
 body.clean-theme .cm-s-obsidian span.cm-inline-code {
     background: var(--clean-ghost-hover);
     color: var(--text-normal);
-    border-radius: 4px;
-    padding: 1px 4px;
 }
 body.clean-theme .markdown-rendered pre {
     background: var(--clean-card);
-    border-radius: var(--radius-l);
     box-shadow: inset 0 0 0 1px var(--clean-ring);
 }
 body.clean-theme .markdown-rendered blockquote {
@@ -14601,32 +13959,72 @@ body.clean-theme .markdown-rendered blockquote {
 body.clean-theme .markdown-rendered hr {
     border-color: var(--clean-ring);
 }
-body.clean-theme .markdown-rendered table th,
-body.clean-theme .markdown-rendered table td {
-    background: transparent;
-    border-radius: 0;
-    border-width: 0 0 1px 0;
-    border-color: var(--clean-ring);
+
+/* Tables: horizontal rules only, under the header and between rows. No fills,
+   no outer or side lines, nothing under the last row. The decorative table rules
+   skip Clean, and table-* note classes still win over these. */
+body.clean-theme .markdown-rendered table :is(th, td) {
     padding-block: calc(.4375em + 1px);
 }
-body.clean-theme .markdown-rendered table th {
-    font-weight: 580;
+body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view) table :is(th, td) {
     color: var(--text-normal);
+    padding-inline: 0 1.5em;
+}
+/* Note classes that draw column lines or fills need space on both sides. The
+   editor's own table already pads each cell by 8px. */
+body.clean-theme.clean-theme :is(.markdown-preview-view, .markdown-source-view):where(.table-lines, .col-lines, .row-alt, .col-alt) table :is(th, td) {
+    padding-inline: .75em;
+}
+body.clean-theme.clean-theme .markdown-source-view:where(.table-lines, .col-lines, .row-alt, .col-alt) table:where(.table-editor) :is(th, td) {
+    padding-inline: 4px;
+}
+body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view) table th {
+    font-weight: 580;
+}
+body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view, .cm-embed-block) table :is(th, td) {
+    border: 0 solid var(--clean-ring);
+    border-block-end-width: 1px;
+}
+body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view, .cm-embed-block) table :where(tbody tr:last-child) :is(th, td) {
+    border-block-end-width: 0;
 }
 
-/* Callouts: surface card, ring, type colour on icon and title only */
+/* Callouts: surface card, ring, type colour on the icon only. The decorative
+   callout rules skip Clean (see .callout near the top of the callout section). */
 body.clean-theme .callout {
+    --tf-callout-ink: var(--text-normal);
+    --tf-callout-title-bg: transparent;
+    --tf-callout-title-fg: var(--text-normal);
+    color: var(--text-normal);
     background: var(--clean-card);
     border: 0;
     border-radius: var(--radius-l);
     box-shadow: inset 0 0 0 1px var(--clean-ring);
 }
-body.clean-theme .callout::before,
-body.clean-theme .callout::after {
-    display: none;
-}
-body.clean-theme .callout-content {
+body.clean-theme.clean-theme .callout .callout-title {
     color: var(--text-normal);
+    font-size: 1em;
+    font-weight: 580;
+    padding-block: 10px 0;
+    border-block-end: 0;
+}
+body.clean-theme.clean-theme .callout .callout-content {
+    padding-block: 4px 12px;
+}
+/* A collapsed callout is only its title row, so it keeps bottom padding. */
+body.clean-theme.clean-theme .callout.is-collapsed > .callout-title,
+body.clean-theme.clean-theme .callout > .callout-title:last-child {
+    padding-block: 10px;
+}
+body.clean-theme.clean-theme .callout .callout-icon .svg-icon {
+    color: var(--callout-color);
+}
+body.clean-theme .callout-title-inner {
+    color: var(--text-normal);
+}
+body.clean-theme.clean-theme .callout .is-unresolved {
+    color: var(--link-unresolved-color) !important;
+    border-bottom-color: var(--clean-ring-strong) !important;
 }
 
 /* Focus ring and accents */
@@ -14644,19 +14042,11 @@ body.clean-theme .workspace-tab-header.is-active::after {
     background: #c6613f;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    body.clean-theme * {
-        transition-duration: 0.01ms !important;
-    }
-}
-
 /* Clean: neutralize TerraFlow decoration. Claude's surfaces are flat: no pills,
    gradients, glass, glow or colour bands. Doubled class lifts specificity over
    the Style Settings body.<toggle> rules, so toggles still work in other seasons. */
-body.clean-theme.clean-theme :is(.markdown-preview-view, .markdown-rendered) :is(h1, h2, h3, h4, h5, h6),
-body.clean-theme.clean-theme .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"] {
+body.clean-theme.clean-theme :is(.markdown-preview-view, .markdown-rendered) :is(h1, h2, h3, h4, h5, h6) {
     background: none;
-    background-image: none;
     border: 0;
     border-radius: 0;
     box-shadow: none;
@@ -14667,10 +14057,13 @@ body.clean-theme.clean-theme .markdown-source-view.mod-cm6 .cm-line [class*="cm-
     display: block;
     transform: none;
     color: var(--text-normal);
-    text-shadow: none;
 }
-body.clean-theme.clean-theme .markdown-source-view.mod-cm6 .cm-line [class*="cm-header-"] {
-    display: inline;
+body.clean-theme.clean-theme .markdown-source-view.mod-cm6 .cm-line.HyperMD-header {
+    --tf-h-py: 0px;
+    --tf-h-px: 0px;
+    border: 0;
+    padding-inline: 0;
+    color: var(--text-normal);
 }
 body.clean-theme.clean-theme .inline-title {
     background: none;
@@ -14688,51 +14081,35 @@ body.clean-theme.clean-theme .cm-inline-code:not(.cm-formatting) {
     font-weight: 400;
     animation: none !important;
     box-shadow: none;
-    transform: none;
     color: var(--text-normal);
 }
+/* Tags: one flat grey pill in notes, in the editor and in properties. The glass
+   and pass tag options skip Clean. Tag chips still adds its outline and caps. */
 body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view) a.tag,
 body.clean-theme.clean-theme .cm-line :is(.cm-hashtag-begin, .cm-hashtag-end) {
     background: var(--clean-ghost-hover);
-    box-shadow: none;
     color: var(--text-muted);
+}
+body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view) a.tag {
     border-radius: var(--tag-radius);
-    transform: none;
+    padding: var(--tag-padding-y) var(--tag-padding-x);
+    line-height: normal;
+}
+body.clean-theme.clean-theme .multi-select-pill {
+    background: var(--clean-ghost-hover);
+    border-radius: var(--tag-radius);
+    color: var(--text-normal);
 }
 body.clean-theme.clean-theme :is(.markdown-rendered a, .markdown-source-view :is(.cm-link, .cm-url, .cm-hmd-internal-link, .cm-hmd-external-link):where(:not(.cm-highlight, [class*="cm-header-"]))) {
-    text-shadow: none;
     background: none;
-    box-shadow: none;
 }
 body.clean-theme.clean-theme .markdown-rendered blockquote,
 body.clean-theme.clean-theme .cm-s-obsidian .HyperMD-quote {
     background: transparent;
-    background-image: none;
     box-shadow: none;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     border-radius: 0;
-    transform: none;
-}
-body.clean-theme.clean-theme .callout {
-    --tf-callout-title-bg: transparent;
-    --tf-callout-title-fg: var(--text-normal);
-    --tf-callout-border: var(--clean-ring);
-    background: var(--clean-card);
-    background-image: none;
-    border: 0;
-    box-shadow: inset 0 0 0 1px var(--clean-ring);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    transform: none;
-}
-body.clean-theme.clean-theme .callout > .callout-title {
-    background: transparent;
-    color: var(--text-normal);
-    border-block-end: 0;
-}
-body.clean-theme.clean-theme .callout .callout-icon .svg-icon {
-    color: var(--callout-color);
 }
 body.clean-theme.clean-theme .tree-item-self,
 body.clean-theme.clean-theme .nav-file-title,
@@ -14752,66 +14129,35 @@ body.clean-theme.clean-theme .tree-item-self.is-active:not(.nav-file-title) {
     background: var(--clean-ghost-selected);
 }
 
-/* Clean: callout fill, tag pane rows, highlights. !important matches the
-   existing wash rule (theme.css ~5609) and the tag-pill rule (~9451) it must beat. */
-body.clean-theme.clean-theme .callout {
-    --tf-callout-wash: 0;
-    background-color: var(--clean-card) !important;
-}
-body.clean-theme.clean-theme.layout-card .tag-container {
-    background-color: transparent;
-    border-radius: 0;
-}
+/* Clean: tag pane rows, highlights. */
 body.clean-theme.clean-theme .tag-container .tree-item-self.tag-pane-tag {
-    background-color: transparent !important;
+    background-color: transparent;
     border-radius: var(--radius-m);
-    margin-block-end: 0 !important;
-    padding: 4px 8px !important;
-    transform: none;
+    margin-block-end: 0;
+    padding: 4px 8px;
+    color: var(--text-normal);
 }
 body.clean-theme.clean-theme .tag-container .tree-item-self.tag-pane-tag:hover {
-    background-color: var(--clean-ghost-hover) !important;
-    transform: none !important;
+    background-color: var(--clean-ghost-hover);
 }
 body.clean-theme.clean-theme .tag-container .tag-pane-tag-count {
     background-color: transparent;
+    color: var(--text-muted);
     padding: 0 4px;
     border-radius: var(--tag-radius);
+    font-size: .75em;
     font-weight: 500;
 }
-body.clean-theme.clean-theme :is(mark, .cm-highlight) {
-    box-shadow: none;
-    border-radius: 4px;
-}
-
-body.clean-theme.clean-theme :is(.callout-content, .callout-title-inner, .callout-title) {
-    color: var(--text-normal);
-    text-shadow: none;
-}
+/* One flat highlight everywhere, in and out of callouts. */
 body.clean-theme.clean-theme :is(mark, .cm-highlight) {
     border-bottom: 0;
+    box-shadow: none;
+    text-shadow: none;
+    border-radius: 4px;
+    padding: 1px 4px;
 }
-
-/* Clean: callout ink and link chips stay neutral. The !important mirrors the
-   callout link rules (~5770-5840) that set a tinted ink and 8% type-colour fill. */
-body.clean-theme.clean-theme .callout {
-    --tf-callout-ink: var(--text-normal);
-    --tf-callout-title-fg: var(--text-normal);
-    color: var(--text-normal);
-}
-body.clean-theme.clean-theme .callout :is(a, .internal-link, .external-link, .cm-url, .is-unresolved) {
-    background: transparent !important;
-    color: var(--link-color) !important;
-    padding-inline: 0 !important;
-}
-body.clean-theme.clean-theme .callout .is-unresolved {
-    color: var(--link-unresolved-color) !important;
-    border-bottom-color: var(--clean-ring-strong) !important;
-}
-
-/* Tint body text re-derives --text-normal inside callouts (~5695) from the callout colour. */
-body.clean-theme.clean-theme .callout {
-    --text-normal: rgb(var(--text-normal-rgb));
+body.clean-theme.clean-theme :is(mark, .cm-highlight):hover {
+    box-shadow: none;
 }
 
 /* Clean: sidebars match Claude's flat list. No folder cards, no per-folder hues,
@@ -14857,15 +14203,9 @@ body.clean-theme.clean-theme .workspace-sidedock-vault-profile:hover {
 body.clean-theme.clean-theme .workspace-tab-header-container-inner,
 body.clean-theme.clean-theme .workspace-tab-header-container {
     background: transparent;
-    box-shadow: none;
     border: 0;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-}
-body.clean-theme.clean-theme .workspace-tab-header.is-active {
-    background: var(--clean-ghost-selected);
-    box-shadow: none;
-    border-radius: var(--radius-m);
 }
 
 /* Clean: settings modal, copied from Claude's Settings window (measured live):
@@ -14891,8 +14231,6 @@ body.clean-theme.clean-theme .modal.mod-settings .vertical-tab-header-group-titl
     color: var(--text-muted);
     font-size: var(--font-ui-smaller);
     font-weight: 400;
-    text-transform: none;
-    letter-spacing: 0;
 }
 body.clean-theme.clean-theme .modal.mod-settings .vertical-tab-nav-item {
     border-radius: var(--radius-l);
@@ -14902,12 +14240,8 @@ body.clean-theme.clean-theme .setting-item {
     border: 0;
     border-top: 1px solid var(--clean-hair);
     border-radius: 0;
-    box-shadow: none;
 }
 /* Headings (Style Settings sections) keep the native padding. */
-body.clean-theme.clean-theme .setting-item:not(.setting-item-heading) {
-    padding-block: 16px;
-}
 body.clean-theme.clean-theme .setting-item:first-child,
 body.clean-theme.clean-theme .setting-item.setting-item-heading {
     border-top: 0;
@@ -14927,17 +14261,12 @@ body.clean-theme.clean-theme .checkbox-container {
 body.clean-theme.clean-theme .checkbox-container.is-enabled {
     background: var(--interactive-accent);
 }
-body.clean-theme.clean-theme .checkbox-container::after {
-    background: #ffffff;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-}
 body.clean-theme.clean-theme button:not(.mod-cta):not(.mod-warning):not(.clickable-icon):not(.mod-ghost) {
     background: var(--clean-btn);
     box-shadow: none;
 }
 body.clean-theme.clean-theme button:not(.mod-cta):not(.mod-warning):not(.clickable-icon):not(.mod-ghost):hover {
     background: var(--clean-ghost-selected);
-    box-shadow: none;
 }
 
 /* Clean: undo liquid-chrome's grouped raised settings rows (~12781-12830). The
@@ -15016,32 +14345,8 @@ body.clean-theme.clean-theme .workspace-split.mod-root .workspace-leaf-content {
 }
 
 /* Clean: reading view and Properties. Claude's prose has no fills, glows or
-   glass: tables are horizontal rules only, code blocks are a ringed sheet,
-   rules are 1px lines. !important mirrors the liquid-table and glow rules. */
-body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view) table {
-    background: none !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border: 0;
-}
-body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view) table :is(th, td) {
-    background: transparent !important;
-    background-image: none !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border-radius: 0 !important;
-    border-width: 0 0 1px 0 !important;
-    border-style: solid !important;
-    border-color: var(--clean-ring) !important;
-    color: var(--text-normal);
-    padding-inline: 0 1.5em;
-}
-body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view) table th {
-    font-weight: 580;
-}
+   glass: code blocks are a ringed sheet, rules are 1px lines. !important mirrors
+   the glow rules. */
 body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view) hr {
     height: 1px !important;
     background: var(--clean-ring) !important;
@@ -15051,20 +14356,10 @@ body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view) hr 
 }
 body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view) pre {
     background: var(--clean-card) !important;
-    background-image: none !important;
     border: 0 !important;
     box-shadow: inset 0 0 0 1px var(--clean-ring) !important;
-    border-radius: var(--radius-l);
 }
-body.clean-theme.clean-theme .callout .callout-title {
-    font-size: 1em;
-    font-weight: 580;
-    padding-block: 10px 0;
-}
-body.clean-theme.clean-theme .callout .callout-content {
-    padding-block: 4px 12px;
-}
-body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view) :is(a.internal-link, a.external-link, a.tag, .footnote-link) {
+body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view) :is(a.internal-link, a.external-link, .footnote-link) {
     background: none !important;
     box-shadow: none !important;
     border-radius: 0 !important;
@@ -15072,15 +14367,8 @@ body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view) :is
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
 }
-body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view) a.tag {
-    background: var(--clean-ghost-hover) !important;
-    border-radius: var(--tag-radius) !important;
-    padding: 1px 6px !important;
-    color: var(--text-muted);
-}
 body.clean-theme.clean-theme .metadata-container {
     background: none !important;
-    background-image: none !important;
     box-shadow: none !important;
     border: 0 !important;
     border-radius: 0 !important;
@@ -15099,12 +14387,6 @@ body.clean-theme.clean-theme .metadata-property-value input {
     background: transparent !important;
     box-shadow: none !important;
     border: 0 !important;
-}
-body.clean-theme.clean-theme .multi-select-pill {
-    background: var(--clean-ghost-hover) !important;
-    box-shadow: none !important;
-    border-radius: var(--tag-radius) !important;
-    color: var(--text-normal);
 }
 
 /* Clean: toggle knob is plain white, no outline ring. */
@@ -15139,62 +14421,6 @@ body.clean-theme.clean-theme input.task-list-item-checkbox:checked {
     background-color: var(--interactive-accent) !important;
     border-color: var(--interactive-accent) !important;
 }
-body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view, .cm-embed-block) table :is(tr, tbody tr, thead tr, tr:nth-child(even), tr:nth-child(odd), tr:hover) {
-    background: transparent !important;
-    background-image: none !important;
-}
-
-/* Clean: a collapsed callout is only its title row, so it keeps bottom padding. */
-body.clean-theme.clean-theme .callout.is-collapsed > .callout-title,
-body.clean-theme.clean-theme .callout > .callout-title:last-child {
-    padding-block: 10px;
-}
-
-/* Clean: highlights inside callouts use the same flat clay mark as everywhere
-   else, not the callout-tinted chip with bottom border, shadow and hover lift
-   (~5856-5892). Tripled class beats the dark variant (0,6,1) on source order;
-   !important on the highlight-style-marker gradient mirrors its own rule. */
-body.clean-theme.clean-theme.clean-theme :is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight),
-body.clean-theme.clean-theme.clean-theme :is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight):hover {
-    background-color: var(--highlight-bg);
-    background-image: none !important;
-    color: var(--text-normal);
-    border: 0;
-    border-bottom: 0;
-    border-radius: 4px;
-    padding: 1px 4px;
-    box-shadow: none;
-    text-shadow: none;
-    transform: none;
-}
-
-/* Clean: one highlight everywhere. Same padding in and out of callouts, and the
-   dark fill uses --highlight-bg-dark in both places. */
-body.clean-theme.clean-theme :is(mark, .cm-highlight) {
-    padding: 1px 4px;
-}
-body.clean-theme.clean-theme.theme-dark.clean-theme :is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight),
-body.clean-theme.clean-theme.theme-dark.clean-theme :is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight):hover {
-    background-color: var(--highlight-bg-dark);
-}
-
-/* Clean: tables have no surrounding lines. Rules sit under the header and between
-   rows only: nothing above the header, nothing under the last row, no outer or
-   side borders. !important mirrors the cell border rule above. */
-body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view, .cm-embed-block) table {
-    border: 0 !important;
-    outline: 0 !important;
-    border-collapse: collapse;
-}
-body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view, .cm-embed-block) table :is(th, td) {
-    border-top-width: 0 !important;
-    border-left-width: 0 !important;
-    border-right-width: 0 !important;
-}
-body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view, .cm-embed-block) table tbody tr:last-child :is(th, td) {
-    border-bottom-width: 0 !important;
-}
-
 /* ==========================================================================
    Lesson focus (Style Settings: Focus & calm > Lesson focus)
    Classes tf-q, tf-q-<color> and tf-time are added by the TerraFlow lesson
@@ -15210,16 +14436,20 @@ body.tf-lf-questions .tf-q-blue { --tf-q-c: oklch(.62 .17 250); --tf-q-pill: okl
 body.tf-lf-questions .tf-q-purple { --tf-q-c: oklch(.60 .19 300); --tf-q-pill: oklch(.50 .20 300); --tf-q-ink: #fff; }
 body.tf-lf-questions .tf-q-white { --tf-q-c: oklch(.72 .01 260); --tf-q-pill: oklch(.50 .01 260); --tf-q-ink: #fff; }
 
-/* The heading style (Pass etc.) paints its own badge on the heading or on the
-   inner .cm-header span. Tripled classes beat it at 0,5,1; keep them.
-   A Live Preview heading split by bold or a link gets Pass's line-level chip
-   (.cm-line.HyperMD-header:has(...), 0,7,0), so the editor line needs 0,8,1. */
+/* Cards and bands paint the whole line, so the heading chip is not drawn.
+   Tripled classes beat the heading styles; keep them. */
+body.tf-lf-questions .tf-q.HyperMD-header::before,
+body.tf-lf-chapters .HyperMD-header-2::before,
+body.focus-mode .HyperMD-header::before,
+body.clean-theme .HyperMD-header::before {
+    content: none !important;
+}
 body.tf-lf-questions.tf-lf-questions .tf-q.tf-q.tf-q,
 body.tf-lf-questions.tf-lf-questions .markdown-source-view.mod-cm6 .cm-line.tf-q.tf-q.tf-q {
-    --tf-split-leading: 1.4; /* The card already provides padding. */
     position: relative;
     margin-block: 1.4em .5em;
-    padding: .55em .9em .55em 1.25em;
+    --tf-h-px: 1.25em;
+    padding: .55em .9em .55em var(--tf-h-px);
     background: color-mix(in srgb, var(--tf-q-c, var(--text-faint)) 10%, var(--background-primary));
     border: 1px solid color-mix(in srgb, var(--tf-q-c, var(--text-faint)) 30%, transparent);
     border-radius: var(--r4);
@@ -15238,15 +14468,6 @@ body.tf-lf-questions .cm-line.tf-q {
 body.tf-lf-chapters .cm-line.HyperMD-header-2 {
     padding-block-start: .45em !important;
     padding-block-end: .68em !important;
-}
-body.tf-lf-questions.tf-lf-questions .tf-q.tf-q .cm-header.cm-header {
-    margin: 0;
-    padding: 0;
-    background: none;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    text-shadow: none;
 }
 body.tf-lf-questions .tf-q::after {
     content: "";
@@ -15269,8 +14490,9 @@ body.tf-lf-questions.tf-lf-hide-dot .cm-line.cm-active .tf-dot {
 /* 2. Chapter bands and time chips */
 body.tf-lf-chapters.tf-lf-chapters :is(.markdown-rendered, .markdown-preview-view) h2:not(.tf-x):not(.tf-x),
 body.tf-lf-chapters.tf-lf-chapters .HyperMD-header-2.HyperMD-header-2.HyperMD-header-2 {
+    --tf-h-px: .9em;
     margin-block: 1.6em .8em;
-    padding: .45em .9em;
+    padding: .45em var(--tf-h-px);
     background: color-mix(in srgb, var(--interactive-accent) 12%, var(--background-primary));
     border: 1px solid color-mix(in srgb, var(--interactive-accent) 30%, transparent);
     border-radius: var(--r4);
@@ -15279,17 +14501,6 @@ body.tf-lf-chapters.tf-lf-chapters .HyperMD-header-2.HyperMD-header-2.HyperMD-he
     display: block;
     inline-size: auto;
     color: color-mix(in srgb, var(--interactive-accent) 70%, var(--text-normal));
-}
-body.tf-lf-chapters.tf-lf-chapters .HyperMD-header-2.HyperMD-header-2 .cm-header-2.cm-header-2 {
-    display: inline;
-    line-height: 1.3;
-    margin: 0;
-    padding: 0;
-    background: none;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    text-shadow: none;
 }
 body:is(.tf-lf-chapters, .tf-lf-questions) .tf-time {
     display: inline-block;
@@ -15330,8 +14541,7 @@ body:is(.tf-lf-chapters, .tf-lf-questions) .cm-line .tf-time {
 body.tf-lf-questions.theme-dark  { --tf-q-text-l: .90; }
 body.tf-lf-questions.theme-light { --tf-q-text-l: .32; }
 body.tf-lf-questions.tf-lf-questions .tf-q.tf-q.tf-q,
-body.tf-lf-questions.tf-lf-questions .markdown-source-view.mod-cm6 .cm-line.tf-q.tf-q.tf-q,
-body.tf-lf-questions.tf-lf-questions .tf-q.tf-q .cm-header.cm-header {
+body.tf-lf-questions.tf-lf-questions .markdown-source-view.mod-cm6 .cm-line.tf-q.tf-q.tf-q {
     color: oklch(from var(--tf-q-c, var(--text-normal)) var(--tf-q-text-l, .5) min(c, .1) h);
 }
 
