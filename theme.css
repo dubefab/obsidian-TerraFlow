@@ -9253,10 +9253,14 @@ body:not(.is-mobile).layout-card .workspace-split:is(.mod-right-split, .mod-seco
     margin-inline-start: 12px;
 }
 
-/* Vault Profile Selection Styling (Pill Aesthetic) */
-body:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-primary-split) .workspace-sidedock-vault-profile {
+/* Vault Profile Selection Styling (Pill Aesthetic). The fill, pill shape and
+   lift skip the flat Clean season. */
+body:not(.is-mobile):where(:not(.clean-theme)) .workspace-split:is(.mod-left-split, .mod-primary-split) .workspace-sidedock-vault-profile {
     background-color: rgba(var(--primary-color-rgb), 0.05);
     border-radius: var(--radius-pill);
+}
+
+body:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-primary-split) .workspace-sidedock-vault-profile {
     margin: 4px 12px 10px;
     padding: 2px 12px;
     border: none;
@@ -9271,7 +9275,7 @@ body:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-primary-split) .w
     overflow: hidden;
 }
 
-body:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-primary-split) .workspace-sidedock-vault-profile:hover {
+body:not(.is-mobile):where(:not(.clean-theme)) .workspace-split:is(.mod-left-split, .mod-primary-split) .workspace-sidedock-vault-profile:hover {
     background-color: rgba(var(--primary-color-rgb), 0.1) !important;
     transform: translateY(-1px);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
@@ -9286,7 +9290,7 @@ body:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-primary-split) .w
 }
 
 /* Card Layout Specific Adjustments */
-body.layout-card:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-primary-split) .workspace-sidedock-vault-profile {
+body.layout-card:not(.is-mobile):where(:not(.clean-theme)) .workspace-split:is(.mod-left-split, .mod-primary-split) .workspace-sidedock-vault-profile {
     background-color: var(--background-primary);
 }
 
@@ -11751,6 +11755,12 @@ body.pill-tabs .workspace-tab-header-container-inner {
     align-items: center;
 }
 
+/* Sidebar tabs hold only an icon, so centering shrank them to 16px in the
+   default layout. Card layout sets its own height. */
+body.pill-tabs .workspace-split:is(.mod-left-split, .mod-right-split) .workspace-tab-header {
+    align-self: stretch;
+}
+
 body.pill-tabs .workspace-tab-header,
 body:not(.is-phone).pill-tabs.layout-card .workspace-tab-header {
     border-radius: var(--radius-pill) !important;
@@ -14064,7 +14074,8 @@ body.clean-theme.clean-theme :is(.markdown-preview-view, .markdown-rendered) :is
     transform: none;
     color: var(--text-normal);
 }
-body.clean-theme.clean-theme .markdown-source-view.mod-cm6 .cm-line.HyperMD-header {
+/* Lesson focus chapter bands keep their own padding, border and color. */
+body.clean-theme.clean-theme .markdown-source-view.mod-cm6 .cm-line.HyperMD-header:where(:not(body.tf-lf-chapters .HyperMD-header-2)) {
     --tf-h-py: 0px;
     --tf-h-px: 0px;
     border: 0;
@@ -14199,12 +14210,14 @@ body.clean-theme.clean-theme :is(.mod-left-split, .mod-right-split) .workspace-l
 body.clean-theme.clean-theme :is(.mod-left-split, .mod-right-split) .workspace-leaf:not(.mod-active) .tag-container .tree-item-self.tag-pane-tag:not(:hover) {
     color: var(--text-muted) !important;
 }
-body.clean-theme.clean-theme .workspace-sidedock-vault-profile,
-body.clean-theme.clean-theme .workspace-sidedock-vault-profile:hover {
+body.clean-theme.clean-theme .workspace-split .workspace-sidedock-vault-profile {
     background: transparent;
     box-shadow: none;
     border: 0;
     border-radius: var(--radius-m);
+}
+body.clean-theme.clean-theme .workspace-split .workspace-sidedock-vault-profile:hover {
+    background: var(--clean-ghost-hover);
 }
 body.clean-theme.clean-theme .workspace-tab-header-container-inner,
 body.clean-theme.clean-theme .workspace-tab-header-container {
