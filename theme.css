@@ -5720,18 +5720,13 @@ body.link-style-underline:where(:not(.clean-theme)) [data-callout] :is(a, .inter
 }
 
 :is(.callout, .cm-callout):where(body:not(.clean-theme) *) .callout-content :is(s, del, .cm-strikethrough) {
-    color: var(--callout-color);
-    text-decoration-color: var(--callout-color);
+    color: var(--tf-callout-mark-ink, var(--tf-callout-ink));
+    text-decoration-color: currentColor;
 }
 
 :is(.callout, .cm-callout) .callout-title :is(s, del, .cm-strikethrough) {
     color: inherit;
     text-decoration-color: currentColor;
-}
-
-.theme-dark :is(.callout, .cm-callout):where(body:not(.clean-theme) *) .callout-content :is(s, del, .cm-strikethrough) {
-    color: hsl(from var(--callout-color) h s calc(l * 1.1));
-    text-decoration-color: hsl(from var(--callout-color) h s calc(l * 1.1));
 }
 
 :is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight):where(body:not(.clean-theme) *) {
@@ -5746,7 +5741,7 @@ body.link-style-underline:where(:not(.clean-theme)) [data-callout] :is(a, .inter
        picked color always wins regardless of this rule's extra specificity. */
     --tf-hl-ctx: color-mix(in oklch, var(--callout-color) 20%, transparent);
     --tf-hl-solid-ctx: var(--callout-color);
-    --tf-hl-ink-ctx: var(--callout-color);
+    --tf-hl-ink-ctx: var(--tf-callout-mark-ink, var(--tf-callout-ink));
     background-color: var(--tf-hl);
     color: var(--tf-hl-ink);
     border-bottom: 2px solid var(--tf-hl-solid);
@@ -5755,7 +5750,6 @@ body.link-style-underline:where(:not(.clean-theme)) [data-callout] :is(a, .inter
 
 .theme-dark :is(.callout .callout-content, .cm-callout .callout-content, .markdown-source-view.mod-cm6 .cm-callout .cm-content) :is(mark, span.cm-highlight, .cm-highlight):where(body:not(.clean-theme) *) {
     --tf-hl-ctx: color-mix(in oklch, var(--callout-color) 25%, transparent);
-    --tf-hl-ink-ctx: hsl(from var(--callout-color) h s calc(l * 1.1));
     background-color: var(--tf-hl);
     color: var(--tf-hl-ink);
     border-bottom: 2px solid var(--tf-hl-solid);
@@ -5913,6 +5907,8 @@ body.callout-style-vibrant:where(:not(.clean-theme)) .callout :is(.callout-icon,
 }
 
 body.callout-style-vibrant:where(:not(.clean-theme)) .callout .callout-content {
+    /* Highlights and struck text: light ink on the dark card */
+    --tf-callout-mark-ink: hsl(from var(--callout-color) h 40% 90%);
     color: hsl(from var(--callout-color) h 40% 90%) !important;
     opacity: 0.95 !important;
 }
@@ -8364,6 +8360,20 @@ body:not(.disable-status-bar) .status-bar:hover .status-bar-item button:hover {
     background-color: rgba(var(--heading-secondary-rgb), var(--tf-tone-active-a));
 }
 
+/* Chapter bands paint H2 in the accent, so the second outline depth uses the
+   band's text color. :where() adds no weight: deeper levels below still win. */
+:where(body.tf-lf-chapters) .workspace-leaf-content[data-type="outline"] .tree-item-children>.tree-item>.tree-item-self {
+    color: color-mix(in srgb, var(--interactive-accent) 70%, var(--text-normal));
+}
+
+:where(body.tf-lf-chapters) .workspace-leaf-content[data-type="outline"] .tree-item-children>.tree-item>.tree-item-self:hover {
+    background-color: color-mix(in srgb, var(--interactive-accent) calc(var(--tf-tone-hover-a) * 100%), transparent);
+}
+
+:where(body.tf-lf-chapters) .workspace-leaf-content[data-type="outline"] .tree-item-children>.tree-item>.tree-item-self.is-active {
+    background-color: color-mix(in srgb, var(--interactive-accent) calc(var(--tf-tone-active-a) * 100%), transparent);
+}
+
 .workspace-leaf-content[data-type="outline"] .tree-item-children .tree-item-children>.tree-item>.tree-item-self {
     color: var(--heading-tertiary);
 }
@@ -8415,11 +8425,11 @@ body:not(.disable-status-bar) .status-bar:hover .status-bar-item button:hover {
 /* Lesson focus: Outline panel (Style Settings: Focus & calm > Lesson focus)
    Opacity only, so the per-depth colors above are untouched. */
 body.tf-lf-outline-focus .workspace-leaf-content[data-type="outline"] .tree-item-self {
-    opacity: .45;
+    opacity: .75;
     transition: opacity var(--transition-ui), background-color var(--transition-ui);
 }
 body.tf-lf-outline-focus .workspace-leaf-content[data-type="outline"] .tree-item-self:hover {
-    opacity: .8;
+    opacity: .9;
 }
 /* The active item and every ancestor of it */
 body.tf-lf-outline-focus .workspace-leaf-content[data-type="outline"] .tree-item:has(.tree-item-self.is-active) > .tree-item-self {
@@ -12260,6 +12270,12 @@ body.callout-style-pass-stack .callout:not(.callout .callout) > .callout-title {
     text-shadow: none;
 }
 
+/* Optical centering trims the title to its letters. This stays inside the
+   icon's 1.8em on one line, and gives a wrapped title room above and below. */
+body.callout-style-pass-stack.optical-text-trim .callout:not(.callout .callout) > .callout-title > .callout-title-inner {
+    padding-block: .5em;
+}
+
 body.callout-style-pass-stack .callout:not(.callout .callout) > .callout-title > .callout-icon {
     inline-size: 1.8em;
     block-size: 1.8em;
@@ -14520,6 +14536,26 @@ body.tf-lf-chapters.tf-lf-chapters .HyperMD-header-2.HyperMD-header-2.HyperMD-he
     display: block;
     inline-size: auto;
     color: color-mix(in srgb, var(--interactive-accent) 70%, var(--text-normal));
+}
+
+/* Headings inside a callout are plain ink: a chip or band there is a box in a
+   box. Question cards keep their card. The repeated classes outrank the band. */
+body.heading-style-pass .callout.callout.callout .callout-content.callout-content :is(h1, h2, h3, h4, h5, h6):not(.tf-q),
+body.tf-lf-chapters .callout.callout.callout .callout-content.callout-content h2:not(.tf-q) {
+    display: block;
+    margin-block: .9em .35em;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    &:first-child {
+        margin-block-start: 0;
+    }
+
+    &:last-child {
+        margin-block-end: 0;
+    }
 }
 body:is(.tf-lf-chapters, .tf-lf-questions) .tf-time {
     display: inline-block;
