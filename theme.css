@@ -12607,8 +12607,10 @@ body.tf-tab-capsule.tf-tab-capsule.tf-tab-capsule.layout-card:not(.is-phone):whe
 /* macOS: the pill sits in the middle of its pane. Equal side columns do the
    centering, and give way when many files are open. Their minimums hold the
    sidebar button (36px) and the + and list buttons (62px). --tf-bar-l and
-   --tf-bar-r repeat the paddings Obsidian sets for the window buttons. The
-   spacer lies behind everything, so the window drags from both sides. */
+   --tf-bar-r repeat the paddings Obsidian sets for the window buttons.
+   Obsidian makes the bar itself a window-drag area, so both sides drag. The
+   spacer is one too and must stay empty: macOS ignores z-index there, and a
+   spacer behind the tabs takes every click meant for them. */
 body.mod-macos.tf-tab-capsule.tf-tab-capsule.tf-tab-capsule.layout-card:not(.mod-rtl, .is-mobile):where(:not(.tf-look-editorial, .tf-look-index)) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container {
     --tf-bar-l: 5px;
     --tf-bar-r: 5px;
@@ -12643,10 +12645,11 @@ body.mod-macos.tf-tab-capsule.tf-tab-capsule.tf-tab-capsule.layout-card:not(.mod
     justify-self: start;
 }
 body.mod-macos.tf-tab-capsule.tf-tab-capsule.tf-tab-capsule.layout-card:not(.mod-rtl, .is-mobile):where(:not(.tf-look-editorial, .tf-look-index)) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container > .workspace-tab-header-spacer {
-    grid-column: 1 / -1;
-    align-self: stretch;
-    margin-inline: var(--tf-bar-l) var(--tf-bar-r);
-    z-index: 0;
+    grid-column: 3;
+    align-self: center;
+    inline-size: 0;
+    block-size: 0;
+    margin: 0;
 }
 body.mod-macos.tf-tab-capsule.tf-tab-capsule.tf-tab-capsule.layout-card:not(.mod-rtl, .is-mobile):where(:not(.tf-look-editorial, .tf-look-index)) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container > .workspace-tab-header-tab-list {
     grid-column: 3;
