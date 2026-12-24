@@ -12578,20 +12578,21 @@ body.mod-rtl.tf-tab-capsule.tf-tab-capsule.tf-tab-capsule.layout-card:not(.is-ph
     mask-image: linear-gradient(to left, #000 calc(100% - var(--tf-tab-fade) - var(--tf-tab-x)), transparent calc(100% - var(--tf-tab-x)));
 }
 /* The close button of a hovered closed file lies over the end of its name, so
-   the tab does not change width. Under 48px it has no width, as in Obsidian. */
+   the tab does not change width. Under 60px it has no width: it would cover the name. The
+   name is 14px narrower than its tab, hence 46px. */
 body.tf-tab-capsule.tf-tab-capsule.tf-tab-capsule.layout-card:not(.is-phone):where(:not(.tf-look-editorial, .tf-look-index)) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-close-button {
     position: absolute;
     inset-inline-end: 6px;
     inset-block: 0;
     margin-block: auto;
     block-size: 20px;
-    inline-size: clamp(0px, (100% - 48px) * 99, 20px);
+    inline-size: clamp(0px, (100% - 60px) * 99, 20px);
     padding: 0;
     justify-content: center;
     overflow: hidden;
 }
 body.tf-tab-capsule.tf-tab-capsule.tf-tab-capsule.layout-card:not(.is-phone):where(:not(.tf-look-editorial, .tf-look-index)) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner-title {
-    --tf-tab-x: clamp(0px, (100% - 38px) * 99, 24px);
+    --tf-tab-x: clamp(0px, (100% - 46px) * 99, 24px);
 }
 /* The open file keeps room for its name when many files are open. */
 body.tf-tab-capsule.tf-tab-capsule.tf-tab-capsule.layout-card:not(.is-phone):where(:not(.tf-look-editorial, .tf-look-index)) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active {
@@ -12602,6 +12603,55 @@ body.tf-tab-capsule.tf-tab-capsule.tf-tab-capsule.layout-card:not(.is-phone):whe
 }
 body.tf-tab-capsule.tf-tab-capsule.tf-tab-capsule.layout-card:not(.is-phone):where(:not(.tf-look-editorial, .tf-look-index)) .workspace-split.mod-root .workspace-tabs:not(.mod-active, .mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title {
     color: color-mix(in oklab, var(--text-normal) 35%, var(--text-muted));
+}
+/* macOS: the pill sits in the middle of its pane. Equal side columns do the
+   centering, and give way when many files are open. Their minimums hold the
+   sidebar button (36px) and the + and list buttons (62px). --tf-bar-l and
+   --tf-bar-r repeat the paddings Obsidian sets for the window buttons. The
+   spacer lies behind everything, so the window drags from both sides. */
+body.mod-macos.tf-tab-capsule.tf-tab-capsule.tf-tab-capsule.layout-card:not(.mod-rtl, .is-mobile):where(:not(.tf-look-editorial, .tf-look-index)) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container {
+    --tf-bar-l: 5px;
+    --tf-bar-r: 5px;
+    display: grid;
+    grid-template: 100% / minmax(calc(var(--tf-bar-l) + var(--tf-bar-l-btn, 0px)), 1fr) minmax(0, max-content) minmax(calc(var(--tf-bar-r) + 62px), 1fr);
+    padding-inline: 0 !important;
+}
+body.mod-macos.tf-tab-capsule.tf-tab-capsule.tf-tab-capsule.layout-card:not(.mod-rtl, .is-mobile):where(:not(.tf-look-editorial, .tf-look-index)) .workspace-split.mod-root .workspace-tabs.mod-top-left-space:not(.mod-stacked) .workspace-tab-header-container {
+    --tf-bar-l-btn: 36px;
+}
+body.mod-macos.tf-tab-capsule.tf-tab-capsule.tf-tab-capsule.layout-card:not(.mod-rtl, .is-mobile).is-hidden-frameless:not(.is-fullscreen):where(:not(.tf-look-editorial, .tf-look-index)) .workspace-split.mod-root .workspace-tabs.mod-top-left-space:not(.mod-stacked) .workspace-tab-header-container {
+    --tf-bar-l: calc(var(--size-4-2) + var(--frame-left-space));
+}
+body.mod-macos.tf-tab-capsule.tf-tab-capsule.tf-tab-capsule.layout-card:not(.mod-rtl, .is-mobile).is-hidden-frameless:not(.is-popout-window):where(:not(.tf-look-editorial, .tf-look-index)) .workspace-split.mod-root .workspace-tabs.mod-top-right-space:not(.mod-stacked) .workspace-tab-header-container {
+    --tf-bar-r: calc(38px + var(--frame-right-space));
+}
+body.mod-macos.tf-tab-capsule.tf-tab-capsule.tf-tab-capsule.layout-card:not(.mod-rtl, .is-mobile):where(:not(.tf-look-editorial, .tf-look-index)) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container > * {
+    grid-row: 1;
+}
+body.mod-macos.tf-tab-capsule.tf-tab-capsule.tf-tab-capsule.layout-card:not(.mod-rtl, .is-mobile):where(:not(.tf-look-editorial, .tf-look-index)) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container > .sidebar-toggle-button:is(.mod-left, .mod-primary) {
+    grid-column: 1;
+    justify-self: start;
+    margin-inline-start: var(--tf-bar-l);
+    z-index: 1;
+}
+body.mod-macos.tf-tab-capsule.tf-tab-capsule.tf-tab-capsule.layout-card:not(.mod-rtl, .is-mobile):where(:not(.tf-look-editorial, .tf-look-index)) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container > .workspace-tab-header-container-inner {
+    grid-column: 2;
+    z-index: 1;
+}
+body.mod-macos.tf-tab-capsule.tf-tab-capsule.tf-tab-capsule.layout-card:not(.mod-rtl, .is-mobile):where(:not(.tf-look-editorial, .tf-look-index)) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container > .workspace-tab-header-new-tab {
+    grid-column: 3;
+    justify-self: start;
+}
+body.mod-macos.tf-tab-capsule.tf-tab-capsule.tf-tab-capsule.layout-card:not(.mod-rtl, .is-mobile):where(:not(.tf-look-editorial, .tf-look-index)) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container > .workspace-tab-header-spacer {
+    grid-column: 1 / -1;
+    align-self: stretch;
+    margin-inline: var(--tf-bar-l) var(--tf-bar-r);
+    z-index: 0;
+}
+body.mod-macos.tf-tab-capsule.tf-tab-capsule.tf-tab-capsule.layout-card:not(.mod-rtl, .is-mobile):where(:not(.tf-look-editorial, .tf-look-index)) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container > .workspace-tab-header-tab-list {
+    grid-column: 3;
+    justify-self: end;
+    margin-inline-end: calc(var(--tf-bar-r) + 2px);
 }
 /* Narrow pane: the shared rule hides every name, which leaves an empty pill.
    The open file keeps its name, the others keep their first letters. */
