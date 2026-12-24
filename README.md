@@ -10,9 +10,9 @@ An Obsidian theme with seasonal palettes and Apple-style glass and depth. Calm b
 
 ## Seasons
 
-Eleven palettes. Each covers headings (H1 to H6), callouts, code syntax and highlights.
+18 palettes. Each covers headings (H1 to H6), callouts, code syntax and highlights.
 
-![All eleven seasons](screenshots/seasons.png)
+![Eleven of the 18 palettes](screenshots/seasons.png)
 
 | Season | Light | Dark |
 |---|---|---|
@@ -27,6 +27,13 @@ Eleven palettes. Each covers headings (H1 to H6), callouts, code syntax and high
 | 🍃 Calm Focus | yes | yes |
 | 🏜️ Melange | yes | yes |
 | 🌆 Tokyo Night | yes | yes |
+| 🧵 Aizome | yes | yes |
+| 🔭 Observatory | yes | yes |
+| 🌹 Rosé | yes | yes |
+| 🌲 Moss | yes | yes |
+| 🌊 Wave | yes | yes |
+| ⚓ Harbor | yes | yes |
+| ⚪ Clean | yes | yes |
 
 ## Calm by default
 
@@ -93,6 +100,10 @@ Report bugs or ask for features in [Issues](https://github.com/dubefab/obsidian-
 
 - Melange palette adapted from [Baseline](https://github.com/aaaaalexis/obsidian-baseline) and [melange-nvim](https://github.com/savq/melange-nvim).
 - Tokyo Night follows the Bear "Tokyo Night" and "Tokyo Night Light" themes.
+- Rosé palette adapted from [Rosé Pine](https://github.com/rose-pine/rose-pine-theme) Dawn and Moon (MIT).
+- Moss palette adapted from [Everforest](https://github.com/sainnhe/everforest) (MIT).
+- Wave palette adapted from [Kanagawa](https://github.com/rebelot/kanagawa.nvim) (MIT).
+- Harbor light follows the Bear "Duotone Snow" theme.
 - Cards adapted from [@kepano](https://github.com/kepano)'s Cards snippet (MIT).
 
 ## License
