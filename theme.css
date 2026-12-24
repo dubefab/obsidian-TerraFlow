@@ -4380,15 +4380,6 @@ body.theme-light.harbor-theme:not(.is-mobile, .enable-monochrome, .focus-mode) :
     --highlight-bg-light-color: var(--text-normal);
 }
 
-/* Paper Theme Specific Table Overrides for Readability.
-   Only for the flat light header. Liquid tables (tf-liquid-tables) give the header
-   a dark glass background, where this dark text drops to about 1.5:1 contrast.
-   The Editorial look has no header fill, so it is left out too. */
-.theme-dark.paper-theme:not(.tf-liquid-tables:where(:not(.tf-look-editorial, .tf-look-index))):where(:not(.tf-look-editorial, .tf-look-index)) .markdown-rendered table th,
-.theme-dark.paper-theme:not(.tf-liquid-tables:where(:not(.tf-look-editorial, .tf-look-index))):where(:not(.tf-look-editorial, .tf-look-index)) .markdown-preview-view table th {
-    color: var(--background-primary) !important;
-}
-
 /* Monochrome Mode Toggle - Grayscale Text, Single Accent */
 body.enable-monochrome.theme-light,
 body.enable-monochrome.theme-dark {
@@ -7882,16 +7873,19 @@ body:not(.is-mobile).callout-style-card:where(:not(.tf-look-editorial, .tf-look-
         border-block-end: var(--border-thin) solid var(--divider-color);
     }
 
+    /* Pale accents are darkened so the page color stays readable on them. */
     .theme-light & tr:nth-child(n) th {
-        background-color: var(--emphasis-color);
+        background-color: oklch(from var(--emphasis-color) min(l, .5) c h);
         filter: brightness(.9);
         color: var(--background-primary);
     }
 
-    .theme-dark & tr:nth-child(n) th {
+    /* Dark palettes have bright accents, so the text goes dark on them. Academia
+       is a dark page in light mode too. */
+    :is(.theme-dark, .academia-theme) & tr:nth-child(n) th {
         background-color: var(--emphasis-color);
         filter: brightness(.9);
-        color: var(--text-normal);
+        color: oklch(from var(--emphasis-color) clamp(.18, calc((.6 - l) * 1000), .98) .02 h);
     }
 
     & td {
@@ -9562,7 +9556,7 @@ body:not(.disable-status-bar) .status-bar:hover .status-bar-item button:hover {
 }
 
 .workspace-leaf-content[data-type="outline"] .tree-item-inner {
-    color: oklch(from currentColor clamp(var(--tf-ink-min, 0), l, var(--tf-ink-max, 1)) c h);
+    color: color-mix(in oklab, oklch(from currentColor clamp(var(--tf-ink-min, 0), l, var(--tf-ink-max, 1)) c h) var(--tf-outline-hue, 100%), var(--text-normal));
     margin-inline-start: 0;
     padding-inline-end: var(--s3);
     white-space: normal;
@@ -9670,16 +9664,19 @@ body:not(.disable-status-bar) .status-bar:hover .status-bar-item button:hover {
 }
 
 /* Lesson focus: Outline panel (Style Settings: Focus & calm > Lesson focus)
-   Opacity only, so the per-depth colors above are untouched. */
+   Dimmed labels lean toward the text color first, or the fade takes the heading
+   colors below 4.5:1. */
 body.tf-lf-outline-focus .workspace-leaf-content[data-type="outline"] .tree-item-self {
-    opacity: .75;
+    --tf-outline-hue: 30%;
+    opacity: .93;
     transition: opacity var(--transition-ui), background-color var(--transition-ui);
 }
 body.tf-lf-outline-focus .workspace-leaf-content[data-type="outline"] .tree-item-self:hover {
-    opacity: .9;
+    opacity: .97;
 }
 /* The active item and every ancestor of it */
 body.tf-lf-outline-focus .workspace-leaf-content[data-type="outline"] .tree-item:has(.tree-item-self.is-active) > .tree-item-self {
+    --tf-outline-hue: 100%;
     opacity: 1;
 }
 body.tf-lf-outline-focus .workspace-leaf-content[data-type="outline"] .tree-item-self.is-active {
@@ -9687,10 +9684,10 @@ body.tf-lf-outline-focus .workspace-leaf-content[data-type="outline"] .tree-item
     font-weight: var(--font-semibold, 600);
     box-shadow: inset 3px 0 0 currentColor;
 }
-/* These heading colors sit near 4.5:1 on the bare sidebar, so the tint behind
+/* Light heading colors sit near 4.5:1 on the bare sidebar, so the tint behind
    the active row drops them below it. Pull the label toward the text color. */
-.theme-light:is(.aizome-theme, .olive-theme, .observatory-theme) .workspace-leaf-content[data-type="outline"] .tree-item-self.is-active .tree-item-inner {
-    color: color-mix(in srgb, currentColor 70%, var(--text-normal));
+.theme-light .workspace-leaf-content[data-type="outline"] .tree-item-self.is-active .tree-item-inner {
+    color: color-mix(in oklab, oklch(from currentColor clamp(var(--tf-ink-min, 0), l, var(--tf-ink-max, 1)) c h) 50%, var(--text-normal));
 }
 
 body.tf-lf-outline-compact .workspace-leaf-content[data-type="outline"] {
@@ -14319,6 +14316,12 @@ body.tf-liquid-tables:where(:not(.tf-look-editorial, .tf-look-index)):where(:not
     -webkit-backdrop-filter: blur(var(--tf-blur-m)) saturate(170%);
 }
 
+/* The accent tint lowers contrast, so header text has its own lightness limits. */
+body:is(.theme-dark, .academia-theme) {
+    --tf-thead-min: .92;
+    --tf-thead-max: 1;
+}
+
 /* Header row: distinct seasonal-accent glass, sticky over the scrolling rows */
 body.tf-liquid-tables:where(:not(.tf-look-editorial, .tf-look-index)):where(:not(.clean-theme)):is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view) table tr:nth-child(n) th {
     position: sticky;
@@ -14329,7 +14332,7 @@ body.tf-liquid-tables:where(:not(.tf-look-editorial, .tf-look-index)):where(:not
     background-image: linear-gradient(160deg,
             rgba(var(--primary-color-rgb), .28) 0%,
             rgba(var(--primary-color-rgb), .14) 100%);
-    color: var(--text-normal);
+    color: oklch(from var(--text-normal) clamp(var(--tf-thead-min, 0), l, var(--tf-thead-max, .38)) c h);
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, .35),
         inset 0 -1px 0 rgba(var(--primary-color-rgb), .4);
@@ -14362,7 +14365,7 @@ body.tf-liquid-tables:where(:not(.tf-look-editorial, .tf-look-index)):where(:not
     background-image: linear-gradient(160deg,
             rgba(var(--primary-color-rgb), .28) 0%,
             rgba(var(--primary-color-rgb), .14) 100%);
-    color: var(--text-normal);
+    color: oklch(from var(--text-normal) clamp(var(--tf-thead-min, 0), l, var(--tf-thead-max, .38)) c h);
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, .35),
         inset 0 -1px 0 rgba(var(--primary-color-rgb), .4);
