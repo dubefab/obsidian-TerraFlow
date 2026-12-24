@@ -54,11 +54,20 @@ settings:
                 label: 🧵 Aizome
                 value: aizome-theme
             -
-                label: 🫒 Olive Grove
-                value: olive-theme
-            -
                 label: 🔭 Observatory
                 value: observatory-theme
+            -
+                label: 🌹 Rosé
+                value: rose-theme
+            -
+                label: 🌲 Moss
+                value: moss-theme
+            -
+                label: 🌊 Wave
+                value: wave-theme
+            -
+                label: ⚓ Harbor
+                value: harbor-theme
             -
                 label: ⚪ Clean
                 value: clean-theme
@@ -535,6 +544,12 @@ settings:
         type: class-toggle
         default: false
     -
+        id: tf-pass-code
+        title: Ticket stub code blocks
+        description: Code blocks get a tear-off stub on the right that names the language. Default look only
+        type: class-toggle
+        default: false
+    -
         id: lists-tasks-heading
         title: Lists & tasks
         type: heading
@@ -550,6 +565,12 @@ settings:
         id: alt-checkboxes
         title: Alternate checkboxes
         description: Style extended task states — [/], [-], [>], [?], [!], [*] and more — with seasonal colors and glyphs in editor and reading mode
+        type: class-toggle
+        default: false
+    -
+        id: tf-pass-tasks
+        title: Punch card tasks
+        description: Neighboring tasks share one card with a perforation between them, and a done task becomes a punched hole. Default look only
         type: class-toggle
         default: false
     -
@@ -633,6 +654,12 @@ settings:
         id: tf-luminous
         title: Glowing rules and image lift
         description: Horizontal rules become glowing seasonal gradient hairlines, and images get a gentle hover lift with an accent-tinted shadow
+        type: class-toggle
+        default: false
+    -
+        id: tf-tear-line
+        title: Tear line dividers
+        description: Horizontal rules become a perforation across the page with a notch at each edge. Replaces the glowing rule. Default look only
         type: class-toggle
         default: false
     -
@@ -1492,6 +1519,10 @@ body {
 .theme-light.tokyo-theme, .theme-dark.tokyo-theme,
 .theme-light.aizome-theme, .theme-dark.aizome-theme,
 .theme-light.olive-theme, .theme-dark.olive-theme,
+.theme-light.rose-theme, .theme-dark.rose-theme,
+.theme-light.moss-theme, .theme-dark.moss-theme,
+.theme-light.wave-theme, .theme-dark.wave-theme,
+.theme-light.harbor-theme, .theme-dark.harbor-theme,
 .theme-light.observatory-theme, .theme-dark.observatory-theme,
 .theme-light.clean-theme, .theme-dark.clean-theme {
     --setting-items-background: var(--background-secondary);
@@ -1518,6 +1549,10 @@ body {
 .theme-light.tokyo-theme, .theme-dark.tokyo-theme,
 .theme-light.aizome-theme, .theme-dark.aizome-theme,
 .theme-light.olive-theme, .theme-dark.olive-theme,
+.theme-light.rose-theme, .theme-dark.rose-theme,
+.theme-light.moss-theme, .theme-dark.moss-theme,
+.theme-light.wave-theme, .theme-dark.wave-theme,
+.theme-light.harbor-theme, .theme-dark.harbor-theme,
 .theme-light.observatory-theme, .theme-dark.observatory-theme,
 .theme-light.clean-theme, .theme-dark.clean-theme {
     --color-red: var(--callout-danger);
@@ -3314,156 +3349,6 @@ body {
     --highlight-bg-light-color: #d3d6de;
 }
 
-/* --- Olive Grove Theme --- */
-/* Olive leaf and terracotta on dry-grass paper. */
-.olive-theme {
-    --accent-h: 72;
-    --accent-s: 52%;
-    --accent-l: 28%;
-}
-
-.theme-light.olive-theme {
-    --hl-l: 0.60;
-    --hl-c: 0.10;
-    --hl-shift: 6deg;
-    --background-primary: #f3f1e7;
-    --background-primary-rgb: 243, 241, 231;
-    --background-secondary: #e8e5d6;
-    --background-secondary-rgb: 232, 229, 214;
-    --background-secondary-alt: #dbd9c9;
-    --text-normal: #33351f;
-    --text-normal-rgb: 51, 53, 31;
-    --text-muted: #666850;
-    --text-faint: #898a76;
-    --emphasis-color: #5d6b22;
-    --emphasis-color-light: #576322;
-    --primary-color: #5d6b22;
-    --primary-color-rgb: 93, 107, 34;
-    --primary-color-dark: #4a561b;
-    --link-color: #a4492a;
-    --link-color-hover: #833a22;
-    --link-unresolved-color: var(--link-color);
-    --divider-color: #cfccbc88;
-    --text-selection: #d5d6c0;
-    --scrollbar-thumb: rgba(93, 107, 34, .35);
-    --code-background: #e8e5d6;
-    --code-comment: #595b44;
-    --code-function: #54601e;
-    --code-important: #954024;
-    --code-keyword: #39605f;
-    --code-property: #764c67;
-    --code-punctuation: #595b44;
-    --code-string: #745405;
-    --code-tag: #954024;
-    --code-value: #745405;
-    --heading-primary: #5d6b22;
-    --heading-secondary: #a4492a;
-    --heading-tertiary: #846009;
-    --heading-quaternary: #3f6b6a;
-    --heading-quinary: #7a4f6b;
-    --heading-senary: #666850;
-    --heading-primary-rgb: 93, 107, 34;
-    --heading-secondary-rgb: 164, 73, 42;
-    --heading-tertiary-rgb: 132, 96, 9;
-    --heading-quaternary-rgb: 63, 107, 106;
-    --heading-quinary-rgb: 122, 79, 107;
-    --heading-senary-rgb: 102, 104, 80;
-    --callout-note: #3f6b6a;
-    --callout-note-rgb: 63, 107, 106;
-    --callout-info: #3f6b6a;
-    --callout-info-rgb: 63, 107, 106;
-    --callout-warning: #846009;
-    --callout-warning-rgb: 132, 96, 9;
-    --callout-success: #5d6b22;
-    --callout-success-rgb: 93, 107, 34;
-    --callout-danger: #a13a35;
-    --callout-danger-rgb: 161, 58, 53;
-    --callout-example: #a4492a;
-    --callout-example-rgb: 164, 73, 42;
-    --callout-cite: #7a4f6b;
-    --callout-cite-rgb: 122, 79, 107;
-    --callout-video: #7a4f6b;
-    --callout-video-rgb: 122, 79, 107;
-    --callout-quote: #666850;
-    --callout-quote-rgb: 102, 104, 80;
-    --highlight-bg: #dcdfa8;
-    --highlight-bg-dark: #cbd08b;
-    --highlight-bg-dark-color: #242516;
-}
-
-.theme-dark.olive-theme {
-    --hl-l: 0.74;
-    --hl-c: 0.10;
-    --hl-shift: 6deg;
-    --accent-h: 69;
-    --accent-s: 42%;
-    --accent-l: 59%;
-    --background-primary: #1d1e15;
-    --background-primary-rgb: 29, 30, 21;
-    --background-secondary: #161710;
-    --background-secondary-rgb: 22, 23, 16;
-    --background-secondary-alt: #24251d;
-    --text-normal: #dcdac6;
-    --text-normal-rgb: 220, 218, 198;
-    --text-muted: #9c9b82;
-    --text-faint: #767661;
-    --emphasis-color: #b5c26a;
-    --emphasis-color-light: #c0cb80;
-    --primary-color: #b5c26a;
-    --primary-color-rgb: 181, 194, 106;
-    --primary-color-dark: #949f57;
-    --link-color: #e59a74;
-    --link-color-hover: #eaae90;
-    --link-unresolved-color: var(--link-color);
-    --divider-color: #32322988;
-    --text-selection: #484c2d;
-    --scrollbar-thumb: rgba(181, 194, 106, .35);
-    --code-background: #161710;
-    --code-comment: #9c9b82;
-    --code-function: #b5c26a;
-    --code-important: #e59a74;
-    --code-keyword: #8fc0b8;
-    --code-property: #cfa3c0;
-    --code-punctuation: #9c9b82;
-    --code-string: #dcb868;
-    --code-tag: #e59a74;
-    --code-value: #dcb868;
-    --heading-primary: #c0cc78;
-    --heading-secondary: #e59a74;
-    --heading-tertiary: #dcb868;
-    --heading-quaternary: #8fc0b8;
-    --heading-quinary: #cfa3c0;
-    --heading-senary: #b3b299;
-    --heading-primary-rgb: 192, 204, 120;
-    --heading-secondary-rgb: 229, 154, 116;
-    --heading-tertiary-rgb: 220, 184, 104;
-    --heading-quaternary-rgb: 143, 192, 184;
-    --heading-quinary-rgb: 207, 163, 192;
-    --heading-senary-rgb: 179, 178, 153;
-    --callout-note: #8fc0b8;
-    --callout-note-rgb: 143, 192, 184;
-    --callout-info: #8fc0b8;
-    --callout-info-rgb: 143, 192, 184;
-    --callout-warning: #dcb868;
-    --callout-warning-rgb: 220, 184, 104;
-    --callout-success: #b5c26a;
-    --callout-success-rgb: 181, 194, 106;
-    --callout-danger: #e08a7e;
-    --callout-danger-rgb: 224, 138, 126;
-    --callout-example: #e59a74;
-    --callout-example-rgb: 229, 154, 116;
-    --callout-cite: #cfa3c0;
-    --callout-cite-rgb: 207, 163, 192;
-    --callout-video: #cfa3c0;
-    --callout-video-rgb: 207, 163, 192;
-    --callout-quote: #9c9b82;
-    --callout-quote-rgb: 156, 155, 130;
-    --highlight-bg: #454a26;
-    --highlight-bg-dark: #565c30;
-    --highlight-bg-dark-color: #565c30;
-    --highlight-bg-light-color: #dcdac6;
-}
-
 /* --- Observatory Theme --- */
 /* Brass instruments and star-chart blue. Dark mode is near black. */
 .observatory-theme {
@@ -3612,6 +3497,703 @@ body {
     --highlight-bg-dark: #524525;
     --highlight-bg-dark-color: #524525;
     --highlight-bg-light-color: #cdcfd4;
+}
+
+/* --- Rosé Theme --- */
+/* Plum, pine and gold on warm cream, plum night in dark. After Rosé Pine (Dawn and Moon). */
+.theme-light.rose-theme {
+    --hl-l: 0.60;
+    --hl-c: 0.10;
+    --hl-shift: 0deg;
+    --accent-h: 343;
+    --accent-s: 35%;
+    --accent-l: 44%;
+    --background-primary: #faf4ed;
+    --background-primary-rgb: 250, 244, 237;
+    --background-secondary: #f2e9e1;
+    --background-secondary-rgb: 242, 233, 225;
+    --background-secondary-alt: #e8dfd8;
+    --text-normal: #464261;
+    --text-normal-rgb: 70, 66, 97;
+    --text-muted: #686581;
+    --text-faint: #8c899c;
+    --emphasis-color: #97495f;
+    --emphasis-color-light: #854054;
+    --primary-color: #97495f;
+    --primary-color-rgb: 151, 73, 95;
+    --primary-color-dark: #7c3c4e;
+    --link-color: #6e5888;
+    --link-color-hover: #58466d;
+    --link-unresolved-color: var(--link-color);
+    --divider-color: #ddd8d788;
+    --text-selection: #e6d2d1;
+    --scrollbar-thumb: rgba(151, 73, 95, .35);
+    --code-background: #f2e9e1;
+    --code-comment: #65627e;
+    --code-function: #286983;
+    --code-important: #89550e;
+    --code-keyword: #9d4b62;
+    --code-property: #3e6b73;
+    --code-punctuation: #65627e;
+    --code-string: #3e6b73;
+    --code-tag: #89550e;
+    --code-value: #8f590f;
+    --heading-primary: #286881;
+    --heading-secondary: #97495f;
+    --heading-tertiary: #3c686f;
+    --heading-quaternary: #89550e;
+    --heading-quinary: #6e5888;
+    --heading-senary: #686581;
+    --heading-primary-rgb: 40, 104, 129;
+    --heading-secondary-rgb: 151, 73, 95;
+    --heading-tertiary-rgb: 60, 104, 111;
+    --heading-quaternary-rgb: 137, 85, 14;
+    --heading-quinary-rgb: 110, 88, 136;
+    --heading-senary-rgb: 104, 101, 129;
+    --callout-note: #3c686f;
+    --callout-note-rgb: 60, 104, 111;
+    --callout-info: #3c686f;
+    --callout-info-rgb: 60, 104, 111;
+    --callout-warning: #89550e;
+    --callout-warning-rgb: 137, 85, 14;
+    --callout-success: #3c686f;
+    --callout-success-rgb: 60, 104, 111;
+    --callout-danger: #97495f;
+    --callout-danger-rgb: 151, 73, 95;
+    --callout-example: #89550e;
+    --callout-example-rgb: 137, 85, 14;
+    --callout-cite: #6e5888;
+    --callout-cite-rgb: 110, 88, 136;
+    --callout-video: #6e5888;
+    --callout-video-rgb: 110, 88, 136;
+    --callout-quote: #686581;
+    --callout-quote-rgb: 104, 101, 129;
+    --highlight-bg: #f6dfc0;
+    --highlight-bg-dark: #e7cca7;
+    --highlight-bg-dark-color: #2a283a;
+}
+
+.theme-dark.rose-theme {
+    --hl-l: 0.74;
+    --hl-c: 0.10;
+    --hl-shift: 0deg;
+    --accent-h: 2;
+    --accent-s: 66%;
+    --accent-l: 75%;
+    --background-primary: #232136;
+    --background-primary-rgb: 35, 33, 54;
+    --background-secondary: #1d1b2e;
+    --background-secondary-rgb: 29, 27, 46;
+    --background-secondary-alt: #2a273f;
+    --text-normal: #e0def4;
+    --text-normal-rgb: 224, 222, 244;
+    --text-muted: #908caa;
+    --text-faint: #75718d;
+    --emphasis-color: #ea9a97;
+    --emphasis-color-light: #eda6a3;
+    --primary-color: #ea9a97;
+    --primary-color-rgb: 234, 154, 151;
+    --primary-color-dark: #c07e7c;
+    --link-color: #9ccfd8;
+    --link-color-hover: #b0d9e0;
+    --link-unresolved-color: var(--link-color);
+    --divider-color: #38364b88;
+    --text-selection: #5f4553;
+    --scrollbar-thumb: rgba(234, 154, 151, .35);
+    --code-background: #1d1b2e;
+    --code-comment: #908caa;
+    --code-function: #9ccfd8;
+    --code-important: #f6c177;
+    --code-keyword: #eb6f92;
+    --code-property: #f6c177;
+    --code-punctuation: #908caa;
+    --code-string: #f6c177;
+    --code-tag: #f6c177;
+    --code-value: #ea9a97;
+    --heading-primary: #c4a7e7;
+    --heading-secondary: #ea9a97;
+    --heading-tertiary: #9ccfd8;
+    --heading-quaternary: #f6c177;
+    --heading-quinary: #4195b8;
+    --heading-senary: #908caa;
+    --heading-primary-rgb: 196, 167, 231;
+    --heading-secondary-rgb: 234, 154, 151;
+    --heading-tertiary-rgb: 156, 207, 216;
+    --heading-quaternary-rgb: 246, 193, 119;
+    --heading-quinary-rgb: 65, 149, 184;
+    --heading-senary-rgb: 144, 140, 170;
+    --callout-note: #9ccfd8;
+    --callout-note-rgb: 156, 207, 216;
+    --callout-info: #9ccfd8;
+    --callout-info-rgb: 156, 207, 216;
+    --callout-warning: #f6c177;
+    --callout-warning-rgb: 246, 193, 119;
+    --callout-success: #9ccfd8;
+    --callout-success-rgb: 156, 207, 216;
+    --callout-danger: #eb6f92;
+    --callout-danger-rgb: 235, 111, 146;
+    --callout-example: #f6c177;
+    --callout-example-rgb: 246, 193, 119;
+    --callout-cite: #c4a7e7;
+    --callout-cite-rgb: 196, 167, 231;
+    --callout-video: #c4a7e7;
+    --callout-video-rgb: 196, 167, 231;
+    --callout-quote: #908caa;
+    --callout-quote-rgb: 144, 140, 170;
+    --highlight-bg: #54442f;
+    --highlight-bg-dark: #655744;
+    --highlight-bg-dark-color: #655744;
+    --highlight-bg-light-color: #e0def4;
+}
+
+/* --- Moss Theme --- */
+/* Forest green and orange on cream, slate in dark. After Everforest. */
+/* A vault that still has Olive Grove saved (removed for being too close to Moss) gets Moss. */
+.theme-light:is(.moss-theme, .olive-theme) {
+    --hl-l: 0.60;
+    --hl-c: 0.10;
+    --hl-shift: 0deg;
+    --accent-h: 25;
+    --accent-s: 92%;
+    --accent-l: 33%;
+    --background-primary: #fdf6e3;
+    --background-primary-rgb: 253, 246, 227;
+    --background-secondary: #f1ecd6;
+    --background-secondary-rgb: 241, 236, 214;
+    --background-secondary-alt: #e6e2cc;
+    --text-normal: #474f51;
+    --text-normal-rgb: 71, 79, 81;
+    --text-muted: #5f6c5e;
+    --text-faint: #868e7f;
+    --emphasis-color: #a14807;
+    --emphasis-color-light: #8e3f06;
+    --primary-color: #a14807;
+    --primary-color-rgb: 161, 72, 7;
+    --primary-color-dark: #843b06;
+    --link-color: #29688b;
+    --link-color-hover: #21536f;
+    --link-unresolved-color: var(--link-color);
+    --divider-color: #e0dbcc88;
+    --text-selection: #ebd3b7;
+    --scrollbar-thumb: rgba(161, 72, 7, .35);
+    --code-background: #f1ecd6;
+    --code-comment: #5c695b;
+    --code-function: #2a6c8f;
+    --code-important: #7f5b00;
+    --code-keyword: #cb0c08;
+    --code-property: #247255;
+    --code-punctuation: #5c695b;
+    --code-string: #247255;
+    --code-tag: #7f5b00;
+    --code-value: #a54a08;
+    --heading-primary: #5b6801;
+    --heading-secondary: #a14807;
+    --heading-tertiary: #236f53;
+    --heading-quaternary: #7f5b00;
+    --heading-quinary: #29688b;
+    --heading-senary: #5f6c5e;
+    --heading-primary-rgb: 91, 104, 1;
+    --heading-secondary-rgb: 161, 72, 7;
+    --heading-tertiary-rgb: 35, 111, 83;
+    --heading-quaternary-rgb: 127, 91, 0;
+    --heading-quinary-rgb: 41, 104, 139;
+    --heading-senary-rgb: 95, 108, 94;
+    --callout-note: #236f53;
+    --callout-note-rgb: 35, 111, 83;
+    --callout-info: #5b6801;
+    --callout-info-rgb: 91, 104, 1;
+    --callout-warning: #7f5b00;
+    --callout-warning-rgb: 127, 91, 0;
+    --callout-success: #5b6801;
+    --callout-success-rgb: 91, 104, 1;
+    --callout-danger: #c60b08;
+    --callout-danger-rgb: 198, 11, 8;
+    --callout-example: #7f5b00;
+    --callout-example-rgb: 127, 91, 0;
+    --callout-cite: #b02685;
+    --callout-cite-rgb: 176, 38, 133;
+    --callout-video: #b02685;
+    --callout-video-rgb: 176, 38, 133;
+    --callout-quote: #5f6c5e;
+    --callout-quote-rgb: 95, 108, 94;
+    --highlight-bg: #f3e3a8;
+    --highlight-bg-dark: #e3d090;
+    --highlight-bg-dark-color: #2b2f31;
+}
+
+.theme-dark:is(.moss-theme, .olive-theme) {
+    --hl-l: 0.74;
+    --hl-c: 0.10;
+    --hl-shift: 0deg;
+    --accent-h: 19;
+    --accent-s: 69%;
+    --accent-l: 68%;
+    --background-primary: #2d353b;
+    --background-primary-rgb: 45, 53, 59;
+    --background-secondary: #232a2e;
+    --background-secondary-rgb: 35, 42, 46;
+    --background-secondary-alt: #343f44;
+    --text-normal: #d3c6aa;
+    --text-normal-rgb: 211, 198, 170;
+    --text-muted: #9da9a0;
+    --text-faint: #818c87;
+    --emphasis-color: #e69875;
+    --emphasis-color-light: #e9a486;
+    --primary-color: #e69875;
+    --primary-color-rgb: 230, 152, 117;
+    --primary-color-dark: #bd7d60;
+    --link-color: #7fbbb3;
+    --link-color-hover: #99c9c2;
+    --link-unresolved-color: var(--link-color);
+    --divider-color: #3f454788;
+    --text-selection: #64534c;
+    --scrollbar-thumb: rgba(230, 152, 117, .35);
+    --code-background: #232a2e;
+    --code-comment: #9da9a0;
+    --code-function: #7fbbb3;
+    --code-important: #dbbc7f;
+    --code-keyword: #e67e80;
+    --code-property: #83c092;
+    --code-punctuation: #9da9a0;
+    --code-string: #83c092;
+    --code-tag: #dbbc7f;
+    --code-value: #e69875;
+    --heading-primary: #a7c080;
+    --heading-secondary: #e69875;
+    --heading-tertiary: #83c092;
+    --heading-quaternary: #dbbc7f;
+    --heading-quinary: #7fbbb3;
+    --heading-senary: #9da9a0;
+    --heading-primary-rgb: 167, 192, 128;
+    --heading-secondary-rgb: 230, 152, 117;
+    --heading-tertiary-rgb: 131, 192, 146;
+    --heading-quaternary-rgb: 219, 188, 127;
+    --heading-quinary-rgb: 127, 187, 179;
+    --heading-senary-rgb: 157, 169, 160;
+    --callout-note: #83c092;
+    --callout-note-rgb: 131, 192, 146;
+    --callout-info: #a7c080;
+    --callout-info-rgb: 167, 192, 128;
+    --callout-warning: #dbbc7f;
+    --callout-warning-rgb: 219, 188, 127;
+    --callout-success: #a7c080;
+    --callout-success-rgb: 167, 192, 128;
+    --callout-danger: #e68082;
+    --callout-danger-rgb: 230, 128, 130;
+    --callout-example: #dbbc7f;
+    --callout-example-rgb: 219, 188, 127;
+    --callout-cite: #d699b6;
+    --callout-cite-rgb: 214, 153, 182;
+    --callout-video: #d699b6;
+    --callout-video-rgb: 214, 153, 182;
+    --callout-quote: #9da9a0;
+    --callout-quote-rgb: 157, 169, 160;
+    --highlight-bg: #434025;
+    --highlight-bg-dark: #56533b;
+    --highlight-bg-dark-color: #56533b;
+    --highlight-bg-light-color: #d3c6aa;
+}
+
+/* --- Wave Theme --- */
+/* Ink blue and seal red on rice paper, ink black in dark. After Kanagawa. */
+.theme-light.wave-theme {
+    --hl-l: 0.60;
+    --hl-c: 0.10;
+    --hl-shift: 0deg;
+    --accent-h: 352;
+    --accent-s: 55%;
+    --accent-l: 42%;
+    --background-primary: #f4efd9;
+    --background-primary-rgb: 244, 239, 217;
+    --background-secondary: #e8e1c4;
+    --background-secondary-rgb: 232, 225, 196;
+    --background-secondary-alt: #ddd6b4;
+    --text-normal: #43436c;
+    --text-normal-rgb: 67, 67, 108;
+    --text-muted: #656257;
+    --text-faint: #898578;
+    --emphasis-color: #a53040;
+    --emphasis-color-light: #912a38;
+    --primary-color: #a53040;
+    --primary-color-rgb: 165, 48, 64;
+    --primary-color-dark: #872734;
+    --link-color: #366170;
+    --link-color-hover: #2b4e5a;
+    --link-unresolved-color: var(--link-color);
+    --divider-color: #d8d3c888;
+    --text-selection: #e4c9ba;
+    --scrollbar-thumb: rgba(165, 48, 64, .35);
+    --code-background: #e8e1c4;
+    --code-comment: #625f54;
+    --code-function: #465f8c;
+    --code-important: #8b4a00;
+    --code-keyword: #624c83;
+    --code-property: #526539;
+    --code-punctuation: #625f54;
+    --code-string: #526539;
+    --code-tag: #8b4a00;
+    --code-value: #944560;
+    --heading-primary: #445c88;
+    --heading-secondary: #a53040;
+    --heading-tertiary: #4f6238;
+    --heading-quaternary: #8b4a00;
+    --heading-quinary: #624c83;
+    --heading-senary: #656257;
+    --heading-primary-rgb: 68, 92, 136;
+    --heading-secondary-rgb: 165, 48, 64;
+    --heading-tertiary-rgb: 79, 98, 56;
+    --heading-quaternary-rgb: 139, 74, 0;
+    --heading-quinary-rgb: 98, 76, 131;
+    --heading-senary-rgb: 101, 98, 87;
+    --callout-note: #4f6238;
+    --callout-note-rgb: 79, 98, 56;
+    --callout-info: #445c88;
+    --callout-info-rgb: 68, 92, 136;
+    --callout-warning: #8b4a00;
+    --callout-warning-rgb: 139, 74, 0;
+    --callout-success: #4f6238;
+    --callout-success-rgb: 79, 98, 56;
+    --callout-danger: #a53040;
+    --callout-danger-rgb: 165, 48, 64;
+    --callout-example: #8b4a00;
+    --callout-example-rgb: 139, 74, 0;
+    --callout-cite: #624c83;
+    --callout-cite-rgb: 98, 76, 131;
+    --callout-video: #624c83;
+    --callout-video-rgb: 98, 76, 131;
+    --callout-quote: #656257;
+    --callout-quote-rgb: 101, 98, 87;
+    --highlight-bg: #f2d991;
+    --highlight-bg-dark: #e4c57d;
+    --highlight-bg-dark-color: #282841;
+}
+
+.theme-dark.wave-theme {
+    --hl-l: 0.74;
+    --hl-c: 0.10;
+    --hl-shift: 0deg;
+    --accent-h: 39;
+    --accent-s: 66%;
+    --accent-l: 71%;
+    --background-primary: #1f1f28;
+    --background-primary-rgb: 31, 31, 40;
+    --background-secondary: #16161d;
+    --background-secondary-rgb: 22, 22, 29;
+    --background-secondary-alt: #2a2a37;
+    --text-normal: #dcd7ba;
+    --text-normal-rgb: 220, 215, 186;
+    --text-muted: #9a9889;
+    --text-faint: #7b7a71;
+    --emphasis-color: #e6c384;
+    --emphasis-color-light: #e9ca93;
+    --primary-color: #e6c384;
+    --primary-color-rgb: 230, 195, 132;
+    --primary-color-dark: #bda06c;
+    --link-color: #7fb4ca;
+    --link-color-hover: #99c3d5;
+    --link-unresolved-color: var(--link-color);
+    --divider-color: #34333888;
+    --text-selection: #5b5044;
+    --scrollbar-thumb: rgba(230, 195, 132, .35);
+    --code-background: #16161d;
+    --code-comment: #9a9889;
+    --code-function: #7e9cd8;
+    --code-important: #e46876;
+    --code-keyword: #957fb8;
+    --code-property: #98bb6c;
+    --code-punctuation: #9a9889;
+    --code-string: #98bb6c;
+    --code-tag: #e46876;
+    --code-value: #d27e99;
+    --heading-primary: #7e9cd8;
+    --heading-secondary: #e6c384;
+    --heading-tertiary: #98bb6c;
+    --heading-quaternary: #e46876;
+    --heading-quinary: #957fb8;
+    --heading-senary: #9a9889;
+    --heading-primary-rgb: 126, 156, 216;
+    --heading-secondary-rgb: 230, 195, 132;
+    --heading-tertiary-rgb: 152, 187, 108;
+    --heading-quaternary-rgb: 228, 104, 118;
+    --heading-quinary-rgb: 149, 127, 184;
+    --heading-senary-rgb: 154, 152, 137;
+    --callout-note: #98bb6c;
+    --callout-note-rgb: 152, 187, 108;
+    --callout-info: #7e9cd8;
+    --callout-info-rgb: 126, 156, 216;
+    --callout-warning: #ffa066;
+    --callout-warning-rgb: 255, 160, 102;
+    --callout-success: #98bb6c;
+    --callout-success-rgb: 152, 187, 108;
+    --callout-danger: #e46876;
+    --callout-danger-rgb: 228, 104, 118;
+    --callout-example: #e46876;
+    --callout-example-rgb: 228, 104, 118;
+    --callout-cite: #957fb8;
+    --callout-cite-rgb: 149, 127, 184;
+    --callout-video: #957fb8;
+    --callout-video-rgb: 149, 127, 184;
+    --callout-quote: #9a9889;
+    --callout-quote-rgb: 154, 152, 137;
+    --highlight-bg: #4a3f2a;
+    --highlight-bg-dark: #5c523f;
+    --highlight-bg-dark-color: #5c523f;
+    --highlight-bg-light-color: #dcd7ba;
+}
+
+/* --- Harbor Theme --- */
+/* A dark navy left sidebar beside a white page, navy throughout in dark. After Bear's Duotone Snow. */
+.theme-light.harbor-theme {
+    --hl-l: 0.60;
+    --hl-c: 0.10;
+    --hl-shift: 0deg;
+    --accent-h: 1;
+    --accent-s: 42%;
+    --accent-l: 44%;
+    --background-primary: #fdfdfd;
+    --background-primary-rgb: 253, 253, 253;
+    --background-secondary: #f5f6fa;
+    --background-secondary-rgb: 245, 246, 250;
+    --background-secondary-alt: #e0e2e9;
+    --text-normal: #44526b;
+    --text-normal-rgb: 68, 82, 107;
+    --text-muted: #68707a;
+    --text-faint: #8d939b;
+    --emphasis-color: #9e4240;
+    --emphasis-color-light: #8b3a38;
+    --primary-color: #9e4240;
+    --primary-color-rgb: 158, 66, 64;
+    --primary-color-dark: #823634;
+    --link-color: #9e4240;
+    --link-color-hover: #7e3533;
+    --link-unresolved-color: var(--link-color);
+    --divider-color: #dfe2e688;
+    --text-selection: #ead8d7;
+    --scrollbar-thumb: rgba(158, 66, 64, .35);
+    --code-background: #f5f6fa;
+    --code-comment: #5f666f;
+    --code-function: #0b3587;
+    --code-important: #8f5a10;
+    --code-keyword: #782b87;
+    --code-property: #aa4259;
+    --code-punctuation: #5f666f;
+    --code-string: #aa4259;
+    --code-tag: #8f5a10;
+    --code-value: #762727;
+    --heading-primary: #4369a2;
+    --heading-secondary: #9e4240;
+    --heading-tertiary: #3b6b90;
+    --heading-quaternary: #935c10;
+    --heading-quinary: #247560;
+    --heading-senary: #68707a;
+    --heading-primary-rgb: 67, 105, 162;
+    --heading-secondary-rgb: 158, 66, 64;
+    --heading-tertiary-rgb: 59, 107, 144;
+    --heading-quaternary-rgb: 147, 92, 16;
+    --heading-quinary-rgb: 36, 117, 96;
+    --heading-senary-rgb: 104, 112, 122;
+    --callout-note: #3b6b90;
+    --callout-note-rgb: 59, 107, 144;
+    --callout-info: #4369a2;
+    --callout-info-rgb: 67, 105, 162;
+    --callout-warning: #935c10;
+    --callout-warning-rgb: 147, 92, 16;
+    --callout-success: #247560;
+    --callout-success-rgb: 36, 117, 96;
+    --callout-danger: #b23a3a;
+    --callout-danger-rgb: 178, 58, 58;
+    --callout-example: #935c10;
+    --callout-example-rgb: 147, 92, 16;
+    --callout-cite: #84508c;
+    --callout-cite-rgb: 132, 80, 140;
+    --callout-video: #84508c;
+    --callout-video-rgb: 132, 80, 140;
+    --callout-quote: #68707a;
+    --callout-quote-rgb: 104, 112, 122;
+    --highlight-bg: #fdf0a6;
+    --highlight-bg-dark: #eedb91;
+    --highlight-bg-dark-color: #293140;
+}
+
+.theme-dark.harbor-theme {
+    --hl-l: 0.74;
+    --hl-c: 0.10;
+    --hl-shift: 0deg;
+    --accent-h: 2;
+    --accent-s: 54%;
+    --accent-l: 74%;
+    --background-primary: #17222c;
+    --background-primary-rgb: 23, 34, 44;
+    --background-secondary: #0f1820;
+    --background-secondary-rgb: 15, 24, 32;
+    --background-secondary-alt: #1f2c38;
+    --text-normal: #cdd7e2;
+    --text-normal-rgb: 205, 215, 226;
+    --text-muted: #8b9bab;
+    --text-faint: #6e7d8b;
+    --emphasis-color: #e09a97;
+    --emphasis-color-light: #e4a6a3;
+    --primary-color: #e09a97;
+    --primary-color-rgb: 224, 154, 151;
+    --primary-color-dark: #b87e7c;
+    --link-color: #e09a97;
+    --link-color-hover: #e6aeac;
+    --link-unresolved-color: var(--link-color);
+    --divider-color: #2b364088;
+    --text-selection: #53464c;
+    --scrollbar-thumb: rgba(224, 154, 151, .35);
+    --code-background: #0f1820;
+    --code-comment: #8b9bab;
+    --code-function: #92b4e6;
+    --code-important: #dcb877;
+    --code-keyword: #c9a5d6;
+    --code-property: #e09a97;
+    --code-punctuation: #8b9bab;
+    --code-string: #e09a97;
+    --code-tag: #dcb877;
+    --code-value: #dcb877;
+    --heading-primary: #92b4e6;
+    --heading-secondary: #e09a97;
+    --heading-tertiary: #a0d7e3;
+    --heading-quaternary: #dcb877;
+    --heading-quinary: #83c4ae;
+    --heading-senary: #8b9bab;
+    --heading-primary-rgb: 146, 180, 230;
+    --heading-secondary-rgb: 224, 154, 151;
+    --heading-tertiary-rgb: 160, 215, 227;
+    --heading-quaternary-rgb: 220, 184, 119;
+    --heading-quinary-rgb: 131, 196, 174;
+    --heading-senary-rgb: 139, 155, 171;
+    --callout-note: #a0d7e3;
+    --callout-note-rgb: 160, 215, 227;
+    --callout-info: #92b4e6;
+    --callout-info-rgb: 146, 180, 230;
+    --callout-warning: #dcb877;
+    --callout-warning-rgb: 220, 184, 119;
+    --callout-success: #83c4ae;
+    --callout-success-rgb: 131, 196, 174;
+    --callout-danger: #e88a84;
+    --callout-danger-rgb: 232, 138, 132;
+    --callout-example: #dcb877;
+    --callout-example-rgb: 220, 184, 119;
+    --callout-cite: #c9a5d6;
+    --callout-cite-rgb: 201, 165, 214;
+    --callout-video: #c9a5d6;
+    --callout-video-rgb: 201, 165, 214;
+    --callout-quote: #8b9bab;
+    --callout-quote-rgb: 139, 155, 171;
+    --highlight-bg: #4b4522;
+    --highlight-bg-dark: #5d5838;
+    --highlight-bg-dark-color: #5d5838;
+    --highlight-bg-light-color: #cdd7e2;
+}
+
+/* Harbor's left sidebar is navy beside the white page. Desktop light mode only:
+   dark mode is navy already, and phone drawers slide over the page. Obsidian works
+   out its text, icon and hover colors once on body, from the light page, so the
+   ones the sidebar uses are set again here. */
+body.theme-light.harbor-theme:not(.is-mobile, .enable-monochrome, .focus-mode) :is(.workspace-split:is(.mod-left-split, .mod-primary-split), .workspace-ribbon:is(.mod-left, .mod-primary)) {
+    color-scheme: dark;
+    --background-primary: #35607f;
+    --background-primary-rgb: 53, 96, 127;
+    --background-secondary: #24435a;
+    --background-secondary-rgb: 36, 67, 90;
+    --background-secondary-alt: #1e3a4f;
+    --glass-bg: #24435a;
+    --glass-border: transparent;
+    --text-normal: #f3f7fa;
+    --text-normal-rgb: 243, 247, 250;
+    --text-muted: #b4cbda;
+    --text-faint: #a3bccd;
+    --tf-base-muted: #b4cbda;
+    --tf-base-faint: #a3bccd;
+    --text-accent: #a0d7e3;
+    --text-accent-hover: #c3e8f0;
+    --text-selection: #3f7196;
+    --link-color: #a0d7e3;
+    --link-color-hover: #c3e8f0;
+    --primary-color: #a0d7e3;
+    --primary-color-rgb: 160, 215, 227;
+    --primary-color-dark: #83b0ba;
+    --emphasis-color: #a0d7e3;
+    --interactive-accent: #a0d7e3;
+    --interactive-accent-hover: #c3e8f0;
+    --tf-on-accent: #17303f;
+    --text-on-accent: #17303f;
+    --interactive-normal: #35607f;
+    --interactive-hover: #3f7196;
+    --tf-ink-min: .80;
+    --tf-ink-max: 1;
+    --tf-h-min: .84;
+    --tf-h-max: 1;
+    --heading-primary: #ffffff;
+    --heading-primary-rgb: 255, 255, 255;
+    --heading-secondary: #f0b0ad;
+    --heading-secondary-rgb: 240, 176, 173;
+    --heading-tertiary: #a0d7e3;
+    --heading-tertiary-rgb: 160, 215, 227;
+    --heading-quaternary: #e6c68a;
+    --heading-quaternary-rgb: 230, 198, 138;
+    --heading-quinary: #93d2bc;
+    --heading-quinary-rgb: 147, 210, 188;
+    --heading-senary: #b4cbda;
+    --heading-senary-rgb: 180, 203, 218;
+    --icon-color: #b4cbda;
+    --icon-color-hover: #f3f7fa;
+    --icon-color-active: #f3f7fa;
+    --icon-color-focused: #f3f7fa;
+    --background-modifier-hover: rgba(255, 255, 255, .09);
+    --background-modifier-active-hover: rgba(160, 215, 227, .18);
+    --background-modifier-border: rgba(255, 255, 255, .16);
+    --background-modifier-border-hover: rgba(255, 255, 255, .26);
+    --background-modifier-border-focus: rgba(255, 255, 255, .36);
+    --background-modifier-form-field: #1e3a4f;
+    --background-modifier-form-field-hover: #1e3a4f;
+    --divider-color: rgba(255, 255, 255, .14);
+    --nav-item-color: #f3f7fa;
+    --nav-item-color-hover: #ffffff;
+    --nav-item-color-active: #ffffff;
+    --nav-item-color-selected: #ffffff;
+    --nav-item-color-highlighted: #a0d7e3;
+    --nav-item-background-hover: rgba(255, 255, 255, .09);
+    --nav-item-background-active: rgba(255, 255, 255, .14);
+    --nav-item-background-selected: rgba(160, 215, 227, .2);
+    --nav-heading-color: #f3f7fa;
+    --nav-heading-color-hover: #ffffff;
+    --nav-heading-color-collapsed: #a3bccd;
+    --nav-collapse-icon-color: #a3bccd;
+    --nav-collapse-icon-color-collapsed: #a3bccd;
+    --nav-tag-color: #a3bccd;
+    --nav-tag-color-hover: #b4cbda;
+    --nav-tag-color-active: #b4cbda;
+    --nav-indentation-guide-color: rgba(255, 255, 255, .16);
+    --indentation-guide-color: rgba(255, 255, 255, .16);
+    --tab-text-color: #a3bccd;
+    --tab-text-color-active: #f3f7fa;
+    --tab-text-color-focused: #b4cbda;
+    --tab-text-color-focused-active: #f3f7fa;
+    --tab-text-color-focused-active-current: #f3f7fa;
+    --tab-container-background: #24435a;
+    --sidebar-tab-container-background: #24435a;
+    --tab-background-active: #35607f;
+    --tab-outline-color: rgba(255, 255, 255, .14);
+    --search-result-background: #1e3a4f;
+    --search-icon-color: #a3bccd;
+    --search-clear-button-color: #a3bccd;
+    --input-placeholder-color: #a3bccd;
+    --flair-background: #35607f;
+    --flair-color: #f3f7fa;
+    --pill-color: #b4cbda;
+    --vault-profile-color: #f3f7fa;
+    --vault-profile-color-hover: #ffffff;
+    --scrollbar-thumb: rgba(255, 255, 255, .28);
+    --highlight-background: #4a4614;
+    --highlight-bg: #4a4614;
+    --text-highlight-bg: #4a4614;
+    --tf-tone-hover: rgba(160, 215, 227, .1);
+    --tf-tone-active: rgba(160, 215, 227, .16);
+    --tf-tone-selected: rgba(160, 215, 227, .2);
+    color: var(--text-normal);
 }
 
 /* --- Clean Theme --- */
@@ -7070,6 +7652,12 @@ body:not(.is-mobile).callout-style-card:where(:not(.tf-look-editorial, .tf-look-
     background-color: var(--background-secondary-alt);
     background-image: linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .35));
     filter: none;
+}
+
+/* Obsidian caps each line at --file-line-width. That is in ch, so the smaller code
+   font made the block narrower than the text. The text column already has the cap. */
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-line.HyperMD-codeblock {
+    max-width: 100%;
 }
 
 /* First line of code block */
@@ -11660,9 +12248,11 @@ body.alt-checkboxes.theme-dark {
 
 /* Replace Obsidian's mask checkmark with a text glyph for alternate states */
 body.alt-checkboxes :is(
-    .markdown-source-view.mod-cm6 .HyperMD-task-line:not([data-task=" "]):not([data-task="x"]):not([data-task="X"]),
-    .markdown-rendered li.task-list-item:not([data-task=" "]):not([data-task="x"]):not([data-task="X"])
+    .markdown-source-view.mod-cm6 .HyperMD-task-line:not([data-task=" "], [data-task="x"], [data-task="X"], [data-task="/"]),
+    .markdown-rendered li.task-list-item:not([data-task=" "], [data-task="x"], [data-task="X"], [data-task="/"])
 ) .task-list-item-checkbox:checked::after {
+    display: grid;
+    place-items: center;
     -webkit-mask-image: none;
     mask-image: none;
     background-color: transparent;
@@ -16230,4 +16820,348 @@ body.tf-look-index.tf-look-index:not(.tf-embed-cards:where(:not(.tf-look-editori
             opacity: 1 !important;
         }
     }
+}
+
+/* ============================== */
+/*   PASS FAMILY: TASKS, CODE,    */
+/*   DIVIDERS                     */
+/* ============================== */
+
+/* Punch card tasks, Ticket stub code blocks and Tear line dividers. They use the
+   same pass tokens as Pass Stack callouts and Pass tags, so Pass vivid colors
+   reaches them too. The class is written three times to outrank the Clean
+   palette, Depth & shadows and Glowing rules, which style the same elements.
+   The !important marks answer the ones Clean uses on code blocks and rules. */
+body:is(.tf-pass-tasks, .tf-pass-code) {
+    /* Code and link colors are tuned for the page, so the card stays close to it. */
+    --tf-stub-l: .95;
+    --tf-stub-text: #2e2b33;
+    --tf-stub-face: oklch(from var(--primary-color) var(--tf-stub-l) min(var(--tf-pass-c-lit), .04, calc(c * var(--tf-pass-boost-lit))) h / 1);
+    --tf-stub-ink: oklch(from color-mix(in srgb, var(--primary-color) 45%, var(--tf-stub-text)) clamp(var(--tf-stub-min, 0), l, var(--tf-stub-max, .42)) c h);
+    --tf-stub-dot: color-mix(in srgb, var(--tf-stub-ink) 38%, transparent);
+    --tf-stub-hole: inset 0 2px 3px rgb(0 0 0 / .3), 0 1px 0 rgb(255 255 255 / .4);
+}
+
+/* Academia is a dark page in light mode too. */
+body:is(.theme-dark, .academia-theme):is(.tf-pass-tasks, .tf-pass-code) {
+    --tf-stub-l: .25;
+    --tf-stub-text: #dcd8e2;
+    --tf-stub-min: .82;
+    --tf-stub-max: 1;
+    --tf-stub-hole: inset 0 2px 4px rgb(0 0 0 / .8), 0 1px 0 rgb(255 255 255 / .1);
+}
+
+body.academia-theme.tf-pass-tasks { --tf-stub-fade: 100%; }
+body.clean-theme.theme-light:is(.tf-pass-tasks, .tf-pass-code) { --tf-stub-l: .98; }
+
+/* Inside a callout, code and rules take the callout's color. */
+body:is(.tf-pass-tasks, .tf-pass-code) .callout {
+    --tf-stub-face: oklch(from var(--callout-color) var(--tf-stub-l) min(var(--tf-pass-c-lit), .04, calc(c * var(--tf-pass-boost-lit))) h / 1);
+    --tf-stub-ink: oklch(from color-mix(in srgb, var(--callout-color) 45%, var(--tf-stub-text)) clamp(var(--tf-stub-min, 0), l, var(--tf-stub-max, .42)) c h);
+    --tf-stub-dot: color-mix(in srgb, var(--tf-stub-ink) 38%, transparent);
+}
+
+/* --- Punch card: neighboring tasks share one card, a done task is a hole --- */
+body.tf-pass-tasks.tf-pass-tasks.tf-pass-tasks:where(:not(.tf-look-editorial, .tf-look-index)) :is(
+    .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-task-line:not(.tf-q),
+    .markdown-rendered li.task-list-item:not(li.task-list-item *, .callout *)
+) {
+    background-color: var(--tf-stub-face);
+    color: color-mix(in srgb, var(--tf-stub-ink) 40%, var(--tf-stub-text));
+    padding-block: .5em;
+    padding-inline-end: 1em;
+}
+
+/* Obsidian writes the indent of each line inline, so the card's own left
+   padding is a clear border. The fill runs under it. */
+body.tf-pass-tasks.tf-pass-tasks.tf-pass-tasks:where(:not(.tf-look-editorial, .tf-look-index)) .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-task-line:not(.tf-q) {
+    border-inline-start: 14px solid transparent;
+}
+
+body.tf-pass-tasks.tf-pass-tasks.tf-pass-tasks:where(:not(.tf-look-editorial, .tf-look-index)) .markdown-rendered li.task-list-item:not(li.task-list-item *, .callout *) {
+    margin-inline-start: 0;
+    padding-inline-start: calc(14px + var(--checkbox-size) * 1.5 + .3em);
+}
+
+body.tf-pass-tasks.tf-pass-tasks.tf-pass-tasks:where(:not(.tf-look-editorial, .tf-look-index)) .markdown-rendered li.task-list-item > p {
+    margin-block: 0;
+}
+
+/* Perforation between two tasks */
+body.tf-pass-tasks.tf-pass-tasks.tf-pass-tasks:where(:not(.tf-look-editorial, .tf-look-index)) :is(
+    .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-task-line:not(.tf-q) + .cm-line.HyperMD-task-line:not(.tf-q),
+    .markdown-rendered li.task-list-item:not(li.task-list-item *, .callout *) + li.task-list-item
+) {
+    background-image: radial-gradient(circle, var(--tf-stub-dot) 0 1px, transparent 1.4px);
+    background-size: 6px 3px;
+    background-repeat: repeat-x;
+    background-position: 0 0;
+    background-origin: border-box;
+}
+
+/* Rounded ends of the card */
+body.tf-pass-tasks.tf-pass-tasks.tf-pass-tasks:where(:not(.tf-look-editorial, .tf-look-index)) :is(
+    .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-task-line:not(.tf-q, .cm-line.HyperMD-task-line + *),
+    .markdown-rendered li.task-list-item:not(li.task-list-item *, .callout *, li.task-list-item + *)
+) {
+    border-start-start-radius: var(--r4);
+    border-start-end-radius: var(--r4);
+}
+
+body.tf-pass-tasks.tf-pass-tasks.tf-pass-tasks:where(:not(.tf-look-editorial, .tf-look-index)) :is(
+    .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-task-line:not(.tf-q, :has(+ .HyperMD-task-line)),
+    .markdown-rendered li.task-list-item:not(li.task-list-item *, .callout *, :has(+ li.task-list-item))
+) {
+    border-end-start-radius: var(--r4);
+    border-end-end-radius: var(--r4);
+}
+
+/* The box: a dashed circle to punch. Alternate states keep their color and glyph. */
+body.tf-pass-tasks.tf-pass-tasks.tf-pass-tasks:where(:not(.tf-look-editorial, .tf-look-index)) :is(
+    .markdown-source-view.mod-cm6.is-live-preview .HyperMD-task-line:not(.tf-q) > .task-list-label,
+    .markdown-rendered li.task-list-item,
+    .markdown-rendered li.task-list-item > p
+) > .task-list-item-checkbox {
+    border-radius: 50%;
+    corner-shape: round;
+    -electron-corner-smoothing: 0%;
+}
+
+body.tf-pass-tasks.tf-pass-tasks.tf-pass-tasks:where(:not(.tf-look-editorial, .tf-look-index)) :is(
+    .markdown-source-view.mod-cm6.is-live-preview .HyperMD-task-line:not(.tf-q) > .task-list-label,
+    .markdown-rendered li.task-list-item,
+    .markdown-rendered li.task-list-item > p
+) > .task-list-item-checkbox:not(:checked) {
+    border: 1.5px dashed color-mix(in srgb, var(--tf-stub-ink) 75%, transparent);
+}
+
+/* The hole shows the page. !important: the base :checked fill uses it. */
+body.tf-pass-tasks.tf-pass-tasks.tf-pass-tasks:where(:not(.tf-look-editorial, .tf-look-index)) :is(
+    .markdown-source-view.mod-cm6.is-live-preview .HyperMD-task-line:not(.tf-q):is([data-task="x"], [data-task="X"]) > .task-list-label,
+    .markdown-rendered li.task-list-item:is([data-task="x"], [data-task="X"]),
+    .markdown-rendered li.task-list-item:is([data-task="x"], [data-task="X"]) > p
+) > .task-list-item-checkbox:checked {
+    background: var(--tf-page-base, var(--background-primary)) !important;
+    border-color: transparent !important;
+    box-shadow: var(--tf-stub-hole);
+}
+
+
+body.tf-pass-tasks.tf-pass-tasks.tf-pass-tasks:where(:not(.tf-look-editorial, .tf-look-index)) :is(
+    .markdown-source-view.mod-cm6.is-live-preview .HyperMD-task-line:not(.tf-q):is([data-task="x"], [data-task="X"]) > .task-list-label,
+    .markdown-rendered li.task-list-item:is([data-task="x"], [data-task="X"]),
+    .markdown-rendered li.task-list-item:is([data-task="x"], [data-task="X"]) > p
+) > .task-list-item-checkbox:checked::after {
+    display: none;
+}
+
+/* Done text fades instead of being struck out */
+body.tf-pass-tasks.tf-pass-tasks.tf-pass-tasks:where(:not(.tf-look-editorial, .tf-look-index)) :is(
+    .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-task-line:not(.tf-q),
+    .markdown-rendered li.task-list-item
+):is([data-task="x"], [data-task="X"]) {
+    text-decoration: none;
+}
+
+body.tf-pass-tasks.tf-pass-tasks.tf-pass-tasks:where(:not(.tf-look-editorial, .tf-look-index)) :is(
+    .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-task-line:not(.tf-q),
+    .markdown-rendered li.task-list-item:not(.callout *)
+):is([data-task="x"], [data-task="X"]) {
+    color: color-mix(in srgb, var(--tf-stub-ink) 86%, var(--tf-stub-face));
+}
+
+/* In a callout, done text is a lighter shade of the callout's own ink. */
+body.tf-pass-tasks.tf-pass-tasks.tf-pass-tasks:where(:not(.tf-look-editorial, .tf-look-index)) .callout li.task-list-item:is([data-task="x"], [data-task="X"]) {
+    color: color-mix(in srgb, currentColor var(--tf-stub-fade, 85%), transparent);
+}
+
+/* An open task nested in a done one keeps the open color. */
+body.tf-pass-tasks.tf-pass-tasks.tf-pass-tasks:where(:not(.tf-look-editorial, .tf-look-index)) .markdown-rendered li.task-list-item li.task-list-item:not(.callout *, [data-task="x"], [data-task="X"]) {
+    color: color-mix(in srgb, var(--tf-stub-ink) 40%, var(--tf-stub-text));
+}
+
+/* Live Preview draws the strike on each text span, with rules that carry ten
+   classes and !important for links, so this one has to as well. */
+body.tf-pass-tasks.tf-pass-tasks.tf-pass-tasks.tf-pass-tasks:where(:not(.tf-look-editorial, .tf-look-index)) .markdown-source-view.mod-cm6.is-live-preview .cm-content .cm-line.HyperMD-task-line:not(.tf-q):is([data-task="x"], [data-task="X"]) > span[class*="cm-list-"]:not(.cm-formatting) {
+    background-size: 0 0 !important;
+}
+
+body.tf-pass-tasks.tf-pass-tasks.tf-pass-tasks.tf-pass-tasks:where(:not(.tf-look-editorial, .tf-look-index)) .markdown-source-view.mod-cm6.is-live-preview .cm-content .cm-line.HyperMD-task-line:not(.tf-q):is([data-task="x"], [data-task="X"]) > span:is(.cm-highlight, .cm-inline-code, .cm-hashtag):not(.cm-strikethrough) {
+    text-decoration: none;
+}
+
+/* --- Ticket stub: the language sits on a stub behind a perforation --- */
+body.tf-pass-code {
+    --tf-stub-w: 92px;
+    --tf-stub-notch: 9px;
+}
+
+body.tf-pass-code.tf-pass-code.tf-pass-code:where(:not(.tf-look-editorial, .tf-look-index)) :is(.markdown-rendered, .markdown-preview-view) pre:not(.frontmatter, .mermaid):has(> code) {
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    background: var(--tf-stub-face) !important;
+    border: 0 !important;
+    border-radius: var(--r4) !important;
+    box-shadow: none !important;
+    -webkit-mask:
+        radial-gradient(circle var(--tf-stub-notch) at calc(100% - var(--tf-stub-w)) 0, transparent 96%, #000) top / 100% 51% no-repeat,
+        radial-gradient(circle var(--tf-stub-notch) at calc(100% - var(--tf-stub-w)) 100%, transparent 96%, #000) bottom / 100% 51% no-repeat;
+    mask:
+        radial-gradient(circle var(--tf-stub-notch) at calc(100% - var(--tf-stub-w)) 0, transparent 96%, #000) top / 100% 51% no-repeat,
+        radial-gradient(circle var(--tf-stub-notch) at calc(100% - var(--tf-stub-w)) 100%, transparent 96%, #000) bottom / 100% 51% no-repeat;
+}
+
+body.tf-pass-code.tf-pass-code.tf-pass-code:where(:not(.tf-look-editorial, .tf-look-index)) :is(.markdown-rendered, .markdown-preview-view) pre:not(.frontmatter, .mermaid) > code {
+    display: block;
+    margin-right: var(--tf-stub-w);
+    padding: 1.1em 1.2em;
+    min-height: 1.5em;
+    overflow-x: auto;
+}
+
+body.tf-pass-code.tf-pass-code.tf-pass-code:where(:not(.tf-look-editorial, .tf-look-index)) :is(.markdown-rendered, .markdown-preview-view) pre:not(.frontmatter, .mermaid):has(> code)::after {
+    content: var(--tf-stub-name, "Code");
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: var(--tf-stub-w);
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle, var(--tf-stub-dot) 0 1px, transparent 1.4px) left top / 3px 6px repeat-y;
+    color: var(--tf-stub-ink);
+    font: var(--weight-semibold) var(--font-ui-small) / 1.2 var(--font-interface);
+    text-align: center;
+    pointer-events: none;
+    transition: opacity var(--transition-ui);
+}
+
+/* CSS cannot print a class name, so each common language is named here.
+   Anything else reads "Code". Live Preview has Obsidian's own label. */
+body.tf-pass-code pre:is(.language-js, .language-javascript, .language-jsx) { --tf-stub-name: "JavaScript"; }
+body.tf-pass-code pre:is(.language-ts, .language-typescript, .language-tsx) { --tf-stub-name: "TypeScript"; }
+body.tf-pass-code pre:is(.language-py, .language-python) { --tf-stub-name: "Python"; }
+body.tf-pass-code pre:is(.language-sh, .language-bash, .language-zsh, .language-shell) { --tf-stub-name: "Shell"; }
+body.tf-pass-code pre:is(.language-md, .language-markdown) { --tf-stub-name: "Markdown"; }
+body.tf-pass-code pre:is(.language-yml, .language-yaml) { --tf-stub-name: "YAML"; }
+body.tf-pass-code pre:is(.language-html, .language-xml) { --tf-stub-name: "HTML"; }
+body.tf-pass-code pre:is(.language-rs, .language-rust) { --tf-stub-name: "Rust"; }
+body.tf-pass-code pre:is(.language-rb, .language-ruby) { --tf-stub-name: "Ruby"; }
+body.tf-pass-code pre:is(.language-kt, .language-kotlin) { --tf-stub-name: "Kotlin"; }
+body.tf-pass-code pre:is(.language-cs, .language-csharp) { --tf-stub-name: "C#"; }
+body.tf-pass-code pre.language-css { --tf-stub-name: "CSS"; }
+body.tf-pass-code pre.language-scss { --tf-stub-name: "SCSS"; }
+body.tf-pass-code pre.language-json { --tf-stub-name: "JSON"; }
+body.tf-pass-code pre.language-toml { --tf-stub-name: "TOML"; }
+body.tf-pass-code pre.language-swift { --tf-stub-name: "Swift"; }
+body.tf-pass-code pre.language-applescript { --tf-stub-name: "AppleScript"; }
+body.tf-pass-code pre.language-java { --tf-stub-name: "Java"; }
+body.tf-pass-code pre.language-c { --tf-stub-name: "C"; }
+body.tf-pass-code pre.language-cpp { --tf-stub-name: "C++"; }
+body.tf-pass-code pre.language-go { --tf-stub-name: "Go"; }
+body.tf-pass-code pre.language-php { --tf-stub-name: "PHP"; }
+body.tf-pass-code pre.language-lua { --tf-stub-name: "Lua"; }
+body.tf-pass-code pre.language-sql { --tf-stub-name: "SQL"; }
+body.tf-pass-code pre.language-r { --tf-stub-name: "R"; }
+body.tf-pass-code pre.language-diff { --tf-stub-name: "Diff"; }
+body.tf-pass-code pre:is(.language-latex, .language-tex) { --tf-stub-name: "LaTeX"; }
+
+/* On hover the copy button takes the place of the name. */
+body.tf-pass-code.tf-pass-code.tf-pass-code:where(:not(.tf-look-editorial, .tf-look-index)) :is(.markdown-rendered, .markdown-preview-view) pre:not(.frontmatter, .mermaid) > .copy-code-button {
+    inset: 50% calc(var(--tf-stub-w) / 2) auto auto;
+    margin: 0;
+    translate: 50% -50%;
+    color: var(--tf-stub-ink);
+    z-index: 1;
+}
+
+@media (hover: hover) {
+    body.tf-pass-code.tf-pass-code.tf-pass-code:where(:not(.tf-look-editorial, .tf-look-index)) :is(.markdown-rendered, .markdown-preview-view) pre:not(.frontmatter, .mermaid):has(> .copy-code-button):hover::after {
+        color: transparent;
+    }
+}
+
+/* Live Preview: every line draws its own piece of the stub. */
+body.tf-pass-code.tf-pass-code.tf-pass-code:where(:not(.tf-look-editorial, .tf-look-index)) .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-codeblock {
+    background: radial-gradient(circle, var(--tf-stub-dot) 0 1px, transparent 1.4px) right calc(var(--tf-stub-w) - 3px) top 0 / 3px 6px repeat-y var(--tf-stub-face) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding-right: calc(var(--tf-stub-w) + 1em);
+}
+
+body.tf-pass-code.tf-pass-code.tf-pass-code:where(:not(.tf-look-editorial, .tf-look-index)) .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-codeblock-begin {
+    border-start-start-radius: var(--r4) !important;
+    border-start-end-radius: var(--r4) !important;
+    -webkit-mask: radial-gradient(circle var(--tf-stub-notch) at calc(100% - var(--tf-stub-w)) 0, transparent 96%, #000);
+    mask: radial-gradient(circle var(--tf-stub-notch) at calc(100% - var(--tf-stub-w)) 0, transparent 96%, #000);
+}
+
+body.tf-pass-code.tf-pass-code.tf-pass-code:where(:not(.tf-look-editorial, .tf-look-index)) .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-codeblock-end {
+    border-end-start-radius: var(--r4) !important;
+    border-end-end-radius: var(--r4) !important;
+    -webkit-mask: radial-gradient(circle var(--tf-stub-notch) at calc(100% - var(--tf-stub-w)) 100%, transparent 96%, #000);
+    mask: radial-gradient(circle var(--tf-stub-notch) at calc(100% - var(--tf-stub-w)) 100%, transparent 96%, #000);
+}
+
+body.tf-pass-code.tf-pass-code.tf-pass-code:where(:not(.tf-look-editorial, .tf-look-index)) .markdown-source-view.mod-cm6.is-live-preview .code-block-flair {
+    right: calc(var(--tf-stub-w) / 2);
+    top: 10px;
+    translate: 50% 0;
+    max-width: calc(var(--tf-stub-w) - 8px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--tf-stub-ink);
+    font-weight: var(--weight-semibold);
+    font-size: var(--font-ui-small);
+}
+
+/* --- Tear line: a perforation across the page, with a notch at each edge --- */
+/* The note pane is measured so the line can leave the text column. */
+body.tf-tear-line:where(:not(.tf-look-editorial, .tf-look-index)) .workspace-leaf-content[data-type="markdown"] > .view-content {
+    container: tf-note / inline-size;
+}
+
+body.tf-tear-line {
+    --tf-tear-dots: radial-gradient(circle, color-mix(in srgb, var(--primary-color) 60%, transparent) 0 1.9px, transparent 2.4px) center / 13px 6px repeat-x;
+    --tf-tear-gutter: var(--background-secondary);
+    --tf-tear-rim: color-mix(in srgb, var(--tf-tear-gutter) 82%, #000);
+}
+
+body.tf-tear-line .callout {
+    --tf-tear-dots: radial-gradient(circle, color-mix(in srgb, var(--callout-color) 60%, transparent) 0 1.9px, transparent 2.4px) center / 13px 6px repeat-x;
+}
+
+/* Callouts, embeds, popovers and canvas cards get the dots alone. */
+body.tf-tear-line.tf-tear-line.tf-tear-line:where(:not(.tf-look-editorial, .tf-look-index)) :is(.markdown-rendered, .markdown-source-view.mod-cm6.is-live-preview) hr {
+    width: 100%;
+    height: 22px !important;
+    margin-block: 1.2em;
+    border: 0 !important;
+    border-radius: 0;
+    background: var(--tf-tear-dots) !important;
+    box-shadow: none !important;
+}
+
+body.tf-tear-line.tf-tear-line.tf-tear-line:where(:not(.tf-look-editorial, .tf-look-index)) .workspace-leaf-content[data-type="markdown"] > .view-content :is(
+    .markdown-preview-sizer > div > hr:not(.markdown-embed *, .callout *),
+    .markdown-source-view.mod-cm6.is-live-preview .cm-content > .hr.cm-line > hr
+) {
+    flex: 0 0 auto;
+    width: 100cqi;
+    margin-inline: calc(50% - 50cqi);
+    background:
+        radial-gradient(circle at 0 50%, var(--tf-tear-gutter) 0 7px, var(--tf-tear-rim) 10.5px, transparent 11px) left / 12px 22px no-repeat,
+        radial-gradient(circle at 100% 50%, var(--tf-tear-gutter) 0 7px, var(--tf-tear-rim) 10.5px, transparent 11px) right / 12px 22px no-repeat,
+        var(--tf-tear-dots) !important;
+}
+
+body.tf-tear-line.tf-tear-line.tf-tear-line:where(:not(.tf-look-editorial, .tf-look-index)) .markdown-source-view.mod-cm6.is-live-preview .cm-content > .hr.cm-line {
+    contain: none !important;
+    overflow: visible;
+}
+
+body.tf-tear-line.tf-tear-line.tf-tear-line:where(:not(.tf-look-editorial, .tf-look-index)) .markdown-source-view.mod-cm6.is-live-preview .cm-content > .hr.cm-line > hr {
+    margin-block: 0;
 }
