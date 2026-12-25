@@ -4011,8 +4011,8 @@ body {
     --callout-video-rgb: 132, 80, 140;
     --callout-quote: #68707a;
     --callout-quote-rgb: 104, 112, 122;
-    --highlight-bg: #fdf0a6;
-    --highlight-bg-dark: #eedb91;
+    --highlight-bg: #b9e4ea;
+    --highlight-bg-dark: #7cc3d0;
     --highlight-bg-dark-color: #293140;
 }
 
@@ -4083,9 +4083,9 @@ body {
     --callout-video-rgb: 201, 165, 214;
     --callout-quote: #8b9bab;
     --callout-quote-rgb: 139, 155, 171;
-    --highlight-bg: #4b4522;
-    --highlight-bg-dark: #5d5838;
-    --highlight-bg-dark-color: #5d5838;
+    --highlight-bg: #1f5260;
+    --highlight-bg-dark: #1f5260;
+    --highlight-bg-dark-color: #1f5260;
     --highlight-bg-light-color: #cdd7e2;
 }
 
@@ -4102,6 +4102,12 @@ body.theme-light.harbor-theme:not(.is-mobile, .enable-monochrome, .focus-mode) :
     --background-secondary-alt: #1e3a4f;
     --glass-bg: #24435a;
     --glass-border: transparent;
+    /* Panel cards, seen with Flat sidebars off */
+    --card-bg: #2a4c66;
+    --elevate-1: #2a4c66;
+    --elevate-2: #2f5571;
+    --elevate-3: #335c7a;
+    --elevate-4: #386584;
     --text-normal: #f3f7fa;
     --text-normal-rgb: 243, 247, 250;
     --text-muted: #b4cbda;
@@ -4188,9 +4194,9 @@ body.theme-light.harbor-theme:not(.is-mobile, .enable-monochrome, .focus-mode) :
     --vault-profile-color: #f3f7fa;
     --vault-profile-color-hover: #ffffff;
     --scrollbar-thumb: rgba(255, 255, 255, .28);
-    --highlight-background: #4a4614;
-    --highlight-bg: #4a4614;
-    --text-highlight-bg: #4a4614;
+    --highlight-background: #1c6475;
+    --highlight-bg: #1c6475;
+    --text-highlight-bg: #1c6475;
     --tf-tone-hover: rgba(160, 215, 227, .1);
     --tf-tone-active: rgba(160, 215, 227, .16);
     --tf-tone-selected: rgba(160, 215, 227, .2);
