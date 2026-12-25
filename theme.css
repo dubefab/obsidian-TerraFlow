@@ -2610,6 +2610,7 @@ body {
 
     --highlight-bg: rgba(209, 69, 50, 0.2);
     --highlight-bg-dark: rgba(209, 69, 50, 0.3);
+    --highlight-bg-dark-color: rgb(var(--text-normal-rgb));
 
 }
 
@@ -3529,15 +3530,15 @@ body {
     --text-selection: #e6d2d1;
     --scrollbar-thumb: rgba(151, 73, 95, .35);
     --code-background: #f2e9e1;
-    --code-comment: #65627e;
-    --code-function: #286983;
-    --code-important: #89550e;
-    --code-keyword: #9d4b62;
-    --code-property: #3e6b73;
-    --code-punctuation: #65627e;
-    --code-string: #3e6b73;
-    --code-tag: #89550e;
-    --code-value: #8f590f;
+    --code-comment: #5f5d74;
+    --code-function: #276781;
+    --code-important: #87540e;
+    --code-keyword: #95475e;
+    --code-property: #3b656d;
+    --code-punctuation: #5f5d74;
+    --code-string: #3b656d;
+    --code-tag: #87540e;
+    --code-value: #87550f;
     --heading-primary: #286881;
     --heading-secondary: #97495f;
     --heading-tertiary: #3c686f;
@@ -3677,15 +3678,15 @@ body {
     --text-selection: #ebd3b7;
     --scrollbar-thumb: rgba(161, 72, 7, .35);
     --code-background: #f1ecd6;
-    --code-comment: #5c695b;
-    --code-function: #2a6c8f;
-    --code-important: #7f5b00;
-    --code-keyword: #cb0c08;
-    --code-property: #247255;
-    --code-punctuation: #5c695b;
-    --code-string: #247255;
-    --code-tag: #7f5b00;
-    --code-value: #a54a08;
+    --code-comment: #596358;
+    --code-function: #276689;
+    --code-important: #7d5a00;
+    --code-keyword: #c20c08;
+    --code-property: #216c52;
+    --code-punctuation: #596358;
+    --code-string: #216c52;
+    --code-tag: #7d5a00;
+    --code-value: #9d4608;
     --heading-primary: #5b6801;
     --heading-secondary: #a14807;
     --heading-tertiary: #236f53;
@@ -3749,15 +3750,15 @@ body {
     --text-selection: #64534c;
     --scrollbar-thumb: rgba(230, 152, 117, .35);
     --code-background: #232a2e;
-    --code-comment: #9da9a0;
+    --code-comment: #a9b2ac;
     --code-function: #7fbbb3;
     --code-important: #dbbc7f;
-    --code-keyword: #e67e80;
+    --code-keyword: #ee9a9b;
     --code-property: #83c092;
-    --code-punctuation: #9da9a0;
+    --code-punctuation: #a9b2ac;
     --code-string: #83c092;
     --code-tag: #dbbc7f;
-    --code-value: #e69875;
+    --code-value: #e89e7d;
     --heading-primary: #a7c080;
     --heading-secondary: #e69875;
     --heading-tertiary: #83c092;
@@ -3824,15 +3825,15 @@ body {
     --text-selection: #e4c9ba;
     --scrollbar-thumb: rgba(165, 48, 64, .35);
     --code-background: #e8e1c4;
-    --code-comment: #625f54;
-    --code-function: #465f8c;
-    --code-important: #8b4a00;
+    --code-comment: #5d5a4f;
+    --code-function: #415a82;
+    --code-important: #894900;
     --code-keyword: #624c83;
-    --code-property: #526539;
-    --code-punctuation: #625f54;
-    --code-string: #526539;
-    --code-tag: #8b4a00;
-    --code-value: #944560;
+    --code-property: #4d5f34;
+    --code-punctuation: #5d5a4f;
+    --code-string: #4d5f34;
+    --code-tag: #894900;
+    --code-value: #8c415c;
     --heading-primary: #445c88;
     --heading-secondary: #a53040;
     --heading-tertiary: #4f6238;
@@ -3971,14 +3972,14 @@ body {
     --text-selection: #ead8d7;
     --scrollbar-thumb: rgba(158, 66, 64, .35);
     --code-background: #f5f6fa;
-    --code-comment: #5f666f;
+    --code-comment: #5c6169;
     --code-function: #0b3587;
-    --code-important: #8f5a10;
+    --code-important: #875610;
     --code-keyword: #782b87;
-    --code-property: #aa4259;
-    --code-punctuation: #5f666f;
-    --code-string: #aa4259;
-    --code-tag: #8f5a10;
+    --code-property: #a23f56;
+    --code-punctuation: #5c6169;
+    --code-string: #a23f56;
+    --code-tag: #875610;
     --code-value: #762727;
     --heading-primary: #4369a2;
     --heading-secondary: #9e4240;
@@ -4430,6 +4431,13 @@ body.enable-monochrome :is(a, .cm-link, .external-link, .internal-link) {
 
 body.enable-monochrome .callout-title {
     color: var(--text-normal) !important;
+}
+
+/* The note title is text too: no accent, and no Aurora gradient. */
+body.enable-monochrome.enable-monochrome .inline-title {
+    background-image: none;
+    color: var(--text-normal);
+    -webkit-text-fill-color: currentColor;
 }
 
 body.theme-light.enable-monochrome {
@@ -5528,8 +5536,10 @@ body:not(.is-mobile) :is(.markdown-preview-view, .markdown-reading-view) :is(h1,
 
 /* Lightness limits for heading text. Academia keeps a mid-dark page in both modes. */
 /* Tight enough for text on the headings' own 20% tint. The looks have no tint. */
-body.theme-light { --tf-h-max: .445; }
+body.theme-light { --tf-h-max: .436; }
 body.theme-dark { --tf-h-min: .84; }
+body.theme-dark:is(.moss-theme, .olive-theme) { --tf-h-min: .905; }
+body.theme-dark.tokyo-theme { --tf-h-min: .87; }
 body.theme-light:is(.tf-look-editorial, .tf-look-index) { --tf-h-max: .47; }
 body.theme-dark:is(.tf-look-editorial, .tf-look-index) { --tf-h-min: .74; }
 /* Low contrast puts text on the deeper panel tone, which needs more room. */
@@ -5539,7 +5549,7 @@ body.theme-dark.low-contrast { --tf-h-min: .89; }
 body.theme-light.low-contrast:is(.tf-look-editorial, .tf-look-index) { --tf-h-max: .44; }
 body.theme-dark.low-contrast:is(.tf-look-editorial, .tf-look-index) { --tf-h-min: .79; }
 body.academia-theme.academia-theme:not(.theme-light.enable-monochrome) {
-    --tf-h-min: .95;
+    --tf-h-min: .965;
     --tf-h-max: 1;
 }
 body.academia-theme.academia-theme:is(.tf-look-editorial, .tf-look-index):not(.theme-light.enable-monochrome) { --tf-h-min: .84; }
@@ -5549,16 +5559,27 @@ body.academia-theme.academia-theme.theme-light { --tf-pass-h-max: .47; }
 /* Academia light: Pass headings are pale cards on a dark page, so page links are too light there. */
 body.academia-theme.academia-theme.theme-light.heading-style-pass:where(:not(.tf-look-editorial, .tf-look-index)) :is(.markdown-rendered :is(h1, h2, h3, h4, h5, h6) a, .markdown-source-view.mod-cm6 .cm-line.HyperMD-header :is(.cm-link, .cm-url, .cm-hmd-internal-link, .is-unresolved, .cm-underline)):where(:not(body.tf-lf-chapters h2 a, body.tf-lf-chapters .HyperMD-header-2 *)) {
     color: inherit !important;
+    text-decoration: underline !important;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent) !important;
+    text-underline-offset: .18em;
 }
 
 /* The same limits for links, bold, italics and folder names. */
 body.theme-light { --tf-ink-max: .5; }
 body.theme-dark { --tf-ink-min: .73; }
+body.theme-dark:is(.moss-theme, .olive-theme) { --tf-ink-min: .78; }
+body.theme-dark:is(.autumn-theme, .melange-theme) { --tf-ink-min: .755; }
+body.theme-light:is(.use-custom-accent, .tokyo-theme, .calm-focus-theme, .aizome-theme, .melange-theme, .moss-theme, .olive-theme, .winter-theme) { --tf-ink-max: .48; }
 body.theme-light.low-contrast { --tf-ink-max: .455; }
 body.theme-dark.low-contrast { --tf-ink-min: .77; }
 body.academia-theme.academia-theme:not(.theme-light.enable-monochrome) {
-    --tf-ink-min: .86;
+    --tf-ink-min: .905;
     --tf-ink-max: 1;
+}
+
+/* Tags sit on their own accent tint, so they get a little more room. */
+body {
+    --tag-color: oklch(from var(--text-accent) clamp(calc(var(--tf-ink-min, 0) + .04), l, calc(var(--tf-ink-max, 1) - .05)) c h);
 }
 
 /* Bold, italic and struck text keep the heading's color in the editor. */
@@ -5901,7 +5922,7 @@ body.heading-align-center :is(.markdown-preview-view, .markdown-reading-view) di
 
 /* Inline Title */
 .inline-title {
-    color: var(--primary-color);
+    color: oklch(from var(--primary-color) clamp(var(--tf-ink-min, 0), l, var(--tf-ink-max, 1)) c h);
     font-weight: var(--weight-semibold);
 }
 
@@ -6709,6 +6730,8 @@ body.inline-code-accent:where(:not(.tf-look-editorial, .tf-look-index)) .cm-call
         color-mix(in srgb, var(--callout-color) 10%, transparent),
         color-mix(in srgb, var(--callout-color) 15%, transparent)) !important;
     box-shadow: 0 1px 3px color-mix(in srgb, var(--callout-color) 10%, transparent);
+    /* Its tint is the callout's color, so its text is the callout's ink. */
+    color: inherit;
 }
 
 body.inline-code-accent:where(:not(.tf-look-editorial, .tf-look-index)).theme-dark .callout :not(pre) > code,
@@ -7512,27 +7535,27 @@ body:not(.is-mobile).callout-style-card:where(:not(.tf-look-editorial, .tf-look-
 }
 
 :is(.markdown-preview-view blockquote strong:not(:is(h1, h2, h3, h4, h5, h6) *), .markdown-rendered blockquote strong:not(:is(h1, h2, h3, h4, h5, h6) *), .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote .cm-strong) {
-    color: var(--emphasis-color);
+    color: oklch(from var(--emphasis-color) clamp(var(--tf-ink-min, 0), l, var(--tf-ink-max, 1)) c h);
     font-weight: var(--weight-bold);
     text-shadow: none;
     transition: color var(--transition-ui);
 }
 
 :is(.markdown-preview-view blockquote em:not(:is(h1, h2, h3, h4, h5, h6) *), .markdown-rendered blockquote em:not(:is(h1, h2, h3, h4, h5, h6) *), .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote .cm-em) {
-    color: var(--emphasis-color);
+    color: oklch(from var(--emphasis-color) clamp(var(--tf-ink-min, 0), l, var(--tf-ink-max, 1)) c h);
     font-style: italic;
     text-shadow: none;
     transition: color var(--transition-ui);
 }
 
 .theme-dark :is(.markdown-preview-view blockquote strong:not(:is(h1, h2, h3, h4, h5, h6) *), .markdown-rendered blockquote strong:not(:is(h1, h2, h3, h4, h5, h6) *), .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote .cm-strong) {
-    color: var(--emphasis-color-light);
+    color: oklch(from var(--emphasis-color-light) clamp(var(--tf-ink-min, 0), l, var(--tf-ink-max, 1)) c h);
     font-weight: var(--weight-bold);
     filter: brightness(1.05);
 }
 
 .theme-dark :is(.markdown-preview-view blockquote em:not(:is(h1, h2, h3, h4, h5, h6) *), .markdown-rendered blockquote em:not(:is(h1, h2, h3, h4, h5, h6) *), .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote .cm-em) {
-    color: var(--emphasis-color-light);
+    color: oklch(from var(--emphasis-color-light) clamp(var(--tf-ink-min, 0), l, var(--tf-ink-max, 1)) c h);
     font-style: italic;
     text-shadow: 0 1px 2px rgba(0, 0, 0, .3);
     filter: brightness(1.05);
@@ -7747,6 +7770,9 @@ body:not(.is-mobile).callout-style-card:where(:not(.tf-look-editorial, .tf-look-
 /* Language label on a code block in the editor */
 .markdown-source-view.mod-cm6 .code-block-flair {
     color: color-mix(in oklab, var(--text-normal) 60%, var(--text-muted));
+}
+body.theme-light.paper-theme:not(.enable-monochrome) .markdown-source-view.mod-cm6 .code-block-flair {
+    color: rgb(var(--text-normal-rgb));
 }
 
 /* Code Block Copy Button */
@@ -9204,6 +9230,15 @@ body.academia-theme.academia-theme.theme-light:not(.enable-monochrome) .metadata
 /* Academia and Tokyo: tag pills sit on a strong tint, so their text needs the full ink. */
 body.academia-theme.academia-theme:not(.enable-monochrome) .metadata-container .multi-select-pill :is(.multi-select-pill-content, .multi-select-pill-content span) {
     color: #fffaf2;
+}
+body.paper-theme.paper-theme.theme-light:not(.enable-monochrome) .metadata-container .multi-select-pill :is(.multi-select-pill-content, .multi-select-pill-content span) {
+    color: rgb(var(--text-normal-rgb));
+}
+body.tokyo-theme.theme-dark.tf-liquid-properties:where(:not(.tf-look-editorial, .tf-look-index)) .metadata-container.metadata-container .metadata-properties-title {
+    color: #c0caf5;
+}
+body:is(.moss-theme, .olive-theme).theme-dark .metadata-container.metadata-container .multi-select-pill :is(.multi-select-pill-content, .multi-select-pill-content span) {
+    color: #efe6d0;
 }
 body.tokyo-theme.tokyo-theme.theme-dark .metadata-container .multi-select-pill :is(.multi-select-pill-content, .multi-select-pill-content span) {
     color: #c0caf5;
@@ -11455,8 +11490,8 @@ body.inline-code-accent:where(:not(.tf-look-editorial, .tf-look-index)).theme-da
 body.inline-code-accent:where(:not(.tf-look-editorial, .tf-look-index)).theme-dark .cm-inline-code:not(.cm-formatting) {
     background: linear-gradient(
         135deg,
-        rgba(var(--primary-color-rgb), 0.15),
-        rgba(var(--primary-color-rgb), 0.2)
+        rgba(var(--primary-color-rgb), 0.12),
+        rgba(var(--primary-color-rgb), 0.16)
     ) !important;
     box-shadow: 0 1px 3px rgba(var(--primary-color-rgb), 0.15);
 }
@@ -12174,6 +12209,12 @@ body.focus-grid.theme-dark .cm-editor {
 
 /* When Use Custom Accent is toggled on, remap accent variables to --custom-accent
    (injected by Style Settings from the variable-color entry above). */
+/* Style Settings sets --custom-accent only after a color is picked, so the
+   toggle alone left every accent below empty. Same value as the setting's default. */
+body {
+    --custom-accent: #5e7d6e;
+}
+
 body.use-custom-accent {
     --interactive-accent: var(--custom-accent) !important;
     --interactive-accent-hover: var(--custom-accent) !important;
@@ -13396,11 +13437,15 @@ body.focus-mode.tf-embed-band:where(:not(.tf-look-editorial, .tf-look-index)) :i
 
 /* Inline title wears a gradient of the season's heading colors */
 body.tf-aurora-title .inline-title {
+    /* Same lightness limits as other accent text. */
+    --tf-aurora-a: oklch(from var(--primary-color) clamp(var(--tf-ink-min, 0), l, var(--tf-ink-max, 1)) c h);
+    --tf-aurora-b: oklch(from var(--heading-secondary) clamp(var(--tf-ink-min, 0), l, var(--tf-ink-max, 1)) c h);
+    --tf-aurora-c: oklch(from var(--heading-tertiary, var(--primary-color)) clamp(var(--tf-ink-min, 0), l, var(--tf-ink-max, 1)) c h);
     background-image: linear-gradient(100deg,
-            var(--primary-color) 0%,
-            var(--heading-secondary) 35%,
-            var(--heading-tertiary, var(--primary-color)) 65%,
-            var(--primary-color) 100%);
+            var(--tf-aurora-a) 0%,
+            var(--tf-aurora-b) 35%,
+            var(--tf-aurora-c) 65%,
+            var(--tf-aurora-a) 100%);
     background-size: 200% 100%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -13981,10 +14026,75 @@ body .markdown-source-view.mod-cm6 .cm-line span:is(.cm-link, .cm-hmd-internal-l
 
 /* A link inside a highlight or heading takes the highlight or heading
    look (the link rules skip it through :where(:not(...)), specificity
-   unchanged) and keeps only the link colour. A chip inside a chip can't
-   be drawn from one span. */
+   unchanged). In a heading it keeps the link hue, inside the heading's own
+   lightness limits. In a highlight it takes the highlight ink: the link
+   colour was 2 to 3:1 there. A chip inside a chip can't be drawn from one
+   span. */
 body .markdown-source-view.mod-cm6 .cm-line span:is(.cm-highlight, [class*="cm-header-"]):is(.cm-link, .cm-url, .cm-hmd-internal-link, .cm-hmd-external-link):not(.cm-formatting) {
-    color: var(--link-color);
+    color: oklch(from var(--link-color) clamp(var(--tf-h-min, 0), l, var(--tf-h-max, 1)) c h);
+}
+
+body .markdown-source-view.mod-cm6 .cm-line span.cm-highlight:is(.cm-link, .cm-url, .cm-hmd-internal-link, .cm-hmd-external-link):not(.cm-formatting) {
+    color: var(--tf-hl-ink);
+}
+
+body .markdown-source-view.mod-cm6 .cm-line span.cm-highlight:is(.cm-link, .cm-url, .cm-hmd-internal-link, .cm-hmd-external-link):not(.cm-formatting) .cm-underline {
+    text-decoration: underline !important;
+    text-decoration-color: color-mix(in srgb, currentColor 55%, transparent) !important;
+    text-underline-offset: .18em;
+}
+
+/* Links, tags and code on a colored fill take the fill's own ink. The header
+   fill is the accent, and so is the link colour, so a link in a table header
+   was invisible (1.0 to 1.2:1). The underline still marks it as a link.
+   !important and the :not() chain: the link styles' specificity is inflated by
+   their :is() list, and they remove underlines with !important. */
+body :is(.markdown-rendered, .markdown-preview-view, .cm-table-widget) :is(mark, th) :is(a, .internal-link, .external-link):not(.tag):not(.footnote-link):not(.cm-formatting):not(.cm-url) {
+    color: inherit !important;
+    text-decoration: underline !important;
+    text-decoration-color: color-mix(in srgb, currentColor 55%, transparent) !important;
+    text-underline-offset: .18em;
+    /* No pill inside a pill: it lightens the fill under the text. */
+    background: transparent !important;
+    box-shadow: none;
+    padding-inline: 0 !important;
+    margin-inline: 0;
+}
+
+body:not(.tf-pass-tags) :is(.markdown-rendered, .markdown-preview-view, .cm-table-widget) th a.tag {
+    color: inherit;
+}
+
+body.inline-code-accent :is(.markdown-rendered, .markdown-preview-view, .cm-table-widget) :is(h1, h2, h3, h4, h5, h6, th) code,
+body.inline-code-accent .markdown-source-view.mod-cm6 .cm-line.HyperMD-header .cm-inline-code:not(.cm-formatting) {
+    color: inherit;
+}
+
+/* The accent bar marks it as code. A second tint on the header fill cost contrast. */
+body.inline-code-accent:where(:not(.tf-look-editorial, .tf-look-index)):is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view, .cm-table-widget) th code {
+    background: transparent !important;
+}
+
+/* The # and > [!type] marks show only on the line being edited. In --text-faint
+   they were 1.0 to 2.7:1 on the heading and quote tints. They follow the line's
+   own text instead, dimmed. */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header .cm-formatting-header,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-quote .cm-formatting.cm-hmd-callout {
+    color: color-mix(in srgb, currentColor 90%, transparent);
+}
+
+/* Reading view: a link in a heading gets the heading's limits, as in the editor. */
+body:not(.enable-monochrome) .markdown-preview-view :is(h1, h2, h3, h4, h5, h6) :is(a, .internal-link, .external-link):not(.tag):not(.footnote-link):not(.cm-formatting):not(.cm-url):where(:not(.callout *, body.tf-lf-chapters h2 *)) {
+    color: oklch(from var(--link-color) clamp(var(--tf-h-min, 0), l, var(--tf-h-max, 1)) c h) !important;
+    background: transparent !important;
+    box-shadow: none;
+    padding-inline: 0 !important;
+    margin-inline: 0;
+}
+
+/* A link in Properties sits outside the note body, so it missed the limits. */
+.metadata-container .metadata-link-inner:is(.internal-link, .external-link) {
+    color: oklch(from var(--link-color) clamp(var(--tf-ink-min, 0), l, var(--tf-ink-max, 1)) c h);
 }
 
 /* Bold inside a heading. Headings are already semibold (600, H3 700), so
@@ -14248,7 +14358,7 @@ body.tf-liquid-properties:where(:not(.tf-look-editorial, .tf-look-index)) .metad
         0 6px 18px rgba(0, 0, 0, .1);
 }
 
-body.theme-dark.tf-liquid-properties:where(:not(.tf-look-editorial, .tf-look-index)) .metadata-container {
+body:is(.theme-dark, .academia-theme).tf-liquid-properties:where(:not(.tf-look-editorial, .tf-look-index)) .metadata-container {
     background:
         radial-gradient(ellipse at top left,
             rgba(var(--primary-color-rgb), .14) 0%,
@@ -14260,6 +14370,11 @@ body.theme-dark.tf-liquid-properties:where(:not(.tf-look-editorial, .tf-look-ind
         inset 0 1px 0 rgba(255, 255, 255, .16),
         inset 0 0 0 1px rgba(255, 255, 255, .07),
         0 8px 22px rgba(0, 0, 0, .28);
+}
+
+/* The title sits in the lit corner, so it skips the body text tint. */
+body:is(.theme-dark, .academia-theme).tf-liquid-properties:where(:not(.tf-look-editorial, .tf-look-index)) .metadata-container .metadata-properties-title {
+    color: rgb(var(--text-normal-rgb));
 }
 
 body.tf-liquid-properties:where(:not(.tf-look-editorial, .tf-look-index)):not(.is-mobile) .metadata-container {
@@ -14297,7 +14412,7 @@ body.tf-liquid-tables:where(:not(.tf-look-editorial, .tf-look-index)):where(:not
         0 6px 18px rgba(0, 0, 0, .1);
 }
 
-body.theme-dark.tf-liquid-tables:where(:not(.tf-look-editorial, .tf-look-index)):where(:not(.clean-theme)) :is(.markdown-rendered, .markdown-preview-view) table {
+body:is(.theme-dark, .academia-theme).tf-liquid-tables:where(:not(.tf-look-editorial, .tf-look-index)):where(:not(.clean-theme)) :is(.markdown-rendered, .markdown-preview-view) table {
     background:
         radial-gradient(ellipse at top left,
             rgba(var(--primary-color-rgb), .12) 0%,
@@ -14357,6 +14472,23 @@ body.tf-liquid-tables:where(:not(.tf-look-editorial, .tf-look-index)):where(:not
         inset 0 1px 0 rgba(255, 255, 255, .35),
         inset 0 0 0 1px rgba(255, 255, 255, .1),
         0 6px 18px rgba(0, 0, 0, .1);
+}
+
+/* The rule above outranks the dark table rule, so the editor drew the light
+   sheen on dark pages. Same values as reading mode. Academia light keeps a
+   mid-dark page and takes them too. */
+body:is(.theme-dark, .academia-theme).tf-liquid-tables:where(:not(.tf-look-editorial, .tf-look-index)):where(:not(.clean-theme)) .markdown-source-view.mod-cm6 .cm-table-widget table {
+    background:
+        radial-gradient(ellipse at top left,
+            rgba(var(--primary-color-rgb), .12) 0%,
+            transparent 55%),
+        linear-gradient(160deg,
+            rgba(255, 255, 255, .05) 0%,
+            rgba(var(--background-secondary-rgb), .3) 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .14),
+        inset 0 0 0 1px rgba(255, 255, 255, .06),
+        0 8px 22px rgba(0, 0, 0, .26);
 }
 
 body.tf-liquid-tables:where(:not(.tf-look-editorial, .tf-look-index)):where(:not(.clean-theme)):is(.theme-light, .theme-dark) .markdown-source-view.mod-cm6 .cm-table-widget table th {
@@ -15065,8 +15197,9 @@ body.tf-season-mermaid .mermaid .grid .tick line {
     color: var(--link-color-hover);
 }
 
-.footnote-backref {
-    color: var(--text-muted);
+.footnote-backref,
+.markdown-source-view.mod-cm6 .cm-line .cm-hmd-footnote.cm-link .cm-underline.cm-underline {
+    color: color-mix(in srgb, var(--text-muted) 70%, var(--text-normal));
     margin-inline-start: var(--s1);
 }
 
@@ -15618,6 +15751,15 @@ body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view) a.t
 body.clean-theme.clean-theme .cm-line :is(.cm-hashtag-begin, .cm-hashtag-end) {
     background: var(--clean-ghost-hover);
     color: var(--text-muted);
+}
+/* Moss dark: a tag's tint on a callout's tint came to 4.3:1. */
+body.theme-dark:is(.moss-theme, .olive-theme) .callout a.tag {
+    background: color-mix(in srgb, var(--callout-color) 6%, transparent) !important; /* the callout link tint is !important */
+}
+/* On a callout's tint the muted grey is too faint. */
+body.clean-theme.clean-theme .callout a.tag,
+body.clean-theme.clean-theme .cm-callout .cm-line :is(.cm-hashtag-begin, .cm-hashtag-end) {
+    color: inherit;
 }
 body.clean-theme.clean-theme :is(.markdown-rendered, .markdown-preview-view) a.tag {
     border-radius: var(--tag-radius);
