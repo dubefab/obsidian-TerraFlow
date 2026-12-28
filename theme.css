@@ -7309,6 +7309,30 @@ body:not(.is-mobile).callout-style-card:where(:not(.tf-look-editorial, .tf-look-
     --tf-hl-ink-set: var(--text-normal);
 }
 
+/* Highlights inside a heading take the heading's own color, even when a color
+   was picked: a second hue on a tinted heading clashes. Question cards use the
+   card color, chapter bands the accent. The body classes outrank the six color
+   rules above. */
+body:is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view) :is(h1, h2, h3, h4, h5, h6) mark,
+body:is(.theme-light, .theme-dark) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header span.cm-highlight {
+    --tf-h-mark: var(--tf-q-c, var(--h-color, currentColor));
+    --tf-hl-set: color-mix(in oklch, var(--tf-h-mark) 26%, transparent);
+    --tf-hl-solid-set: var(--tf-h-mark);
+    --tf-hl-ink-set: currentColor;
+}
+
+body.tf-lf-chapters:where(:not(.tf-look-editorial, .tf-look-index)):is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view) h2:not(.tf-q) mark,
+body.tf-lf-chapters:where(:not(.tf-look-editorial, .tf-look-index)):is(.theme-light, .theme-dark) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2:not(.tf-q) span.cm-highlight {
+    --tf-h-mark: var(--interactive-accent);
+}
+
+/* Headings in a callout are callout ink, so their highlights use the callout color. */
+body:is(.theme-light, .theme-dark) .callout .callout-content :is(h1, h2, h3, h4, h5, h6):not(.tf-q) mark {
+    --tf-hl-set: initial;
+    --tf-hl-solid-set: initial;
+    --tf-hl-ink-set: initial;
+}
+
 /* Light Theme */
 .theme-light {
 
