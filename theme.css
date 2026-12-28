@@ -16114,6 +16114,10 @@ body.tf-lf-questions .tf-q-green { --tf-q-c: oklch(.68 .17 150); --tf-q-pill: ok
 body.tf-lf-questions .tf-q-blue { --tf-q-c: oklch(.62 .17 250); --tf-q-pill: oklch(.52 .18 255); --tf-q-ink: #fff; }
 body.tf-lf-questions .tf-q-purple { --tf-q-c: oklch(.60 .19 300); --tf-q-pill: oklch(.50 .20 300); --tf-q-ink: #fff; }
 body.tf-lf-questions .tf-q-white { --tf-q-c: oklch(.72 .01 260); --tf-q-pill: oklch(.50 .01 260); --tf-q-ink: #fff; }
+/* Size by priority: red and purple are full size, yellow is a step down, and
+   white takes about half the height. */
+body.tf-lf-questions .tf-q-yellow { --tf-q-size: 1em; --tf-q-py: .42em; --tf-q-mt: 1.15em; --tf-q-mb: .4em; }
+body.tf-lf-questions .tf-q-white { --tf-q-size: .85em; --tf-q-py: .16em; --tf-q-mt: .6em; --tf-q-mb: .25em; --tf-q-bar: .3em; }
 
 /* Cards and bands paint the whole line, so the heading chip is not drawn.
    Tripled classes beat the heading styles; keep them. */
@@ -16126,9 +16130,9 @@ body.clean-theme .HyperMD-header::before {
 body.tf-lf-questions.tf-lf-questions .tf-q.tf-q.tf-q,
 body.tf-lf-questions.tf-lf-questions .markdown-source-view.mod-cm6 .cm-line.tf-q.tf-q.tf-q {
     position: relative;
-    margin-block: 1.4em .5em;
+    margin-block: var(--tf-q-mt, 1.4em) var(--tf-q-mb, .5em);
     --tf-h-px: 1.25em;
-    padding: .55em .9em .55em var(--tf-h-px);
+    padding: var(--tf-q-py, .55em) .9em var(--tf-q-py, .55em) var(--tf-h-px);
     background: color-mix(in srgb, var(--tf-q-c, var(--text-faint)) 10%, var(--background-primary));
     border: 1px solid color-mix(in srgb, var(--tf-q-c, var(--text-faint)) 30%, transparent);
     border-radius: var(--r4);
@@ -16136,13 +16140,13 @@ body.tf-lf-questions.tf-lf-questions .markdown-source-view.mod-cm6 .cm-line.tf-q
     backdrop-filter: none;
     display: block;
     inline-size: auto;
-    font-size: 1.12em;
+    font-size: var(--tf-q-size, 1.12em);
     line-height: 1.4;
 }
 /* Obsidian zeroes padding-top on a heading that follows an empty line after
    another heading (specificity 0,8,0). !important is load-bearing here. */
 body.tf-lf-questions .cm-line.tf-q {
-    padding-block-start: .55em !important;
+    padding-block-start: var(--tf-q-py, .55em) !important;
 }
 body.tf-lf-chapters:where(:not(.tf-look-editorial, .tf-look-index)) .cm-line.HyperMD-header-2 {
     padding-block-start: .45em !important;
@@ -16151,7 +16155,7 @@ body.tf-lf-chapters:where(:not(.tf-look-editorial, .tf-look-index)) .cm-line.Hyp
 body.tf-lf-questions .tf-q::after {
     content: "";
     position: absolute;
-    inset-block: .5em;
+    inset-block: var(--tf-q-bar, .5em);
     inset-inline-start: .45em;
     inline-size: 4px;
     border-radius: 2px;
@@ -16234,6 +16238,12 @@ body:is(.tf-lf-chapters, .tf-lf-questions) .cm-line.cm-active .tf-tp {
 body:is(.tf-lf-chapters, .tf-lf-questions) .cm-line .tf-time {
     align-self: center;
     vertical-align: baseline;
+}
+
+/* A small card would shrink its time chip past reading size. */
+body.tf-lf-questions .tf-q-white .tf-time {
+    font-size: .72em;
+    padding-block: .1em;
 }
 
 /* Question text takes the card's hue. Lightness is fixed per mode (dark text
