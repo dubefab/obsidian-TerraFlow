@@ -678,7 +678,7 @@ settings:
     -
         id: layout-style
         title: Layout
-        description: Choose the overall layout structure of the application
+        description: Choose the overall layout structure of the application. Sheet joins the open tab to the note on one tinted surface. Halo sets the note in a soft panel under an address bar, all in one season color. Phone and iPad show Default instead of these two
         type: class-select
         allowEmpty: false
         default: layout-default
@@ -689,6 +689,12 @@ settings:
             -
                 label: Card
                 value: layout-card
+            -
+                label: Sheet
+                value: layout-sheet
+            -
+                label: Halo
+                value: layout-halo
     -
         id: tf-flat-sidebars
         title: Flat side panels
@@ -5165,13 +5171,13 @@ body.tf-hover-lift .vertical-tab-nav-item:hover {
     transform: translateY(-2px);
 }
 
-/* Settings sidebar, active item: soft tint plus accent bar by default.
+/* Settings sidebar, active item: marked by its soft tint alone, no side bar.
    The solid season fill is the opt-in Solid settings highlight toggle. */
 body:not(.tf-liquid-chrome) .vertical-tab-nav-item.is-active {
     background: var(--tf-tone-selected) !important;
     color: var(--text-normal) !important;
     font-weight: var(--weight-semibold);
-    box-shadow: inset 3px 0 0 var(--primary-color);
+    box-shadow: none;
 }
 
 body:not(.tf-liquid-chrome) .vertical-tab-nav-item.is-active :is(svg) {
@@ -9745,14 +9751,27 @@ body.tf-lf-outline-focus .workspace-leaf-content[data-type="outline"] .tree-item
     opacity: 1;
 }
 body.tf-lf-outline-focus .workspace-leaf-content[data-type="outline"] .tree-item-self.is-active {
+    /* The fill alone marks the row, so it is stronger than the resting tint.
+       Sheet and Halo read --tf-outline-fill. */
+    --tf-tone-active-a: .22;
+    --tf-outline-fill: color-mix(in oklab, var(--text-normal) 15%, transparent);
     opacity: 1;
     font-weight: var(--font-semibold, 600);
-    box-shadow: inset 3px 0 0 currentColor;
 }
 /* Light heading colors sit near 4.5:1 on the bare sidebar, so the tint behind
    the active row drops them below it. Pull the label toward the text color. */
 .theme-light .workspace-leaf-content[data-type="outline"] .tree-item-self.is-active .tree-item-inner {
     color: color-mix(in oklab, oklch(from currentColor clamp(var(--tf-ink-min, 0), l, var(--tf-ink-max, 1)) c h) 50%, var(--text-normal));
+}
+/* The stronger fill needs more ink on it: dark text gets darker, light text
+   lighter. Read from the text color, because Academia is dark in light mode too.
+   The label keeps some of its hue. */
+body.tf-lf-outline-focus .workspace-leaf-content[data-type="outline"] .tree-item-self.is-active .tree-item-inner {
+    --tf-outline-ink: oklch(from var(--text-normal) calc(l + clamp(-.13, (l - .6) * 1000, .13)) c h);
+    color: color-mix(in oklab, oklch(from currentColor clamp(var(--tf-ink-min, 0), l, var(--tf-ink-max, 1)) c h) 30%, var(--tf-outline-ink));
+}
+body.tf-lf-outline-focus .workspace-leaf-content[data-type="outline"] .tree-item-self.is-active .tf-o-num {
+    color: inherit;
 }
 
 body.tf-lf-outline-compact .workspace-leaf-content[data-type="outline"] {
@@ -9789,12 +9808,11 @@ body.tf-lf-outline-tags .tf-o-white { --tf-o-c: oklch(.72 .01 260); }
 body.tf-lf-outline-tags .workspace-leaf-content[data-type="outline"] .tree-item-self.tf-o-q.tf-o-q.tf-o-q.tf-o-q.tf-o-q.tf-o-q.tf-o-q {
     color: var(--text-normal);
 }
-/* Active question with the focus option: text, wash and left curve all take the
+/* Active question with the focus option: text and fill both take the
    question color. Repeated .tf-o-q outranks the per-depth rules above. */
 body.tf-lf-outline-focus.tf-lf-outline-tags .workspace-leaf-content[data-type="outline"] .tree-item-self.tf-o-q.tf-o-q.tf-o-q.tf-o-q.tf-o-q.tf-o-q.tf-o-q.is-active {
     color: var(--tf-o-c, var(--text-normal));
-    background-color: color-mix(in srgb, var(--tf-o-c, var(--text-normal)) 12%, transparent);
-    box-shadow: inset 3px 0 0 var(--tf-o-c, currentColor);
+    background-color: color-mix(in srgb, var(--tf-o-c, var(--text-normal)) 22%, transparent);
 }
 /* The rail sits on the text block, not the row. Each depth indents the row
    with its own padding, so a rail on the row would drift away from the text. */
@@ -17349,4 +17367,583 @@ body.tf-tear-line.tf-tear-line.tf-tear-line:where(:not(.tf-look-editorial, .tf-l
 
 body.tf-tear-line.tf-tear-line.tf-tear-line:where(:not(.tf-look-editorial, .tf-look-index)) .markdown-source-view.mod-cm6.is-live-preview .cm-content > .hr.cm-line > hr {
     margin-block: 0;
+}
+
+/* ============================== */
+/*  LAYOUTS: SHEET AND HALO       */
+/* ============================== */
+
+/* Desktop only: every rule is gated, so phone and iPad fall back to Default.
+   The repeated class outranks the tab rules of Depth & shadows, Soft pill tabs,
+   Glass controls, Low contrast and the Editorial and Index looks. !important is
+   there only where those rules use it. */
+
+/* --- Shared by both --- */
+body:is(.layout-sheet, .layout-halo):not(.is-mobile) {
+    --tf-lay-page: var(--background-primary);
+    --tf-lay-surface: var(--background-primary);
+    /* Quiet text needs more ink here than on the panels of the other layouts */
+    --tf-lay-muted: color-mix(in oklab, var(--text-normal) 45%, var(--text-muted));
+    --tf-lay-radius: var(--r3);
+}
+/* Translucent window keeps its see-through material, except in Halo, whose single color needs the fill. */
+body:is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):not(.is-mobile):is(:not(.is-translucent), .is-fullscreen, .layout-halo) .workspace {
+    background-color: var(--tf-lay-surface);
+}
+body:is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):not(.is-mobile) :is(.workspace-split, .workspace-tabs, .workspace-tab-header-container, .sidebar-toggle-button) {
+    background-color: transparent;
+}
+body:is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split),
+body:is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split):hover {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+body:is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):not(.is-mobile) .workspace-ribbon.side-dock-ribbon,
+body:is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):not(.is-mobile) .workspace-ribbon.side-dock-ribbon::before {
+    background: none !important;
+    border: none !important;
+    border-radius: 0;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+/* Obsidian works these out once on body, so each is set again here. */
+body:is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):not(.is-mobile) :is(.workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split), .workspace-ribbon, .workspace-split.mod-root .workspace-tab-header-container) {
+    --text-muted: var(--tf-lay-muted);
+    --nav-item-color: var(--tf-lay-muted);
+    --icon-color: var(--tf-lay-muted);
+    --tab-text-color: var(--tf-lay-muted);
+    --tab-text-color-focused: var(--tf-lay-muted);
+}
+/* Harbor's light mode has a navy left sidebar with light text, so it keeps its fill. */
+body:is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):not(.is-mobile).theme-light.harbor-theme:not(.enable-monochrome, .focus-mode) :is(.workspace-split:is(.mod-left-split, .mod-primary-split), .workspace-ribbon:is(.mod-left, .mod-primary)) {
+    --tf-lay-muted: #b4cbda;
+    background: var(--background-secondary) !important;
+}
+
+/* Note area */
+body:is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):not(.is-mobile) .workspace-split.mod-root .workspace-tab-container {
+    background-color: var(--tf-lay-page);
+}
+body:is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):not(.is-mobile) .workspace-split.mod-root .workspace-tabs .workspace-leaf {
+    padding: 0;
+    background-color: var(--tf-lay-page);
+}
+body:is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):not(.is-mobile) .workspace-split.mod-root .view-header,
+body:is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):not(.is-mobile) .workspace-split.mod-root .view-header:hover {
+    background-color: var(--tf-lay-page);
+    border-block-end-color: transparent;
+    box-shadow: none;
+}
+/* No line beside a sidebar until you hover to resize. */
+body:is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) > .workspace-leaf-resize-handle:not(:hover, .is-active) {
+    border-color: transparent;
+}
+/* Stacked tabs keep Obsidian's own look. The lift scaled the open one past the
+   pane, which cut off its close button. */
+body:is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):not(.is-mobile) .workspace-split.mod-root .workspace-tabs.mod-stacked .workspace-tab-header {
+    transform: none !important;
+}
+
+/* File tabs */
+body:is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):not(.is-mobile) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner {
+    gap: 2px;
+    align-items: stretch;
+    margin-block-end: 0;
+    background: none !important;
+    box-shadow: none !important;
+}
+body:is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):not(.is-mobile) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header {
+    margin-inline: 0;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+    backdrop-filter: none;
+}
+body:is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):not(.is-mobile) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
+    background-color: var(--tf-tone-hover);
+}
+
+/* Sidebar tabs: flat icons, a soft tint on the open one */
+body:is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header-container-inner {
+    background: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none;
+}
+body:is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header {
+    background: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+    backdrop-filter: none;
+}
+body:is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header.is-active .workspace-tab-header-inner {
+    background-color: rgba(var(--primary-color-rgb), 0.16);
+}
+body:is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):is(.layout-sheet, .layout-halo):not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-sidedock-vault-profile:not(:hover) {
+    background-color: transparent;
+    box-shadow: none !important;
+}
+
+/* --- Sheet --- */
+/* Sidebars, ribbon and tab row share one tinted surface. The note is a single
+   sheet on it, flush with the window at the bottom. The open tab joins the sheet
+   with Obsidian's own tab curves, which the theme hides in the other layouts. */
+body.layout-sheet.layout-sheet:not(.is-mobile) {
+    --tf-sheet-tint: 5%;
+    --tf-lay-surface: color-mix(in oklab, var(--primary-color) var(--tf-sheet-tint), var(--background-secondary-alt));
+    --tab-curve: 10px;
+}
+/* Harbor's accent is red, which turns its navy surface pink or gray. */
+body.layout-sheet.layout-sheet.harbor-theme:not(.is-mobile) {
+    --tf-sheet-tint: 0%;
+}
+body.layout-sheet.layout-sheet.layout-sheet.layout-sheet.layout-sheet:not(.is-mobile) .workspace-split.mod-root .workspace-tab-container {
+    border-radius: var(--tf-lay-radius) var(--tf-lay-radius) 0 0;
+}
+/* Side-by-side notes: a strip of the surface shows between the sheets. */
+body.layout-sheet.layout-sheet.layout-sheet.layout-sheet.layout-sheet:not(.is-mobile) .workspace-split.mod-root .workspace-leaf-resize-handle:not(:hover, .is-active) {
+    border-color: var(--tf-lay-surface);
+    border-inline-end-width: 3px;
+}
+body.layout-sheet.layout-sheet.layout-sheet.layout-sheet.layout-sheet:not(.is-mobile) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner {
+    /* clears the sheet's rounded corner, so the first tab's curve lands on a straight edge */
+    padding-inline: calc(var(--tf-lay-radius) + var(--tab-curve));
+}
+body.layout-sheet.layout-sheet.layout-sheet.layout-sheet.layout-sheet:not(.is-mobile) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header {
+    border-radius: var(--tab-curve) var(--tab-curve) 0 0 !important;
+}
+body.layout-sheet.layout-sheet.layout-sheet.layout-sheet.layout-sheet:not(.is-mobile) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header.is-active {
+    background: var(--tf-lay-page) !important;
+}
+body.layout-sheet.layout-sheet.layout-sheet.layout-sheet.layout-sheet:not(.is-mobile) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header.is-active::before,
+body.layout-sheet.layout-sheet.layout-sheet.layout-sheet.layout-sheet:not(.is-mobile) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header.is-active::after {
+    display: block !important;
+    content: "" !important;
+    box-shadow: 0 0 0 calc(var(--tab-curve) * 4) var(--tf-lay-page);
+    transition: none;
+}
+
+/* A heading tint on the surface took the open outline row below 4.5:1, so the
+   row leans toward the page instead. */
+body.layout-sheet.layout-sheet.layout-sheet.layout-sheet.layout-sheet:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-leaf-content[data-type="outline"] .tree-item-self.is-active {
+    background-color: var(--tf-outline-fill, color-mix(in oklab, var(--background-primary) 65%, transparent));
+}
+
+/* --- Halo --- */
+/* One season color for the whole window. Tabs sit in a quiet pill, the note's
+   path in an address bar under them, and the note in a soft panel with a faint
+   season glow. After Ultra Lobster by ble-ss (MIT): structure only, no code. */
+body.layout-halo.layout-halo:not(.is-mobile) {
+    --tf-halo-tint: 5%;
+    --tf-lay-surface: color-mix(in oklab, var(--primary-color) var(--tf-halo-tint), var(--background-secondary-alt));
+    --tf-halo-tray: color-mix(in oklab, var(--text-normal) 6%, var(--tf-lay-surface));
+    --tf-halo-edge: color-mix(in oklab, var(--text-normal) 9%, transparent);
+    --tf-halo-glow: rgba(var(--primary-color-rgb), .13);
+    --tf-halo-gap: 10px;
+    --tf-halo-round: 18px;
+}
+body.layout-halo.layout-halo.theme-dark:not(.is-mobile) {
+    --tf-lay-surface: color-mix(in oklab, var(--primary-color) 3%, oklch(from var(--background-primary) calc(l * .62) c h));
+    --tf-halo-glow: rgba(var(--primary-color-rgb), .1);
+}
+/* Observatory's page is nearly black, so its surface is lighter than the note. */
+body.layout-halo.layout-halo.theme-dark.observatory-theme:not(.is-mobile) {
+    --tf-lay-surface: oklch(from var(--background-primary) calc(l + .09) c h);
+}
+body.layout-halo.layout-halo.harbor-theme:not(.is-mobile) {
+    --tf-halo-tint: 0%;
+}
+
+/* The pills are darker than the surface, so their text needs more ink. */
+body.layout-halo.layout-halo.layout-halo.layout-halo.layout-halo:not(.is-mobile) .workspace-split.mod-root {
+    --tf-lay-muted: color-mix(in oklab, var(--text-normal) 85%, var(--text-muted));
+}
+body.layout-halo.layout-halo.layout-halo.layout-halo.layout-halo:not(.is-mobile) .workspace-split.mod-root .workspace-tab-header-container {
+    --tab-text-color: var(--tf-lay-muted);
+    --tab-text-color-focused: var(--tf-lay-muted);
+    --icon-color: var(--tf-lay-muted);
+}
+body.layout-halo.layout-halo.layout-halo.layout-halo.layout-halo:not(.is-mobile) .workspace-split.mod-root .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-title,
+body.layout-halo.layout-halo.layout-halo.layout-halo.layout-halo:not(.is-mobile) .workspace-split.mod-root .workspace-leaf-content > .view-header :is(.view-header-title, .view-header-breadcrumb) {
+    color: var(--tf-lay-muted);
+}
+body.layout-halo.layout-halo.layout-halo.layout-halo.layout-halo:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-leaf-content[data-type="outline"] .tree-item-self.is-active {
+    background-color: var(--tf-outline-fill, color-mix(in oklab, var(--background-primary) 65%, transparent));
+}
+
+/* Note panel */
+body.layout-halo.layout-halo.layout-halo.layout-halo.layout-halo:not(.is-mobile) .workspace-split.mod-root .workspace-tab-container,
+body.layout-halo.layout-halo.layout-halo.layout-halo.layout-halo:not(.is-mobile) .workspace-split.mod-root .workspace-tabs .workspace-leaf,
+body.layout-halo.layout-halo.layout-halo.layout-halo.layout-halo:not(.is-mobile) .workspace-split.mod-root .workspace-leaf-content {
+    background: none;
+    border-radius: 0;
+}
+body.layout-halo.layout-halo.layout-halo.layout-halo.layout-halo:not(.is-mobile) .workspace-split.mod-root .workspace-leaf-content {
+    padding: 0 var(--tf-halo-gap) var(--tf-halo-gap);
+}
+body.layout-halo.layout-halo.layout-halo.layout-halo.layout-halo:not(.is-mobile) .workspace-split.mod-root .workspace-leaf-content > .view-content {
+    /* the page color of body, not the warmer one Warm paper sets on the pane */
+    background-color: var(--tf-lay-page);
+    border-radius: var(--tf-halo-round);
+    box-shadow: 0 0 0 1px var(--tf-halo-edge), 0 2px 18px var(--tf-halo-glow);
+}
+/* Stacked notes slide over each other, so each one needs its own fill. */
+body.layout-halo.layout-halo.layout-halo.layout-halo.layout-halo:not(.is-mobile) .workspace-split.mod-root .workspace-tabs.mod-stacked .workspace-leaf {
+    background-color: var(--tf-lay-surface);
+}
+/* The paper texture moves from the whole pane to the panel. */
+body.layout-halo.layout-halo.layout-halo.layout-halo.layout-halo:not(.is-mobile):is(.tf-paper-fine, .tf-paper-bold, .tf-desk-lamp):not(.focus-mode, .print) .workspace-split.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content {
+    background-image: var(--tf-page-lamp, linear-gradient(transparent, transparent)), var(--tf-page-grain, linear-gradient(transparent, transparent));
+    background-size: 100% 100%, var(--tf-page-grain-size, 100% 100%);
+}
+body.layout-halo.layout-halo.layout-halo.layout-halo.layout-halo:not(.is-mobile) .workspace-split.mod-root .workspace-leaf-resize-handle:not(:hover, .is-active) {
+    border-color: transparent;
+}
+
+/* Address bar. Always shown: it is part of this layout. */
+body.layout-halo.layout-halo.layout-halo.layout-halo.layout-halo:not(.is-mobile) .workspace-split.mod-root .workspace-leaf-content > .view-header {
+    flex: none;
+    height: 32px;
+    margin-block: 2px 8px;
+    padding-inline: 4px;
+    background: var(--tf-halo-tray) !important;
+    border: none;
+    border-radius: 99px;
+    box-shadow: none;
+    opacity: 1;
+}
+body.layout-halo.layout-halo.layout-halo.layout-halo.layout-halo:not(.is-mobile) .workspace-split.mod-root .workspace-leaf-content > .view-header > :is(div, button, .clickable-icon) {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    background: none;
+    box-shadow: none;
+}
+body.layout-halo.layout-halo.layout-halo.layout-halo.layout-halo:not(.is-mobile) .workspace-split.mod-root .workspace-leaf-content > .view-header :is(.view-header-title-container, .view-header-title-container::after) {
+    background: none;
+}
+
+/* Tabs */
+body.layout-halo.layout-halo.layout-halo.layout-halo.layout-halo:not(.is-mobile) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner {
+    gap: 2px;
+    margin: 5px 6px 5px var(--tf-halo-gap);
+    padding: 3px;
+    background: var(--tf-halo-tray) !important;
+    border-radius: 99px;
+}
+body.layout-halo.layout-halo.layout-halo.layout-halo.layout-halo:not(.is-mobile) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header {
+    border-radius: 99px !important;
+}
+body.layout-halo.layout-halo.layout-halo.layout-halo.layout-halo:not(.is-mobile) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header.is-active {
+    background: var(--tf-lay-page) !important;
+    box-shadow: 0 0 0 1px var(--tf-halo-edge), 0 1px 4px var(--tf-halo-glow) !important;
+}
+body.layout-halo.layout-halo.layout-halo.layout-halo.layout-halo:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header-container-inner {
+    margin-block: 5px;
+    padding: 3px;
+    background: var(--tf-halo-tray) !important;
+    border-radius: 99px;
+}
+body.layout-halo.layout-halo.layout-halo.layout-halo.layout-halo:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header {
+    border-radius: 99px !important;
+}
+/* Taller strip, so the tabs are 40px pills. The side panels follow to stay level. */
+body.layout-halo.layout-halo:not(.is-mobile) {
+    --header-height: 56px;
+    --tab-font-size: 14px;
+}
+body.layout-halo.layout-halo.layout-halo.layout-halo.layout-halo:not(.is-mobile) .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header {
+    height: 100%;
+    padding-block: 0;
+}
+/* Harbor's navy sidebar becomes a panel beside the note. */
+body.layout-halo.layout-halo.layout-halo.layout-halo.layout-halo:not(.is-mobile).theme-light.harbor-theme:not(.enable-monochrome, .focus-mode) .workspace-split:is(.mod-left-split, .mod-primary-split):not(.is-sidedock-collapsed) {
+    --tf-halo-tray: rgba(255, 255, 255, .09);
+    margin: 6px 0 var(--tf-halo-gap) var(--tf-halo-gap);
+    border-radius: var(--tf-halo-round);
+    overflow: hidden;
+}
+
+/* ============================== */
+/*  SETTINGS PANEL                */
+/* ============================== */
+
+/* Desktop only. Colors come from four variables, so a layout sets its surfaces
+   and the rows follow. The repeated class outranks the frame rules of Depth &
+   shadows, Glass controls and Clean. */
+
+/* --- Shared: surfaces --- */
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings {
+    --tf-set-rail: var(--background-secondary);
+    --tf-set-page: var(--background-primary);
+    --tf-set-group: color-mix(in oklab, var(--text-normal) 4%, var(--tf-set-page));
+    --tf-set-line: color-mix(in oklab, var(--text-normal) 13%, transparent);
+    --tf-set-muted: color-mix(in oklab, var(--text-normal) 45%, var(--text-muted));
+    --setting-items-background: var(--tf-set-group);
+    --setting-items-divider-color: var(--tf-set-line);
+    --setting-items-radius: var(--r3);
+    --setting-items-padding-x: 16px;
+    --setting-items-padding-y: 12px;
+    padding: 0;
+    background: var(--tf-set-rail);
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings > .modal-content {
+    padding: 0;
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-header {
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings :is(.vertical-tab-content-container, .vertical-tab-content) {
+    background: var(--tf-set-page);
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-content {
+    padding-block-start: 32px;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+/* --- Shared: tab list --- */
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-header-group {
+    padding-block: 8px;
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-header-group-items {
+    gap: 2px;
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-header-group-title {
+    padding: 6px 12px;
+    color: var(--tf-set-muted);
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-nav-item {
+    position: relative;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: var(--r3);
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-nav-item-icon {
+    color: var(--tf-set-muted);
+}
+/* The fill marks the open tab. No bar at its edge. */
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-nav-item.is-active {
+    font-weight: var(--weight-medium);
+    background: var(--tf-tone-selected);
+    box-shadow: none;
+}
+
+/* --- Shared: rows --- */
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .setting-item-description {
+    color: var(--tf-set-muted);
+    opacity: 1;
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .setting-item-name {
+    margin-block-end: 0;
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .setting-item:not(.setting-item-heading) > .setting-item-control {
+    align-self: center;
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings :is(.setting-item-chevron, .setting-item-value, .setting-item-control .clickable-icon) {
+    color: var(--tf-set-muted);
+}
+
+/* The group paints the box. Glass controls also filled each row. */
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .setting-group .setting-item {
+    background: none;
+}
+/* Plugins that don't group their rows: same row height, same lines. */
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-content > .setting-item:not(.setting-item-heading) {
+    margin: 0;
+    padding: 12px 16px;
+    background: none;
+    border-radius: 0;
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-content > .setting-item:not(.setting-item-heading) + .setting-item:not(.setting-item-heading)::before {
+    content: "";
+    position: absolute;
+    inset-inline: 16px;
+    top: 0;
+    border-top: 1px solid var(--tf-set-line);
+}
+
+/* Text and icons that fell short of 4.5:1 and 3:1 in some palettes. The accent
+   keeps its hue and takes ink from the text color. */
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings {
+    --tf-set-accent: color-mix(in oklab, var(--text-normal) 65%, var(--primary-color));
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-content a {
+    color: var(--tf-set-accent);
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .setting-item-description strong {
+    color: var(--text-normal);
+}
+body:not(.is-mobile, .tf-nav-solid, .enable-monochrome) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-nav-item.is-active :is(svg, .vertical-tab-nav-item-icon) {
+    color: var(--tf-set-accent) !important;
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings input::placeholder {
+    color: var(--tf-set-muted);
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings input[type="search"] {
+    background-color: color-mix(in oklab, var(--text-normal) 5%, var(--tf-set-page));
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .setting-item-control button:not(.mod-cta, .mod-warning, .mod-destructive, .clickable-icon) {
+    background-color: color-mix(in oklab, var(--text-normal) 10%, var(--tf-set-page));
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .setting-item-control button:not(.mod-cta, .mod-warning, .mod-destructive, .clickable-icon):hover {
+    background-color: color-mix(in oklab, var(--text-normal) 16%, var(--tf-set-page));
+}
+
+/* --- Shared: Style Settings --- */
+/* The theme name leads, its sections are quieter rows split by a line, and an
+   open section holds its options in one box. */
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .style-settings-heading[data-level] {
+    align-items: center;
+    margin: 0;
+    padding: 9px 16px;
+}
+/* Drawn, not a border: .vertical-tab-content .setting-item turns borders off. */
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .style-settings-heading.is-collapsed:not([data-level="0"])::after {
+    content: "";
+    position: absolute;
+    inset-inline: 16px;
+    bottom: 0;
+    border-bottom: 1px solid var(--tf-set-line);
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .style-settings-heading[data-level="0"] {
+    margin-block-start: 16px;
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .style-settings-heading:not([data-level="0"]) .setting-item-name {
+    font-size: var(--font-ui-small);
+    font-weight: var(--weight-medium);
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .style-settings-heading[data-level="0"] + .style-settings-container {
+    padding: 0 0 16px;
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .style-settings-heading[data-level="2"] + .style-settings-container {
+    margin: 0 0 12px;
+    padding: 4px 0;
+    background: var(--tf-set-group);
+    border-radius: var(--r3);
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .style-settings-container > .style-settings-heading[data-level="3"] + .style-settings-container {
+    margin: 0;
+    padding: 0 0 8px 16px;
+    background: none;
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .style-settings-container .setting-item:not(.setting-item-heading) {
+    margin: 0;
+    padding: 12px 16px;
+    background: none;
+    border-radius: 0;
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .style-settings-container .setting-item:not(.setting-item-heading) ~ .setting-item:not(.setting-item-heading)::before {
+    content: "";
+    position: absolute;
+    inset-inline: 16px;
+    top: 0;
+    border-top: 1px solid var(--tf-set-line);
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .style-settings-heading :is(.style-settings-collapse-indicator, .style-settings-export, .style-settings-import) {
+    color: var(--tf-set-muted);
+    opacity: 1;
+}
+
+/* --- Card: the page is the note's card, on the same gutter --- */
+body.layout-card:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-content-container {
+    margin: 8px;
+    border-radius: var(--card-radius);
+}
+/* Side panels are cards too, unless Flat side panels is on. */
+body.layout-card:not(.is-mobile, .tf-flat-sidebars) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-header {
+    margin: 8px 0 8px 8px;
+    background: var(--card-bg);
+    border-radius: var(--card-radius);
+}
+
+/* --- Sheet: the open tab is cut from the page --- */
+body.layout-sheet:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings {
+    --tf-set-rail: var(--tf-lay-surface);
+    --tf-set-page: var(--tf-lay-page);
+}
+body.layout-sheet:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-content-container {
+    border-start-start-radius: var(--tf-lay-radius);
+    border-end-start-radius: var(--tf-lay-radius);
+}
+body.layout-sheet:not(.is-mobile, .tf-nav-solid, .enable-monochrome) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-header-group-container {
+    padding-inline-end: 0;
+    scrollbar-width: none;
+}
+body.layout-sheet:not(.is-mobile, .tf-nav-solid, .enable-monochrome) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-nav-item {
+    margin-inline-end: 12px;
+}
+body.layout-sheet:not(.is-mobile, .tf-nav-solid, .enable-monochrome) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-nav-item.is-active {
+    margin-inline-end: 0;
+    background: var(--tf-set-page) !important;
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+    transform: none;
+}
+body.layout-sheet:not(.is-mobile, .tf-nav-solid, .enable-monochrome) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-nav-item.is-active::before,
+body.layout-sheet:not(.is-mobile, .tf-nav-solid, .enable-monochrome) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-nav-item.is-active::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 0;
+    width: var(--tab-curve);
+    height: var(--tab-curve);
+    pointer-events: none;
+}
+body.layout-sheet:not(.is-mobile, .tf-nav-solid, .enable-monochrome) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-nav-item.is-active::before {
+    bottom: 100%;
+    background: radial-gradient(circle at 0 0, transparent calc(var(--tab-curve) - .5px), var(--tf-set-page) var(--tab-curve));
+}
+body.layout-sheet:not(.is-mobile, .tf-nav-solid, .enable-monochrome) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-nav-item.is-active::after {
+    top: 100%;
+    background: radial-gradient(circle at 0 100%, transparent calc(var(--tab-curve) - .5px), var(--tf-set-page) var(--tab-curve));
+}
+
+/* --- Halo: tabs in quiet trays, the page in the note's soft panel --- */
+body.layout-halo:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings {
+    --tf-set-rail: var(--tf-lay-surface);
+    --tf-set-page: var(--tf-lay-page);
+}
+/* The trays are darker than the surface, so their text needs more ink. */
+body.layout-halo:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-header {
+    --tf-set-muted: color-mix(in oklab, var(--text-normal) 85%, var(--text-muted));
+}
+body.layout-halo:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-content-container {
+    margin: var(--tf-halo-gap);
+    margin-inline-start: 0;
+    border-radius: var(--tf-halo-round);
+    box-shadow: 0 0 0 1px var(--tf-halo-edge), 0 2px 18px var(--tf-halo-glow);
+}
+body.layout-halo:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-header-group-items {
+    padding: 3px;
+    background: var(--tf-halo-tray);
+    border-radius: 22px;
+}
+body.layout-halo:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-nav-item {
+    border-radius: 99px;
+}
+body.layout-halo:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-header input[type="search"] {
+    background-color: var(--tf-halo-tray);
+    border-color: transparent;
+}
+body.layout-halo:not(.is-mobile, .tf-nav-solid, .enable-monochrome) .modal.mod-settings.mod-settings.mod-settings .vertical-tab-nav-item.is-active {
+    background: var(--tf-set-page) !important;
+    box-shadow: 0 0 0 1px var(--tf-halo-edge), 0 1px 4px var(--tf-halo-glow);
+}
+
+/* Card and Halo inset the page, so the close button moves in off its corner. */
+body:is(.layout-card, .layout-halo):not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings > :is(.modal-header-button, .modal-close-button) {
+    top: 16px;
+    inset-inline-end: 16px;
+}
+body:not(.is-mobile) .modal.mod-settings.mod-settings.mod-settings > :is(.modal-header-button, .modal-close-button) {
+    --icon-color: var(--tf-set-muted);
+    --icon-opacity: 1;
+    color: var(--tf-set-muted);
+    opacity: 1;
 }
