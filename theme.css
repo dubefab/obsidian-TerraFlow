@@ -6154,7 +6154,7 @@ body.link-style-default :is(p, li)>:is(a, .internal-link, .external-link, .cm-li
     background-color: transparent !important;
     color: var(--text-normal);
     padding: 0;
-    font-size: .85em;
+    font-size: inherit;
     font-weight: var(--weight-medium);
     letter-spacing: -.01em;
     box-shadow: none;
@@ -7234,7 +7234,7 @@ body:not(.is-mobile).callout-style-card:where(:not(.tf-look-editorial, .tf-look-
     span.cm-highlight,
     .markdown-preview-view mark,
     .cm-s-obsidian span.cm-highlight {
-        padding: 6px 4px;
+        padding: 2px 4px;
         border-radius: var(--r1);
         -electron-corner-smoothing: var(--squircle-main);
     corner-shape: var(--tf-corner-shape, squircle);
@@ -7545,11 +7545,10 @@ body:is(.theme-light, .theme-dark) .callout .callout-content :is(h1, h2, h3, h4,
     padding-inline-start: 14px;
 }
 
-/* Live preview caps a quote line at --file-line-width measured in the quote's
-   own (.9em) font, so quotes are about 10% narrower than other blocks. Same
-   cap here so reading mode wraps the same way. Only with Readable line length. */
-.is-readable-line-width :is(.markdown-preview-view blockquote, .markdown-rendered blockquote) {
-    max-inline-size: var(--file-line-width);
+/* Obsidian caps each quote line at --file-line-width. That is in ch, so the smaller quote
+   font made the box about 10% narrower than the text. The text column already has the cap. */
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-line.HyperMD-quote {
+    max-width: 100%;
 }
 
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote::before {
@@ -7644,10 +7643,10 @@ body:is(.theme-light, .theme-dark) .callout .callout-content :is(h1, h2, h3, h4,
     border-radius: var(--r3);
     -electron-corner-smoothing: var(--squircle-main);
     corner-shape: var(--tf-corner-shape, squircle);
-    padding: var(--s3);
+    padding: var(--s3) var(--s4);
     margin-block: var(--s3);
     margin-inline: 0;
-    border: var(--border-thick) solid rgba(var(--primary-color-rgb), .15);
+    border: var(--border-thin) solid rgba(var(--primary-color-rgb), .15);
     box-shadow: var(--shadow-2), inset 0 2px 6px rgba(0, 0, 0, .1);
     overflow-x: auto;
     position: relative;
@@ -7724,6 +7723,29 @@ body:is(.theme-light, .theme-dark) .callout .callout-content :is(h1, h2, h3, h4,
     border-end-end-radius: var(--r2);
     padding-block-end: var(--s2);
     margin-block-end: var(--s2);
+}
+
+/* Same hairline frame as the reading-mode block. The looks and Ticket stub draw their own. */
+body:not(.clean-theme, .tf-look-editorial, .tf-look-index, .tf-pass-code) .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
+    --tf-code-edge: rgba(var(--primary-color-rgb), .15);
+    border-inline: var(--border-thin) solid var(--tf-code-edge);
+    box-shadow: none;
+}
+
+body.theme-dark:not(.clean-theme, .tf-look-editorial, .tf-look-index, .tf-pass-code) .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
+    --tf-code-edge: rgba(var(--primary-color-rgb), .3);
+}
+
+body:not(.clean-theme, .tf-look-editorial, .tf-look-index, .tf-pass-code) .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-begin {
+    border-block-start: var(--border-thin) solid var(--tf-code-edge);
+    border-start-start-radius: var(--r3);
+    border-start-end-radius: var(--r3);
+}
+
+body:not(.clean-theme, .tf-look-editorial, .tf-look-index, .tf-pass-code) .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-end {
+    border-block-end: var(--border-thin) solid var(--tf-code-edge);
+    border-end-start-radius: var(--r3);
+    border-end-end-radius: var(--r3);
 }
 
 :is(.markdown-rendered pre code, .markdown-preview-view pre code) {
@@ -8035,6 +8057,11 @@ body.theme-light.paper-theme:not(.enable-monochrome) .markdown-source-view.mod-c
     font-size: 14px;
     font-weight: bold;
     animation: checkmarkAppear 0.22s 0.08s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Live preview: the bullet sat 4px from its text, against 10px in reading mode. The two margins cancel out. */
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line .list-bullet {
+    margin-inline: -6px 6px;
 }
 
 /* Unique bullet points per list level (un-ordered lists) */
@@ -9200,6 +9227,27 @@ body.theme-light:not(.disable-modal-frost) .modal-bg {
     background-color: rgba(var(--primary-color-rgb), .25) !important;
 }
 
+/* A line that introduces a list in a callout stays close to it */
+.callout-content > p:has(+ :is(ul, ol)) {
+    margin-block-end: var(--s2);
+}
+
+.callout-content > p + :is(ul, ol) {
+    margin-block-start: 0;
+}
+
+/* The typed text starts where the results below it start */
+body:not(.clean-theme, .is-mobile) .prompt .prompt-input {
+    padding-inline-start: var(--s2);
+}
+
+/* Obsidian stretches the live preview divider with flex: 1, so the 50% width above never applied.
+   Clean, the looks and Tear line draw their own. */
+body:not(.clean-theme, .tf-look-editorial, .tf-look-index, .tf-tear-line) .markdown-source-view.mod-cm6 .cm-content > .cm-line.hr > hr {
+    flex: 0 0 50%;
+    margin-inline: auto;
+}
+
 /* Metadata Container Styling */
 .metadata-container {
     background-color: rgba(var(--background-secondary-rgb), .7);
@@ -9252,6 +9300,21 @@ body.theme-light:not(.disable-modal-frost) .modal-bg {
 .metadata-container .metadata-property-key-input:focus {
     background-color: var(--tf-tone-active);
     color: var(--text-normal);
+}
+
+/* The default look draws Properties as a card. Obsidian shifts the block 4px left so bare text lines
+   up, which put the card's edges outside the text column. Keys lose the resting wash, hover and
+   focus keep theirs. Values share the key's baseline. */
+body:not(.clean-theme, .tf-look-editorial, .tf-look-index) :is(.markdown-source-view, .markdown-preview-view) .metadata-container {
+    transform: none;
+}
+
+body:not(.clean-theme, .tf-look-editorial, .tf-look-index) .metadata-container .metadata-property-key-input:not(:hover, :focus) {
+    background-color: transparent;
+}
+
+body:not(.clean-theme, .tf-look-editorial, .tf-look-index, .is-mobile) .metadata-container .metadata-input-longtext {
+    padding-block: calc((var(--input-height) - 1lh) / 2);
 }
 
 .metadata-container .metadata-add-button .text-button-label,
@@ -11433,16 +11496,18 @@ body.depth-shadows.depth-warm {
 }
 
 body.depth-shadows.depth-warm.theme-dark {
-    --depth-2: 0 2px 4px rgba(var(--primary-color-rgb), 0.15),
-               0 4px 8px rgba(var(--primary-color-rgb), 0.1),
+    /* The dark accent is a pale color, so as a shadow it glowed. Same hue, near black. */
+    --tf-warm-shade: oklch(from rgb(var(--primary-color-rgb)) .14 .03 h);
+    --depth-2: 0 2px 4px color-mix(in srgb, var(--tf-warm-shade) 30%, transparent),
+               0 4px 8px color-mix(in srgb, var(--tf-warm-shade) 20%, transparent),
                0 8px 16px rgba(0, 0, 0, 0.12);
 
-    --depth-3: 0 4px 8px rgba(var(--primary-color-rgb), 0.2),
-               0 8px 16px rgba(var(--primary-color-rgb), 0.14),
+    --depth-3: 0 4px 8px color-mix(in srgb, var(--tf-warm-shade) 40%, transparent),
+               0 8px 16px color-mix(in srgb, var(--tf-warm-shade) 28%, transparent),
                0 16px 32px rgba(0, 0, 0, 0.16);
 
-    --depth-4: 0 8px 16px rgba(var(--primary-color-rgb), 0.24),
-               0 16px 32px rgba(var(--primary-color-rgb), 0.18),
+    --depth-4: 0 8px 16px color-mix(in srgb, var(--tf-warm-shade) 48%, transparent),
+               0 16px 32px color-mix(in srgb, var(--tf-warm-shade) 36%, transparent),
                0 32px 64px rgba(0, 0, 0, 0.2);
 }
 
@@ -12511,6 +12576,22 @@ body.table-no-hover.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget ta
     background-color: transparent;
 }
 
+/* Live-preview cells pad an inner wrapper, 4px 8px by default. Same room as reading mode's cells. */
+.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
+    padding-block: var(--s2);
+    padding-inline: var(--s3);
+}
+
+/* Clean's cells carry their own side padding and start flush with the text, so the wrapper adds
+   none. With a note class that draws lines or fills, 8px here plus the cell's 4px is reading mode's .75em. */
+body.clean-theme .markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
+    padding-inline: 0;
+}
+
+body.clean-theme .markdown-source-view.mod-cm6:where(.table-lines, .col-lines, .row-alt, .col-alt) .cm-table-widget .table-cell-wrapper {
+    padding-inline: var(--s2);
+}
+
 /* Table density */
 body.table-style-compact :is(.markdown-rendered, .markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) table :is(td, th) {
     padding-block: var(--s1);
@@ -12521,6 +12602,11 @@ body.table-style-compact :is(.markdown-rendered, .markdown-preview-view, .markdo
 body.table-style-relaxed :is(.markdown-rendered, .markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) table :is(td, th) {
     padding-block: var(--s3);
     padding-inline: var(--s4);
+}
+
+/* The cell already has the padding for these two, so the wrapper adds none */
+body:is(.table-style-compact, .table-style-relaxed) .markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
+    padding: 0;
 }
 
 /* ============================== */
