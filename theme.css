@@ -17524,6 +17524,27 @@ body.layout-sheet.layout-sheet.layout-sheet.layout-sheet.layout-sheet:not(.is-mo
     transition: none;
 }
 
+/* Same sizes as the Card layout: a 50px strip, 42px for the open tab (Card's
+   pill), 34px for the side panel tabs. The path bar keeps its height. */
+body.layout-sheet.layout-sheet:not(.is-mobile) {
+    --header-height: 50px;
+}
+body.layout-sheet.layout-sheet.layout-sheet.layout-sheet.layout-sheet:not(.is-mobile) .workspace-split.mod-root .view-header {
+    --header-height: 40px;
+}
+body.layout-sheet.layout-sheet.layout-sheet.layout-sheet.layout-sheet:not(.is-mobile) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner {
+    margin-block: 7px 0;
+}
+body.layout-sheet.layout-sheet.layout-sheet.layout-sheet.layout-sheet:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header-container-inner {
+    align-items: center;
+    margin-block: 0;
+    padding-block: 0;
+}
+body.layout-sheet.layout-sheet.layout-sheet.layout-sheet.layout-sheet:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-tab-header {
+    height: var(--height-button);
+    padding-block: 0;
+}
+
 /* A heading tint on the surface took the open outline row below 4.5:1, so the
    row leans toward the page instead. */
 body.layout-sheet.layout-sheet.layout-sheet.layout-sheet.layout-sheet:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-primary-split, .mod-secondary-split) .workspace-leaf-content[data-type="outline"] .tree-item-self.is-active {
