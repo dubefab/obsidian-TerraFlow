@@ -3608,12 +3608,12 @@ body {
     --text-selection: #5f4553;
     --scrollbar-thumb: rgba(234, 154, 151, .35);
     --code-background: #1d1b2e;
-    --code-comment: #908caa;
+    --code-comment: #9793b0;
     --code-function: #9ccfd8;
     --code-important: #f6c177;
     --code-keyword: #eb6f92;
     --code-property: #f6c177;
-    --code-punctuation: #908caa;
+    --code-punctuation: #9793b0;
     --code-string: #f6c177;
     --code-tag: #f6c177;
     --code-value: #ea9a97;
@@ -8064,6 +8064,11 @@ body.theme-light.paper-theme:not(.enable-monochrome) .markdown-source-view.mod-c
     margin-inline: -6px 6px;
 }
 
+/* Live preview drew list numbers in the faint color, 1.5 to 3.8:1. Reading mode uses the muted one. */
+body:not(.clean-theme) .markdown-source-view.mod-cm6 .cm-line .cm-formatting-list-ol {
+    color: var(--text-muted);
+}
+
 /* Unique bullet points per list level (un-ordered lists) */
 body.enable-fancy-bullets {
     /* Level-3 square: --text-muted pulled 20% toward --text-normal clears
@@ -9346,9 +9351,13 @@ body.tokyo-theme.tokyo-theme.theme-dark .metadata-container .multi-select-pill :
 /* Dark Monochrome paints every text input with --mono-well !important (line ~3184);
    keys are labels, not form fields, so out-rank it here */
 .theme-dark.enable-monochrome .metadata-container .metadata-property-key-input {
-    background-color: var(--tf-tone-hover) !important;
+    background-color: transparent !important;
     border: none !important;
     color: var(--text-muted) !important;
+}
+
+.theme-dark.enable-monochrome .metadata-container .metadata-property-key-input:hover {
+    background-color: var(--tf-tone-hover) !important;
 }
 
 .theme-dark.enable-monochrome .metadata-container .metadata-property-key-input:focus {
@@ -9825,6 +9834,16 @@ body.tf-lf-outline-focus .workspace-leaf-content[data-type="outline"] .tree-item
    the active row drops them below it. Pull the label toward the text color. */
 .theme-light .workspace-leaf-content[data-type="outline"] .tree-item-self.is-active .tree-item-inner {
     color: color-mix(in oklab, oklch(from currentColor clamp(var(--tf-ink-min, 0), l, var(--tf-ink-max, 1)) c h) 50%, var(--text-normal));
+}
+/* Same for the resting rows, with a smaller pull. The focus option dims with hue alone here. */
+.theme-light .workspace-leaf-content[data-type="outline"] .tree-item-self {
+    --tf-outline-hue: 75%;
+}
+body.tf-lf-outline-focus.theme-light .workspace-leaf-content[data-type="outline"] .tree-item-self:not(.is-active) {
+    opacity: 1;
+}
+body.tf-lf-outline-focus.theme-light .workspace-leaf-content[data-type="outline"] .tree-item:has(.tree-item-self.is-active) > .tree-item-self:not(.is-active) {
+    --tf-outline-hue: 75%;
 }
 /* The stronger fill needs more ink on it: dark text gets darker, light text
    lighter. Read from the text color, because Academia is dark in light mode too.
@@ -16429,6 +16448,10 @@ body.tf-lf-chapters :is(.markdown-rendered h2, .HyperMD-header-2) .tf-num {
 body.tf-lf-callouts .callout.is-collapsed:not(.callout .callout) {
     opacity: .84;
     filter: saturate(.8);
+}
+/* Light titles have less contrast to spare: .84 took them under 4.5:1 */
+body.tf-lf-callouts.theme-light .callout.is-collapsed:not(.callout .callout, :hover) {
+    opacity: .94;
 }
 body.tf-lf-callouts .callout.is-collapsed:not(.callout .callout):hover {
     opacity: 1;
