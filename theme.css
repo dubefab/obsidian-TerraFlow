@@ -17742,6 +17742,11 @@ body.layout-sheet.layout-sheet.layout-sheet.layout-sheet.layout-sheet:not(.is-mo
     border-color: var(--tf-lay-surface);
     border-inline-end-width: 3px;
 }
+/* The strip lies over the end of the pane before it, which cut off that sheet's
+   top corner. The pane stops short of it instead. */
+body.layout-sheet.layout-sheet.layout-sheet.layout-sheet.layout-sheet:not(.is-mobile) :is(.workspace-split.mod-root, .workspace-split.mod-root .workspace-split).mod-vertical > :is(.workspace-tabs, .workspace-split):not(:last-child) {
+    padding-inline-end: 3px;
+}
 body.layout-sheet.layout-sheet.layout-sheet.layout-sheet.layout-sheet:not(.is-mobile) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner {
     /* clears the sheet's rounded corner, so the first tab's curve lands on a straight edge */
     padding-inline: calc(var(--tf-lay-radius) + var(--tab-curve));
