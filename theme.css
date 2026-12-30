@@ -246,7 +246,7 @@ settings:
         title: Warm paper
         description: Nudge the page toward ivory in light mode or warm charcoal in dark mode, within the season's own colours. Lightness and text contrast stay the same.
         type: class-toggle
-        default: true
+        default: false
     -
         id: tf-paper-warmth
         title: Surface warmth
@@ -5127,6 +5127,17 @@ body.is-focused .sidebar-toggle-button,
 body.is-focused .workspace-tabs.mod-top {
     --tab-container-background: var(--background-secondary);
     --sidebar-tab-container-background: var(--background-secondary);
+}
+
+/* Harbor's light mode has a dark left sidebar with pale icons. The rule above
+   needs a focused window, so without focus Obsidian's light strip showed
+   behind them. */
+body.theme-light.harbor-theme:not(.is-mobile, .enable-monochrome, .focus-mode) .workspace-split:is(.mod-left-split, .mod-primary-split) .workspace-tabs.mod-top {
+    --sidebar-tab-container-background: var(--background-secondary);
+}
+
+body.theme-light.harbor-theme:not(.is-mobile, .enable-monochrome, .focus-mode) .workspace-ribbon:is(.mod-left, .mod-primary) {
+    --titlebar-background: var(--background-secondary-alt);
 }
 
 /* Unset sidebar toggle top offset and background */
@@ -10019,7 +10030,7 @@ body:not(.disable-scrollbars) :is(
 }
 
 .theme-light .popover {
-    background-color: rgba(var(--background-primary-rgb), 0.92);
+    background-color: rgba(var(--background-primary-rgb), calc(var(--tf-glass-tint, 65%) + 27%));
     border-color: rgba(0, 0, 0, 0.08);
     backdrop-filter: blur(var(--tf-blur-l)) saturate(140%);
     -webkit-backdrop-filter: blur(var(--tf-blur-l)) saturate(140%);
@@ -10044,7 +10055,7 @@ body:not(.disable-scrollbars) :is(
 }
 
 .theme-light .prompt {
-    background-color: rgba(var(--background-primary-rgb), 0.94);
+    background-color: rgba(var(--background-primary-rgb), calc(var(--tf-glass-tint, 65%) + 29%));
     border-color: rgba(0, 0, 0, 0.08);
     backdrop-filter: blur(var(--tf-blur-l)) saturate(140%);
     -webkit-backdrop-filter: blur(var(--tf-blur-l)) saturate(140%);
@@ -10104,7 +10115,7 @@ body:not(.disable-scrollbars) :is(
 }
 
 .theme-light .suggestion-container {
-    background-color: rgba(var(--background-primary-rgb), 0.94);
+    background-color: rgba(var(--background-primary-rgb), calc(var(--tf-glass-tint, 65%) + 29%));
     border-color: rgba(0, 0, 0, 0.08);
     backdrop-filter: blur(var(--tf-blur-s)) saturate(130%);
     -webkit-backdrop-filter: blur(var(--tf-blur-s)) saturate(130%);
@@ -10183,7 +10194,7 @@ body:not(.disable-scrollbars) :is(
 }
 
 .theme-light .menu {
-    background-color: rgba(var(--background-primary-rgb), 0.94);
+    background-color: rgba(var(--background-primary-rgb), calc(var(--tf-glass-tint, 65%) + 29%));
     border-color: rgba(0, 0, 0, 0.08);
     backdrop-filter: blur(var(--tf-blur-s)) saturate(130%);
     -webkit-backdrop-filter: blur(var(--tf-blur-s)) saturate(130%);
@@ -10271,7 +10282,7 @@ body.theme-dark:is(.disable-glass-menus, .tf-opaque) :is(.popover, .prompt, .sug
 
 .theme-light .modal {
     background:
-        linear-gradient(135deg, rgba(var(--primary-color-rgb), 0.06) 0%, rgba(var(--background-primary-rgb), 0.92) 100%);
+        linear-gradient(135deg, rgba(var(--primary-color-rgb), 0.06) 0%, rgba(var(--background-primary-rgb), calc(var(--tf-glass-tint, 65%) + 27%)) 100%);
     border-color: rgba(0, 0, 0, 0.08);
     box-shadow:
         0 12px 36px rgba(0, 0, 0, 0.18),
@@ -11692,6 +11703,11 @@ body:not(.is-mobile).layout-card:not(.tf-liquid-chrome) .workspace-ribbon.side-d
     border: none !important;
 }
 
+/* Harbor's light ribbon icons are pale, so its capsule stays dark. */
+body.theme-light.harbor-theme.layout-card:not(.is-mobile, .enable-monochrome, .focus-mode, .tf-liquid-chrome) .workspace-ribbon.side-dock-ribbon:is(.mod-left, .mod-primary) {
+    background-color: var(--background-secondary-alt) !important;
+}
+
 /* Fix height consistency when sidebar is collapsed */
 body:not(.is-mobile).layout-card .workspace-ribbon.side-dock-ribbon:is(.mod-left, .mod-primary).is-collapsed {
     height: auto !important;
@@ -11938,14 +11954,15 @@ body.heading-color-muted.theme-light, body.heading-color-muted.theme-dark {
     --heading-senary: color-mix(in srgb, rgb(var(--heading-senary-rgb)) 45%, var(--text-normal));
 }
 
-/* Vivid: full palette saturation — funky */
+/* Vivid: more color at the same lightness, so headings stay readable. The palettes
+   already use their plain heading colors by default. */
 body.heading-color-vivid.theme-light, body.heading-color-vivid.theme-dark {
-    --heading-primary: rgb(var(--heading-primary-rgb));
-    --heading-secondary: rgb(var(--heading-secondary-rgb));
-    --heading-tertiary: rgb(var(--heading-tertiary-rgb));
-    --heading-quaternary: rgb(var(--heading-quaternary-rgb));
-    --heading-quinary: rgb(var(--heading-quinary-rgb));
-    --heading-senary: rgb(var(--heading-senary-rgb));
+    --heading-primary: oklch(from rgb(var(--heading-primary-rgb)) l calc(c * 1.25) h);
+    --heading-secondary: oklch(from rgb(var(--heading-secondary-rgb)) l calc(c * 1.25) h);
+    --heading-tertiary: oklch(from rgb(var(--heading-tertiary-rgb)) l calc(c * 1.25) h);
+    --heading-quaternary: oklch(from rgb(var(--heading-quaternary-rgb)) l calc(c * 1.25) h);
+    --heading-quinary: oklch(from rgb(var(--heading-quinary-rgb)) l calc(c * 1.25) h);
+    --heading-senary: oklch(from rgb(var(--heading-senary-rgb)) l calc(c * 1.25) h);
 }
 
 /* ============================== */
@@ -12017,8 +12034,78 @@ body.high-contrast:is(.blockquote-style-default, .tf-look-editorial, .tf-look-in
     border-inline-end: var(--border-thin) solid color-mix(in srgb, var(--text-normal) 32%, transparent);
 }
 
-body.high-contrast :is(.markdown-rendered a, .cm-link, .cm-url, .external-link, .internal-link) {
+body.high-contrast :is(.markdown-rendered a:not(.tag), .cm-link, .cm-url, .external-link, .internal-link) {
     color: color-mix(in srgb, var(--link-color) 65%, var(--hc-end));
+}
+
+/* Links, tags, bold, italics and folder names keep their hue inside these
+   lightness limits, which outrank the link color above. */
+body.high-contrast.theme-light.theme-light { --tf-ink-max: .36; }
+body.high-contrast.theme-dark.theme-dark { --tf-ink-min: .87; }
+body.high-contrast.academia-theme.academia-theme.academia-theme:not(.theme-light.enable-monochrome) {
+    --tf-ink-min: .96;
+    --tf-ink-max: 1;
+}
+
+/* Code colors are fixed per season. Mixed once on body, then handed to the
+   code itself, because a variable can't be mixed with itself. */
+body.high-contrast {
+    --hc-code-normal: color-mix(in srgb, var(--code-normal) 62%, var(--hc-end));
+    --hc-code-comment: color-mix(in srgb, var(--code-comment) 62%, var(--hc-end));
+    --hc-code-function: color-mix(in srgb, var(--code-function) 62%, var(--hc-end));
+    --hc-code-important: color-mix(in srgb, var(--code-important) 62%, var(--hc-end));
+    --hc-code-keyword: color-mix(in srgb, var(--code-keyword) 62%, var(--hc-end));
+    --hc-code-operator: color-mix(in srgb, var(--code-operator) 62%, var(--hc-end));
+    --hc-code-property: color-mix(in srgb, var(--code-property) 62%, var(--hc-end));
+    --hc-code-punctuation: color-mix(in srgb, var(--code-punctuation) 62%, var(--hc-end));
+    --hc-code-string: color-mix(in srgb, var(--code-string) 62%, var(--hc-end));
+    --hc-code-tag: color-mix(in srgb, var(--code-tag) 62%, var(--hc-end));
+    --hc-code-value: color-mix(in srgb, var(--code-value) 62%, var(--hc-end));
+}
+body.high-contrast :is(pre, code, .HyperMD-codeblock, .cm-inline-code) {
+    --code-normal: var(--hc-code-normal);
+    --code-comment: var(--hc-code-comment);
+    --code-function: var(--hc-code-function);
+    --code-important: var(--hc-code-important);
+    --code-keyword: var(--hc-code-keyword);
+    --code-operator: var(--hc-code-operator);
+    --code-property: var(--hc-code-property);
+    --code-punctuation: var(--hc-code-punctuation);
+    --code-string: var(--hc-code-string);
+    --code-tag: var(--hc-code-tag);
+    --code-value: var(--hc-code-value);
+}
+
+/* Highlights have their own fill, so only the text can move. The marker and
+   callout rules set this variable too, hence !important. A picked highlight
+   color still uses the note's text color. */
+body.high-contrast:not(.clean-theme) :is(mark, .cm-highlight) {
+    --tf-hl-ink-ctx: var(--hc-end) !important;
+}
+
+/* Default callouts hold their text inside these lightness limits. */
+body.callout-style-default.high-contrast.theme-light:where(:not(.tf-look-editorial, .tf-look-index)) { --tf-co-max: .27; }
+body.callout-style-default.high-contrast.theme-dark:where(:not(.tf-look-editorial, .tf-look-index)) { --tf-co-min: .96; }
+
+/* Harbor's navy sidebar in light mode has its own colors. */
+body.high-contrast.theme-light.harbor-theme:not(.is-mobile, .enable-monochrome, .focus-mode) :is(.workspace-split:is(.mod-left-split, .mod-primary-split), .workspace-ribbon:is(.mod-left, .mod-primary)) {
+    --background-secondary: #142a3a;
+    --background-secondary-rgb: 20, 42, 58;
+    --background-secondary-alt: #0f2231;
+    --glass-bg: #142a3a;
+    --card-bg: #1b374b;
+    --tab-container-background: #142a3a;
+    --sidebar-tab-container-background: #142a3a;
+    --text-normal: #ffffff;
+    --text-muted: #dce8f0;
+    --text-faint: #c9dae5;
+    --icon-color: #dce8f0;
+    --nav-item-color: #ffffff;
+    --nav-tag-color: #c9dae5;
+    --tab-text-color: #c9dae5;
+    --search-icon-color: #c9dae5;
+    --input-placeholder-color: #c9dae5;
+    --tf-ink-min: .89;
 }
 
 /* ============================== */
@@ -12226,6 +12313,20 @@ body.smooth-caret .cm-editor .cm-cursor-primary {
     .workspace-split.mod-root .workspace-leaf-content[data-type="markdown"] {
         --background-primary: var(--tf-page-base);
         --card-bg: var(--tf-page-base);
+        background-color: var(--tf-page-base);
+    }
+    /* The open tab joins the page in the Default layout, so it takes the same color. */
+    body.tf-warm-paper:not(.layout-halo, .focus-mode, .print) .workspace-split.mod-root {
+        --tab-background-active: var(--tf-page-base);
+    }
+    /* The path bar sits between that tab and the page. */
+    body.tf-warm-paper:not(.layout-halo, .tf-liquid-chrome, .focus-mode, .print)
+    .workspace-split.mod-root .workspace-leaf-content[data-type="markdown"] > .view-header {
+        background-color: var(--tf-page-base);
+    }
+    /* Sheet paints the page, the open tab and the path bar from one variable. Halo keeps the page color of body. */
+    body.tf-warm-paper.layout-sheet.layout-sheet:not(.is-mobile, .focus-mode, .print) {
+        --tf-lay-page: var(--tf-page-base);
     }
 
     /* High contrast keeps warmth (lightness is unchanged) and the lamp
@@ -12746,7 +12847,7 @@ body:is(.table-style-compact, .table-style-relaxed) .markdown-source-view.mod-cm
     max-width: 100%;
 }
 
-.markdown-preview-view:is(.wide-table, .table-wide, .table-100, .table-max, .wide-image, .img-wide, .img-100, .img-max) .markdown-preview-sizer > div:not(.markdown-preview-pusher) {
+.markdown-preview-view:is(.wide-table, .table-wide, .table-100, .table-max, .wide-image, .img-wide, .img-100, .img-max) .markdown-preview-sizer > div:where(:not(.markdown-preview-pusher)) {
     max-width: var(--file-line-width);
     margin-inline: auto;
 }
@@ -12761,15 +12862,41 @@ body:is(.table-style-compact, .table-style-relaxed) .markdown-source-view.mod-cm
     max-width: 100%;
 }
 
-.markdown-source-view.mod-cm6:is(.wide-table, .table-wide, .table-100, .table-max, .wide-image, .img-wide, .img-100, .img-max) :is(.cm-line, .inline-title, .metadata-container, .embedded-backlinks) {
-    max-width: var(--file-line-width);
-    margin-inline: auto;
+/* Obsidian caps the whole text column too, so lift that and cap each block.
+   The width is in em, so it is worked out once here and handed down as a
+   length: a title or code line would otherwise get its own. */
+@property --tf-line-cap {
+    syntax: '<length-percentage>';
+    inherits: true;
+    initial-value: 100%;
+}
+.markdown-source-view.mod-cm6:is(.wide-table, .table-wide, .table-100, .table-max, .wide-image, .img-wide, .img-100, .img-max) .cm-sizer {
+    --tf-line-cap: var(--file-line-width);
+}
+.markdown-source-view.mod-cm6:is(.wide-table, .table-wide, .table-100, .table-max, .wide-image, .img-wide, .img-100, .img-max).mod-cm6 .cm-content {
+    max-width: none;
+}
+
+.markdown-source-view.mod-cm6:is(.wide-table, .table-wide, .table-100, .table-max, .wide-image, .img-wide, .img-100, .img-max) :is(.cm-line, .inline-title, .metadata-container, .embedded-backlinks, .cm-content > :is(.cm-embed-block, .markdown-embed)) {
+    max-width: var(--tf-line-cap);
+    /* Not auto: headings are only as wide as their text and would center.
+       Obsidian zeroes these margins with !important. */
+    margin-inline: max(0px, calc((100% - var(--tf-line-cap)) / 2)) !important;
 }
 
 .markdown-source-view.mod-cm6:is(.wide-table, .table-wide, .table-100, .table-max) .cm-content > .cm-embed-block.cm-table-widget,
+/* An embedded image sits inside a text line. */
+.markdown-source-view.mod-cm6:is(.wide-image, .img-wide, .img-100, .img-max) .cm-content > .cm-line:has(> .image-embed),
 .markdown-source-view.mod-cm6:is(.wide-image, .img-wide, .img-100, .img-max) .cm-content > .cm-embed-block:has(img) {
     max-width: min(100%, var(--wide-block-width, 110ch));
-    margin-inline: auto;
+    margin-inline: auto !important;
+}
+
+/* In the flex column above, auto margins shrink these to their content, and
+   Properties measures its own as zero. */
+.markdown-source-view.mod-cm6:is(.wide-table, .table-wide, .table-100, .table-max, .wide-image, .img-wide, .img-100, .img-max) :is(.inline-title, .metadata-container, .embedded-backlinks) {
+    box-sizing: border-box;
+    width: 100%;
 }
 
 /* Mobile: neutralize widening — small screens are already full-bleed */
