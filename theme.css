@@ -6049,7 +6049,7 @@ em,
         background: transparent !important;
         padding-block: 0;
         padding-inline: 1px;
-        border-bottom: 1.5px solid var(--callout-color, rgba(var(--primary-color-rgb), 0.2)) !important;
+        border-bottom: 1.5px solid var(--tf-link-line, var(--callout-color, rgba(var(--primary-color-rgb), 0.2))) !important;
     }
 
     body.link-style-underline &:hover {
@@ -6922,8 +6922,14 @@ body:is(.tf-look-editorial, .tf-look-index) .callout .callout-content .internal-
     border-block-end-color: var(--callout-color) !important;
 }
 
+/* Underline accent: drop the pill's corners and side padding inside callouts.
+   A radius bends the ends of the bottom border upward, and the padding makes
+   the line overhang the text. The line color goes through --tf-link-line
+   because the Underline rule's own !important border outranks this one. */
 body.link-style-underline:where(:not(.clean-theme)) [data-callout] :is(a, .internal-link, .external-link, .cm-url) {
-    border-block-end-color: var(--callout-color) !important;
+    --tf-link-line: color-mix(in srgb, var(--callout-color) 50%, transparent);
+    border-radius: 0;
+    padding-inline: 0 !important;
 }
 
 
